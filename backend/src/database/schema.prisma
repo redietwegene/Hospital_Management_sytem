@@ -1,0 +1,1307 @@
+// HMS database schema. Conventions: see docs/database/README.md
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Organization ────────────────────────────────────────────────────────────
+
+model Facility {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  code         String   @unique
+  name         String
+  timeZone     String   @default("UTC") @map("time_zone")
+  locale       String   @default("en")
+  currency     String   @default("USD") @db.Char(3)
+  calendar     String   @default("gregory")
+  addressLine1 String?  @map("address_line1")
+  addressLine2 String?  @map("address_line2")
+  city         String?
+  region       String?
+  country      String?  @db.Char(2)
+  phone        String?
+  email        String?
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  locations        Location[]
+  visits           Visit[]
+  billableServices BillableService[]
+  chargeRules      ChargeRule[]
+  orderableTests   OrderableTest[]
+  wards            Ward[]
+  appointments     Appointment[]
+  medicationInventory MedicationInventory[]
+  medicationDispenses MedicationDispense[]
+  operatingTheatres OperatingTheatre[]
+  shifts           ShiftRoster[]
+  ambulances       Ambulance[]
+
+  @@map("facilities")
+}
+
+// What happens at a location. Drives which queues/worklists appear there.
+enum LocationService {
+  registration
+  triage
+  consultation
+  emergency
+  sample_collection
+  laboratory
+  radiology
+  pharmacy
+  cashier
+  inpatient
+  theatre
+  store
+}
+
+// A place inside a facility, organised as a tree:
+//   OPD → OPD Adult, OPD Pediatrics;  Laboratory → Sample collection, Hematology
+// Group nodes (e.g. "OPD") usually have no services; staff sign in to login locations.
+model Location {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  facilityId      String            @map("facility_id") @db.Uuid
+  parentId        String?           @map("parent_id") @db.Uuid
+  code            String
+  name            String
+  description     String?
+  isLoginLocation Boolean           @default(false) @map("is_login_location")
+  services        LocationService[] @default([])
+  // Specialty clinics (e.g. Eye Clinic → Ophthalmology) are suggested when that specialty is needed.
+  specialtyId     String?           @map("specialty_id") @db.Uuid
+  isActive        Boolean           @default(true) @map("is_active")
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy       String?           @map("created_by") @db.Uuid
+  updatedBy       String?           @map("updated_by") @db.Uuid
+
+  facility      Facility        @relation(fields: [facilityId], references: [id])
+  parent        Location?       @relation("LocationTree", fields: [parentId], references: [id])
+  children      Location[]      @relation("LocationTree")
+  specialty     Specialty?      @relation(fields: [specialtyId], references: [id])
+  userLocations UserLocation[]
+  routesFrom    LocationRoute[] @relation("RoutesFrom")
+  routesTo      LocationRoute[] @relation("RoutesTo")
+  queueEntries  QueueEntry[]
+  checkIns      Visit[]
+  chargeRules   ChargeRule[]
+
+  @@unique([facilityId, code])
+  @@index([parentId])
+  @@map("locations")
+}
+
+// Suggested next step when a patient leaves a location, e.g.
+//   Main Reception -> Triage Child (age < 15), Main Reception -> Triage Adult (age >= 15).
+// The first matching route (by sortOrder) is pre-selected; staff can always choose another.
+model LocationRoute {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  fromLocationId String          @map("from_location_id") @db.Uuid
+  toLocationId   String          @map("to_location_id") @db.Uuid
+  service        LocationService
+  // Inclusive lower bound and exclusive upper bound, in whole years. Null = no limit.
+  minAgeYears    Int?            @map("min_age_years")
+  maxAgeYears    Int?            @map("max_age_years")
+  sortOrder      Int             @default(0) @map("sort_order")
+
+  from Location @relation("RoutesFrom", fields: [fromLocationId], references: [id], onDelete: Cascade)
+  to   Location @relation("RoutesTo", fields: [toLocationId], references: [id], onDelete: Cascade)
+
+  @@index([fromLocationId])
+  @@map("location_routes")
+}
+
+// Counters for human-readable numbers (MRN, later invoice numbers).
+model NumberSequence {
+  key       String   @id
+  prefix    String   @default("")
+  padding   Int      @default(6)
+  nextValue Int      @default(1) @map("next_value")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("number_sequences")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  updatedBy String?  @map("updated_by") @db.Uuid
+
+  @@map("settings")
+}
+
+// ─── Identity and access ─────────────────────────────────────────────────────
+
+enum UserStatus {
+  active
+  inactive
+  locked
+}
+
+// What kind of clinician a staff member is. Describes the person; privileges still come from roles.
+enum Profession {
+  doctor
+  health_officer
+  nurse
+  midwife
+  anesthetist
+  pharmacist
+  lab_technologist
+  radiographer
+  dentist
+  physiotherapist
+  nutritionist
+  psychologist
+  other
+}
+
+model User {
+  id                 String      @id @default(uuid(7)) @db.Uuid
+  username           String      @unique
+  email              String?     @unique
+  passwordHash       String      @map("password_hash")
+  givenName          String      @map("given_name")
+  familyName         String      @map("family_name")
+  title              String?
+  phone              String?
+  locale             String?
+  status             UserStatus  @default(active)
+  mustChangePassword Boolean     @default(true) @map("must_change_password")
+  // May sign in at every login location (e.g. relief staff, supervisors).
+  allLocations       Boolean     @default(false) @map("all_locations")
+  // Clinician profile (empty for non-clinical staff).
+  profession         Profession?
+  specialtyId        String?     @map("specialty_id") @db.Uuid
+  licenseNumber      String?     @map("license_number")
+  qualification      String?
+  failedLoginCount   Int         @default(0) @map("failed_login_count")
+  lockedUntil        DateTime?   @map("locked_until") @db.Timestamptz
+  lastLoginAt        DateTime?   @map("last_login_at") @db.Timestamptz
+  passwordChangedAt  DateTime?   @map("password_changed_at") @db.Timestamptz
+  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy          String?     @map("created_by") @db.Uuid
+  updatedBy          String?     @map("updated_by") @db.Uuid
+
+  roles            UserRole[]
+  extraPermissions UserPermission[]
+  locations        UserLocation[]
+  refreshTokens    RefreshToken[]
+  specialty        Specialty?       @relation(fields: [specialtyId], references: [id])
+  assignedQueue    QueueEntry[]     @relation("AssignedClinician")
+  appointments     Appointment[]    @relation("AppointmentProvider")
+  dispenses        MedicationDispense[]
+  surgeriesAsSurgeon SurgeryRecord[] @relation("PrimarySurgeon")
+  surgeriesAsAnesthesiologist SurgeryRecord[] @relation("Anesthesiologist")
+  shifts           ShiftRoster[]
+  payrollRecords   PayrollRecord[]
+  ambulanceDispatches AmbulanceDispatch[]
+
+  @@index([profession])
+  @@map("users")
+}
+
+model Permission {
+  key         String @id
+  module      String
+  description String
+
+  roles RolePermission[]
+  users UserPermission[]
+
+  @@map("permissions")
+}
+
+// Privileges given to one person on top of their roles. Add-only: to give someone fewer
+// privileges than a role, create a smaller role instead.
+model UserPermission {
+  userId        String   @map("user_id") @db.Uuid
+  permissionKey String   @map("permission_key")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+  grantedBy     String?  @map("granted_by") @db.Uuid
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionKey], references: [key], onDelete: Cascade)
+
+  @@id([userId, permissionKey])
+  @@map("user_permissions")
+}
+
+// Medical specialties, managed by each hospital (Pediatrics, General surgery…).
+model Specialty {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  code      String   @unique
+  name      String
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  users        User[]
+  locations    Location[]
+  queueEntries QueueEntry[]
+  appointments Appointment[]
+
+  @@map("specialties")
+}
+
+model Role {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  name        String   @unique
+  description String?
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  permissions RolePermission[]
+  users       UserRole[]
+
+  @@map("roles")
+}
+
+model RolePermission {
+  roleId        String @map("role_id") @db.Uuid
+  permissionKey String @map("permission_key")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionKey], references: [key], onDelete: Cascade)
+
+  @@id([roleId, permissionKey])
+  @@map("role_permissions")
+}
+
+// Roles give privileges; they apply wherever the user works.
+model UserRole {
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String   @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+// Where a user may sign in. A group location (e.g. "OPD") allows all login locations below it.
+model UserLocation {
+  userId     String   @map("user_id") @db.Uuid
+  locationId String   @map("location_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@id([userId, locationId])
+  @@map("user_locations")
+}
+
+// Rotating refresh tokens. Every token of one login shares a familyId, so reuse of an
+// old token can revoke the whole family.
+model RefreshToken {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  familyId   String    @map("family_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz
+  replacedBy String?   @map("replaced_by") @db.Uuid
+  // Location chosen for this login; carried over when the token rotates.
+  locationId String?   @map("location_id") @db.Uuid
+  ip         String?
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+// ─── Audit ───────────────────────────────────────────────────────────────────
+
+// Append-only. Never updated or deleted by the application.
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  patientId  String?  @map("patient_id") @db.Uuid
+  locationId String?  @map("location_id") @db.Uuid
+  before     Json?
+  after      Json?
+  metadata   Json?
+  requestId  String?  @map("request_id")
+  ip         String?
+  userAgent  String?  @map("user_agent")
+
+  @@index([occurredAt])
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([patientId])
+  @@map("audit_logs")
+}
+
+// ─── Patients ────────────────────────────────────────────────────────────────
+
+enum Sex {
+  female
+  male
+  other
+  unknown
+}
+
+// Master patient record. Only name and phone are required at registration.
+model Patient {
+  id                   String    @id @default(uuid(7)) @db.Uuid
+  mrn                  String    @unique
+  givenName            String    @map("given_name")
+  middleName           String?   @map("middle_name")
+  familyName           String    @map("family_name")
+  sex                  Sex       @default(unknown)
+  birthDate            DateTime? @map("birth_date") @db.Date
+  // True when only an approximate age was known ("about 40").
+  birthDateEstimated   Boolean   @default(false) @map("birth_date_estimated")
+  phone                String
+  // Digits only, for search and duplicate detection.
+  phoneDigits          String    @map("phone_digits")
+  email                String?
+  addressLine          String?   @map("address_line")
+  city                 String?
+  region               String?
+  country              String?   @db.Char(2)
+  occupation           String?
+  notes                String?
+  registeredFacilityId String?   @map("registered_facility_id") @db.Uuid
+  // Registered in an emergency before name/phone were known; completed later at reception.
+  isUnknown            Boolean   @default(false) @map("is_unknown")
+  isActive             Boolean   @default(true) @map("is_active")
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy            String?   @map("created_by") @db.Uuid
+  updatedBy            String?   @map("updated_by") @db.Uuid
+
+  identifiers  PatientIdentifier[]
+  contacts     PatientContact[]
+  visits           Visit[]
+  queueEntries     QueueEntry[]
+  admissions       Admission[]
+  medicationOrders MedicationOrder[]
+  appointments     Appointment[]
+  medicationDispenses MedicationDispense[]
+  surgeries        SurgeryRecord[]
+
+  @@index([phoneDigits])
+  @@index([familyName, givenName])
+  // Fuzzy (trigram) matching for search and duplicate detection; needs the pg_trgm extension.
+  @@index([givenName(ops: raw("gin_trgm_ops"))], type: Gin, map: "patients_given_name_trgm_idx")
+  @@index([familyName(ops: raw("gin_trgm_ops"))], type: Gin, map: "patients_family_name_trgm_idx")
+  @@map("patients")
+}
+
+// Kinds of patient ID a hospital records: national ID, passport, insurance number.
+model PatientIdentifierType {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  code      String  @unique
+  name      String
+  // Optional regular expression the value must match.
+  pattern   String?
+  // When true, two patients cannot share the same value.
+  isUnique  Boolean @default(true) @map("is_unique")
+  isActive  Boolean @default(true) @map("is_active")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  identifiers PatientIdentifier[]
+
+  @@map("patient_identifier_types")
+}
+
+model PatientIdentifier {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  patientId String   @map("patient_id") @db.Uuid
+  typeId    String   @map("type_id") @db.Uuid
+  value     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  patient Patient               @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  type    PatientIdentifierType @relation(fields: [typeId], references: [id])
+
+  @@unique([patientId, typeId])
+  @@index([typeId, value])
+  @@map("patient_identifiers")
+}
+
+// Next of kin, guardian or emergency contact.
+model PatientContact {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  patientId    String   @map("patient_id") @db.Uuid
+  name         String
+  relationship String?
+  phone        String?
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId])
+  @@map("patient_contacts")
+}
+
+// ─── Visits, queues and triage ──────────────────────────────────────────────
+
+enum VisitType {
+  outpatient
+  emergency
+  inpatient
+}
+
+enum VisitStatus {
+  active
+  completed
+  cancelled
+}
+
+enum TriageCategory {
+  emergency
+  urgent
+  standard
+  non_urgent
+}
+
+enum QueueStatus {
+  waiting
+  called
+  in_progress
+  completed
+  cancelled
+}
+
+// One stay at the hospital, from check-in until the patient leaves.
+model Visit {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  patientId         String          @map("patient_id") @db.Uuid
+  facilityId        String          @map("facility_id") @db.Uuid
+  type              VisitType       @default(outpatient)
+  status            VisitStatus     @default(active)
+  // Latest triage result; orders the patient in later queues.
+  triageCategory    TriageCategory? @map("triage_category")
+  // Cash patients pay at the cashier (and may be held until they pay); others are billed later.
+  paymentMode       PaymentMode     @default(cash) @map("payment_mode")
+  checkInLocationId String?         @map("check_in_location_id") @db.Uuid
+  startedAt         DateTime        @default(now()) @map("started_at") @db.Timestamptz
+  endedAt           DateTime?       @map("ended_at") @db.Timestamptz
+  createdBy         String?         @map("created_by") @db.Uuid
+
+  patient           Patient            @relation(fields: [patientId], references: [id])
+  facility          Facility           @relation(fields: [facilityId], references: [id])
+  checkInLocation   Location?          @relation(fields: [checkInLocationId], references: [id])
+  queueEntries      QueueEntry[]
+  vitalSigns        VitalSigns[]
+  triageAssessments TriageAssessment[]
+  charges           Charge[]
+  payments          Payment[]
+  clinicalNotes     ClinicalNote[]
+  diagnoses         Diagnosis[]
+  orders            ClinicalOrder[]
+  admission         Admission?
+  medicationOrders  MedicationOrder[]
+  appointment       Appointment?
+  surgeries         SurgeryRecord[]
+
+  @@index([patientId, status])
+  @@index([facilityId, status])
+  @@map("visits")
+}
+
+// A patient waiting for (or receiving) one service at one location.
+model QueueEntry {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  visitId         String          @map("visit_id") @db.Uuid
+  patientId       String          @map("patient_id") @db.Uuid
+  locationId      String          @map("location_id") @db.Uuid
+  service         LocationService
+  priority        TriageCategory?
+  // Specialty the patient needs, chosen when sending them on (optional).
+  specialtyId     String?         @map("specialty_id") @db.Uuid
+  // A specific clinician the patient should see (optional); others can still take them.
+  assignedToId    String?         @map("assigned_to_id") @db.Uuid
+  // True while a pay-before charge for this step is unpaid: visible in the queue but can't be called.
+  awaitingPayment Boolean         @default(false) @map("awaiting_payment")
+  status          QueueStatus     @default(waiting)
+  fromLocationId  String?         @map("from_location_id") @db.Uuid
+  note            String?
+  cancelReason    String?         @map("cancel_reason")
+  enteredAt       DateTime        @default(now()) @map("entered_at") @db.Timestamptz
+  calledAt        DateTime?       @map("called_at") @db.Timestamptz
+  startedAt       DateTime?       @map("started_at") @db.Timestamptz
+  completedAt     DateTime?       @map("completed_at") @db.Timestamptz
+  createdBy       String?         @map("created_by") @db.Uuid
+  calledBy        String?         @map("called_by") @db.Uuid
+  servedBy        String?         @map("served_by") @db.Uuid
+
+  visit      Visit      @relation(fields: [visitId], references: [id])
+  patient    Patient    @relation(fields: [patientId], references: [id])
+  location   Location   @relation(fields: [locationId], references: [id])
+  specialty  Specialty? @relation(fields: [specialtyId], references: [id])
+  assignedTo User?      @relation("AssignedClinician", fields: [assignedToId], references: [id], onDelete: SetNull)
+  charges    Charge[]
+
+  @@index([locationId, service, status])
+  @@index([assignedToId, status])
+  @@index([visitId])
+  @@map("queue_entries")
+}
+
+model VitalSigns {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  visitId         String   @map("visit_id") @db.Uuid
+  patientId       String   @map("patient_id") @db.Uuid
+  locationId      String?  @map("location_id") @db.Uuid
+  recordedAt      DateTime @default(now()) @map("recorded_at") @db.Timestamptz
+  recordedBy      String?  @map("recorded_by") @db.Uuid
+  temperatureC    Float?   @map("temperature_c")
+  pulse           Int?
+  respiratoryRate Int?     @map("respiratory_rate")
+  systolic        Int?
+  diastolic       Int?
+  spo2            Int?
+  weightKg        Float?   @map("weight_kg")
+  heightCm        Float?   @map("height_cm")
+  painScore       Int?     @map("pain_score")
+
+  visit            Visit             @relation(fields: [visitId], references: [id])
+  triageAssessment TriageAssessment?
+
+  @@index([patientId, recordedAt])
+  @@map("vital_signs")
+}
+
+model TriageAssessment {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  visitId        String         @map("visit_id") @db.Uuid
+  patientId      String         @map("patient_id") @db.Uuid
+  locationId     String?        @map("location_id") @db.Uuid
+  vitalSignsId   String?        @unique @map("vital_signs_id") @db.Uuid
+  category       TriageCategory
+  chiefComplaint String?        @map("chief_complaint")
+  notes          String?
+  assessedAt     DateTime       @default(now()) @map("assessed_at") @db.Timestamptz
+  assessedBy     String?        @map("assessed_by") @db.Uuid
+
+  visit      Visit       @relation(fields: [visitId], references: [id])
+  vitalSigns VitalSigns? @relation(fields: [vitalSignsId], references: [id])
+
+  @@index([visitId])
+  @@map("triage_assessments")
+}
+
+// ─── Billing ─────────────────────────────────────────────────────────────────
+
+enum PaymentMode {
+  cash
+  insurance
+  credit
+  free
+}
+
+enum BillableCategory {
+  registration
+  consultation
+  laboratory
+  imaging
+  procedure
+  medicine
+  bed
+  other
+}
+
+enum ChargeStatus {
+  unpaid
+  paid
+  waived
+  cancelled
+}
+
+enum PaymentMethod {
+  cash
+  mobile_money
+  card
+  bank_transfer
+  other
+}
+
+// Something the hospital charges for: card fee, consultation, a lab test, an X-ray…
+// Prices are in the currency's minor unit (e.g. cents) of the facility's currency.
+model BillableService {
+  id         String           @id @default(uuid(7)) @db.Uuid
+  facilityId String           @map("facility_id") @db.Uuid
+  code       String
+  name       String
+  category   BillableCategory
+  priceMinor Int              @map("price_minor")
+  isActive   Boolean          @default(true) @map("is_active")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility Facility        @relation(fields: [facilityId], references: [id])
+  rules    ChargeRule[]
+  charges  Charge[]
+  tests    OrderableTest[]
+
+  @@unique([facilityId, code])
+  @@map("billable_services")
+}
+
+// "When a patient joins the <service> queue (at <location> or anywhere), charge <billable service>,
+//  and require payment before that step (or not)."  This is how each hospital decides when patients pay.
+model ChargeRule {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  facilityId        String          @map("facility_id") @db.Uuid
+  service           LocationService
+  // Only for this location and the rooms inside it; null = every location.
+  locationId        String?         @map("location_id") @db.Uuid
+  billableServiceId String          @map("billable_service_id") @db.Uuid
+  payBefore         Boolean         @default(true) @map("pay_before")
+  // Charge only the first time in a visit (e.g. card fee), not every time the step repeats.
+  oncePerVisit      Boolean         @default(true) @map("once_per_visit")
+  isActive          Boolean         @default(true) @map("is_active")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  facility        Facility        @relation(fields: [facilityId], references: [id])
+  location        Location?       @relation(fields: [locationId], references: [id])
+  billableService BillableService @relation(fields: [billableServiceId], references: [id])
+
+  @@index([facilityId, service])
+  @@map("charge_rules")
+}
+
+// One item on a patient's bill.
+model Charge {
+  id                String       @id @default(uuid(7)) @db.Uuid
+  visitId           String       @map("visit_id") @db.Uuid
+  patientId         String       @map("patient_id") @db.Uuid
+  billableServiceId String?      @map("billable_service_id") @db.Uuid
+  description       String
+  quantity          Int          @default(1)
+  unitPriceMinor    Int          @map("unit_price_minor")
+  amountMinor       Int          @map("amount_minor")
+  currency          String       @db.Char(3)
+  status            ChargeStatus @default(unpaid)
+  // The queue step held until this is paid (pay-before charges).
+  queueEntryId      String?      @map("queue_entry_id") @db.Uuid
+  // The ordered test this charge is for (lab / imaging orders).
+  orderItemId       String?      @unique @map("order_item_id") @db.Uuid
+  paymentId         String?      @map("payment_id") @db.Uuid
+  waivedReason      String?      @map("waived_reason")
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  createdBy         String?      @map("created_by") @db.Uuid
+  settledAt         DateTime?    @map("settled_at") @db.Timestamptz
+  settledBy         String?      @map("settled_by") @db.Uuid
+
+  visit           Visit            @relation(fields: [visitId], references: [id])
+  billableService BillableService? @relation(fields: [billableServiceId], references: [id])
+  queueEntry      QueueEntry?      @relation(fields: [queueEntryId], references: [id])
+  orderItem       OrderItem?       @relation(fields: [orderItemId], references: [id])
+  payment         Payment?         @relation(fields: [paymentId], references: [id])
+
+  @@index([visitId, status])
+  @@index([status, createdAt])
+  @@map("charges")
+}
+
+model Payment {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  receiptNumber String        @unique @map("receipt_number")
+  visitId       String        @map("visit_id") @db.Uuid
+  patientId     String        @map("patient_id") @db.Uuid
+  amountMinor   Int           @map("amount_minor")
+  currency      String        @db.Char(3)
+  method        PaymentMethod
+  // Mobile-money / card / transfer reference.
+  reference     String?
+  tenderedMinor Int?          @map("tendered_minor")
+  receivedBy    String?       @map("received_by") @db.Uuid
+  receivedAt    DateTime      @default(now()) @map("received_at") @db.Timestamptz
+  locationId    String?       @map("location_id") @db.Uuid
+
+  visit   Visit    @relation(fields: [visitId], references: [id])
+  charges Charge[]
+
+  @@index([receivedAt])
+  @@map("payments")
+}
+
+// ─── Consultation: notes, diagnoses, orders ─────────────────────────────────
+
+// A clinician's note for a visit, in SOAP form. Each author keeps one note per visit and
+// edits it; every change is in the audit log.
+model ClinicalNote {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  visitId    String   @map("visit_id") @db.Uuid
+  patientId  String   @map("patient_id") @db.Uuid
+  authorId   String   @map("author_id") @db.Uuid
+  locationId String?  @map("location_id") @db.Uuid
+  // Symptoms and history, as the patient tells them.
+  subjective String?
+  // Examination findings.
+  objective  String?
+  assessment String?
+  plan       String?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  visit Visit @relation(fields: [visitId], references: [id])
+
+  @@unique([visitId, authorId])
+  @@index([patientId])
+  @@map("clinical_notes")
+}
+
+// Code list for diagnoses (ICD-10 by default; any other list can be imported).
+model DiagnosisCode {
+  code     String  @id
+  title    String
+  system   String  @default("ICD-10")
+  isActive Boolean @default(true) @map("is_active")
+
+  diagnoses Diagnosis[]
+
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "diagnosis_codes_title_trgm_idx")
+  @@map("diagnosis_codes")
+}
+
+enum DiagnosisCertainty {
+  provisional
+  confirmed
+}
+
+model Diagnosis {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  visitId     String             @map("visit_id") @db.Uuid
+  patientId   String             @map("patient_id") @db.Uuid
+  // Null for a free-text diagnosis that isn't in the code list.
+  code        String?
+  title       String
+  certainty   DiagnosisCertainty @default(provisional)
+  isPrimary   Boolean            @default(false) @map("is_primary")
+  diagnosedBy String?            @map("diagnosed_by") @db.Uuid
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  // Entered in error: kept for the record, hidden from the chart.
+  removedAt   DateTime?          @map("removed_at") @db.Timestamptz
+  removedBy   String?            @map("removed_by") @db.Uuid
+
+  visit     Visit          @relation(fields: [visitId], references: [id])
+  codeEntry DiagnosisCode? @relation(fields: [code], references: [code])
+
+  @@index([visitId])
+  @@index([patientId])
+  @@index([code])
+  @@map("diagnoses")
+}
+
+enum OrderCategory {
+  laboratory
+  imaging
+}
+
+enum OrderPriority {
+  routine
+  urgent
+}
+
+enum OrderItemStatus {
+  // Waiting for the sample to be taken / the study to be done.
+  ordered
+  // Sample taken / study performed.
+  collected
+  // Results or report entered, not yet checked.
+  resulted
+  // Checked and released to the doctor.
+  verified
+  cancelled
+}
+
+// A test the hospital offers: lab tests with their result fields, imaging studies with a report.
+// Its price lives in the linked billable service.
+model OrderableTest {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  facilityId        String        @map("facility_id") @db.Uuid
+  code              String
+  name              String
+  category          OrderCategory
+  // Lab: sample type (blood, urine…). Imaging: modality (X-ray, ultrasound, CT…).
+  specimen          String?
+  modality          String?
+  // Lab result fields: [{ code, name, unit, low, high, kind: "number" | "text" | "choice", options }].
+  parameters        Json          @default("[]")
+  billableServiceId String?       @unique @map("billable_service_id") @db.Uuid
+  isActive          Boolean       @default(true) @map("is_active")
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility        Facility         @relation(fields: [facilityId], references: [id])
+  billableService BillableService? @relation(fields: [billableServiceId], references: [id])
+  orderItems      OrderItem[]
+
+  @@unique([facilityId, code])
+  @@map("orderable_tests")
+}
+
+// What a clinician ordered at one time. The patient comes back to them when all results are verified.
+model ClinicalOrder {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  visitId      String        @map("visit_id") @db.Uuid
+  patientId    String        @map("patient_id") @db.Uuid
+  orderedById  String        @map("ordered_by_id") @db.Uuid
+  // Where the ordering clinician works; results bring the patient back here.
+  locationId   String        @map("location_id") @db.Uuid
+  priority     OrderPriority @default(routine)
+  clinicalNote String?       @map("clinical_note")
+  // Set once the patient has been sent back to the clinician with the results.
+  returnedAt   DateTime?     @map("returned_at") @db.Timestamptz
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  visit Visit       @relation(fields: [visitId], references: [id])
+  items OrderItem[]
+
+  @@index([visitId])
+  @@map("clinical_orders")
+}
+
+model OrderItem {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  orderId           String          @map("order_id") @db.Uuid
+  visitId           String          @map("visit_id") @db.Uuid
+  patientId         String          @map("patient_id") @db.Uuid
+  testId            String          @map("test_id") @db.Uuid
+  category          OrderCategory
+  status            OrderItemStatus @default(ordered)
+  // Where it is done (the lab / radiology location) and the queue step that brings the patient there.
+  performLocationId String          @map("perform_location_id") @db.Uuid
+  queueEntryId      String?         @map("queue_entry_id") @db.Uuid
+  // Lab: { parameterCode: value }. Flags: { parameterCode: "low" | "high" }.
+  results           Json?
+  flags             Json?
+  resultComment     String?         @map("result_comment")
+  // Imaging report.
+  findings          String?
+  impression        String?
+  collectedAt       DateTime?       @map("collected_at") @db.Timestamptz
+  collectedBy       String?         @map("collected_by") @db.Uuid
+  resultedAt        DateTime?       @map("resulted_at") @db.Timestamptz
+  resultedBy        String?         @map("resulted_by") @db.Uuid
+  verifiedAt        DateTime?       @map("verified_at") @db.Timestamptz
+  verifiedBy        String?         @map("verified_by") @db.Uuid
+  cancelReason      String?         @map("cancel_reason")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  order  ClinicalOrder @relation(fields: [orderId], references: [id])
+  test   OrderableTest @relation(fields: [testId], references: [id])
+  charge Charge?
+
+  @@index([performLocationId, status])
+  @@index([visitId])
+  @@index([queueEntryId])
+  @@map("order_items")
+}
+
+// ─── Inpatient / Bed Management ──────────────────────────────────────────────
+
+enum BedStatus {
+  available
+  occupied
+  cleaning
+  maintenance
+}
+
+model Ward {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  facilityId  String   @map("facility_id") @db.Uuid
+  name        String
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility Facility @relation(fields: [facilityId], references: [id])
+  beds     Bed[]
+  shifts   ShiftRoster[]
+
+  @@map("wards")
+}
+
+model Bed {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  wardId      String    @map("ward_id") @db.Uuid
+  code        String    // e.g. "B1", "Bed 42"
+  status      BedStatus @default(available)
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  ward       Ward       @relation(fields: [wardId], references: [id])
+  admissions Admission[]
+
+  @@unique([wardId, code])
+  @@map("beds")
+}
+
+model Admission {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  visitId      String    @unique @map("visit_id") @db.Uuid
+  patientId    String    @map("patient_id") @db.Uuid
+  bedId        String?   @map("bed_id") @db.Uuid
+  admittedAt   DateTime  @default(now()) @map("admitted_at") @db.Timestamptz
+  admittedBy   String?   @map("admitted_by") @db.Uuid
+  dischargedAt DateTime? @map("discharged_at") @db.Timestamptz
+  dischargedBy String?   @map("discharged_by") @db.Uuid
+  notes        String?
+
+  visit   Visit @relation(fields: [visitId], references: [id])
+  patient Patient @relation(fields: [patientId], references: [id])
+  bed     Bed?    @relation(fields: [bedId], references: [id])
+
+  @@index([patientId, dischargedAt])
+  @@map("admissions")
+}
+
+// ─── Pharmacy / Medications ──────────────────────────────────────────────────
+
+// A catalog item for medication.
+model Medication {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  code            String           @unique
+  name            String
+  genericName     String?          @map("generic_name")
+  form            String           // e.g., Tablet, Syrup, Injection
+  strength        String           // e.g., 500mg, 10mg/ml
+  isActive        Boolean          @default(true) @map("is_active")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  orders          MedicationOrder[]
+  inventory       MedicationInventory[]
+  dispenses       MedicationDispense[]
+
+  @@map("medications")
+}
+
+enum MedicationOrderStatus {
+  active
+  completed
+  discontinued
+  cancelled
+}
+
+// A doctor's prescription for a patient.
+model MedicationOrder {
+  id              String                @id @default(uuid(7)) @db.Uuid
+  visitId         String                @map("visit_id") @db.Uuid
+  patientId       String                @map("patient_id") @db.Uuid
+  medicationId    String                @map("medication_id") @db.Uuid
+  dosage          String                // e.g., "500mg" or "2 tablets"
+  route           String                // e.g., "PO" (oral), "IV"
+  frequency       String                // e.g., "BID" (twice a day), "Q8H" (every 8 hours)
+  durationDays    Int?                  @map("duration_days")
+  instructions    String?               // e.g., "Take after meals"
+  status          MedicationOrderStatus @default(active)
+  prescribedAt    DateTime              @default(now()) @map("prescribed_at") @db.Timestamptz
+  prescribedBy    String?               @map("prescribed_by") @db.Uuid
+  stoppedAt       DateTime?             @map("stopped_at") @db.Timestamptz
+  stoppedBy       String?               @map("stopped_by") @db.Uuid
+  stopReason      String?               @map("stop_reason")
+
+  visit           Visit                           @relation(fields: [visitId], references: [id])
+  patient         Patient                         @relation(fields: [patientId], references: [id])
+  medication      Medication                      @relation(fields: [medicationId], references: [id])
+  administrations MedicationAdministration[]
+  dispenses       MedicationDispense[]
+
+  @@index([patientId, status])
+  @@index([visitId])
+  @@map("medication_orders")
+}
+
+enum AdministrationStatus {
+  scheduled
+  given
+  missed
+  refused
+}
+
+// A single dose given to the patient by a nurse.
+model MedicationAdministration {
+  id              String               @id @default(uuid(7)) @db.Uuid
+  orderId         String               @map("order_id") @db.Uuid
+  scheduledTime   DateTime             @map("scheduled_time") @db.Timestamptz
+  administeredAt  DateTime?            @map("administered_at") @db.Timestamptz
+  administeredBy  String?              @map("administered_by") @db.Uuid
+  status          AdministrationStatus @default(scheduled)
+  notes           String?
+
+  order           MedicationOrder      @relation(fields: [orderId], references: [id])
+
+  @@index([orderId, scheduledTime])
+  @@map("medication_administrations")
+}
+
+model MedicationInventory {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  facilityId    String      @map("facility_id") @db.Uuid
+  medicationId  String      @map("medication_id") @db.Uuid
+  batchNumber   String      @map("batch_number")
+  expiryDate    DateTime    @map("expiry_date") @db.Date
+  quantity      Int
+  unitCostMinor Int?        @map("unit_cost_minor") // cost to hospital
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility      Facility    @relation(fields: [facilityId], references: [id])
+  medication    Medication  @relation(fields: [medicationId], references: [id])
+
+  @@unique([facilityId, medicationId, batchNumber])
+  @@map("medication_inventory")
+}
+
+model MedicationDispense {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  orderId         String?          @map("order_id") @db.Uuid // Linked to prescription if any
+  patientId       String           @map("patient_id") @db.Uuid
+  medicationId    String           @map("medication_id") @db.Uuid
+  quantity        Int
+  dispensedAt     DateTime         @default(now()) @map("dispensed_at") @db.Timestamptz
+  dispensedById   String           @map("dispensed_by_id") @db.Uuid
+  // The facility whose stock it came from (null only for rows created before this column existed).
+  facilityId      String?          @map("facility_id") @db.Uuid
+
+  order           MedicationOrder? @relation(fields: [orderId], references: [id])
+  patient         Patient          @relation(fields: [patientId], references: [id])
+  medication      Medication       @relation(fields: [medicationId], references: [id])
+  dispensedBy     User             @relation(fields: [dispensedById], references: [id])
+  facility        Facility?        @relation(fields: [facilityId], references: [id])
+
+  @@index([patientId])
+  @@index([orderId])
+  @@index([facilityId, dispensedAt])
+  @@map("medication_dispenses")
+}
+
+// ─── Appointments ────────────────────────────────────────────────────────────
+
+enum AppointmentStatus {
+  scheduled
+  checked_in
+  cancelled
+  no_show
+}
+
+model Appointment {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  patientId       String?           @map("patient_id") @db.Uuid
+  patientName     String?           @map("patient_name") // For unregistered patients
+  patientPhone    String?           @map("patient_phone")
+  facilityId      String            @map("facility_id") @db.Uuid
+  providerId      String?           @map("provider_id") @db.Uuid
+  specialtyId     String?           @map("specialty_id") @db.Uuid
+  startTime       DateTime          @map("start_time") @db.Timestamptz
+  endTime         DateTime          @map("end_time") @db.Timestamptz
+  status          AppointmentStatus @default(scheduled)
+  reason          String?
+  notes           String?
+  visitId         String?           @unique @map("visit_id") @db.Uuid
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy       String?           @map("created_by") @db.Uuid
+
+  patient         Patient?          @relation(fields: [patientId], references: [id])
+  facility        Facility          @relation(fields: [facilityId], references: [id])
+  provider        User?             @relation("AppointmentProvider", fields: [providerId], references: [id])
+  specialty       Specialty?        @relation(fields: [specialtyId], references: [id])
+  visit           Visit?            @relation(fields: [visitId], references: [id])
+
+  @@index([facilityId, startTime])
+  @@index([patientId])
+  @@index([providerId])
+  @@map("appointments")
+}
+
+// ─── Surgery / Operating Theatre ─────────────────────────────────────────────
+
+model OperatingTheatre {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  facilityId      String          @map("facility_id") @db.Uuid
+  name            String
+  isActive        Boolean         @default(true) @map("is_active")
+  
+  facility        Facility        @relation(fields: [facilityId], references: [id])
+  surgeries       SurgeryRecord[]
+
+  @@map("operating_theatres")
+}
+
+enum SurgeryStatus {
+  scheduled
+  in_progress
+  recovery
+  completed
+  cancelled
+}
+
+model SurgeryRecord {
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  visitId             String             @map("visit_id") @db.Uuid
+  patientId           String             @map("patient_id") @db.Uuid
+  theatreId           String             @map("theatre_id") @db.Uuid
+  
+  primarySurgeonId    String?            @map("primary_surgeon_id") @db.Uuid
+  anesthesiologistId  String?            @map("anesthesiologist_id") @db.Uuid
+  
+  status              SurgeryStatus      @default(scheduled)
+  
+  scheduledTime       DateTime           @map("scheduled_time") @db.Timestamptz
+  startTime           DateTime?          @map("start_time") @db.Timestamptz
+  endTime             DateTime?          @map("end_time") @db.Timestamptz
+  
+  preOpDiagnosis      String?            @map("pre_op_diagnosis")
+  postOpDiagnosis     String?            @map("post_op_diagnosis")
+  operationPerformed  String?            @map("operation_performed")
+  
+  surgeonNotes        String?            @map("surgeon_notes")
+  anesthesiaNotes     String?            @map("anesthesia_notes")
+  
+  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  visit               Visit              @relation(fields: [visitId], references: [id])
+  patient             Patient            @relation(fields: [patientId], references: [id])
+  theatre             OperatingTheatre   @relation(fields: [theatreId], references: [id])
+  primarySurgeon      User?              @relation("PrimarySurgeon", fields: [primarySurgeonId], references: [id])
+  anesthesiologist    User?              @relation("Anesthesiologist", fields: [anesthesiologistId], references: [id])
+
+  @@index([theatreId, scheduledTime])
+  @@index([patientId])
+  @@map("surgery_records")
+}
+
+// ─── Human Resources & Payroll ──────────────────────────────────────────────
+
+enum ShiftType {
+  day
+  night
+  on_call
+}
+
+model ShiftRoster {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  userId          String       @map("user_id") @db.Uuid
+  facilityId      String       @map("facility_id") @db.Uuid
+  wardId          String?      @map("ward_id") @db.Uuid // Optional: if assigned to a specific ward
+  
+  shiftType       ShiftType    @default(day) @map("shift_type")
+  startTime       DateTime     @map("start_time") @db.Timestamptz
+  endTime         DateTime     @map("end_time") @db.Timestamptz
+  
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+
+  user            User         @relation(fields: [userId], references: [id])
+  facility        Facility     @relation(fields: [facilityId], references: [id])
+  ward            Ward?        @relation(fields: [wardId], references: [id])
+
+  @@index([facilityId, startTime])
+  @@map("shift_rosters")
+}
+
+enum PayrollStatus {
+  draft
+  paid
+}
+
+model PayrollRecord {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  userId          String       @map("user_id") @db.Uuid
+  
+  periodStart     DateTime     @map("period_start") @db.Date
+  periodEnd       DateTime     @map("period_end") @db.Date
+  
+  baseSalaryMinor Int          @map("base_salary_minor")
+  shiftBonusMinor Int          @default(0) @map("shift_bonus_minor")
+  totalAmountMinor Int         @map("total_amount_minor")
+  
+  status          PayrollStatus @default(draft)
+  
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+
+  user            User         @relation(fields: [userId], references: [id])
+
+  @@index([userId, periodStart])
+  @@map("payroll_records")
+}
+
+// ─── Ambulance Dispatch ──────────────────────────────────────────────────────
+
+enum AmbulanceStatus {
+  available
+  dispatched
+  maintenance
+}
+
+model Ambulance {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  facilityId      String          @map("facility_id") @db.Uuid
+  vehicleNumber   String          @map("vehicle_number")
+  model           String?
+  status          AmbulanceStatus @default(available)
+  isActive        Boolean         @default(true) @map("is_active")
+  
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility        Facility        @relation(fields: [facilityId], references: [id])
+  dispatches      AmbulanceDispatch[]
+
+  @@map("ambulances")
+}
+
+enum DispatchStatus {
+  en_route
+  arrived
+  completed
+  cancelled
+}
+
+model AmbulanceDispatch {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  ambulanceId     String          @map("ambulance_id") @db.Uuid
+  driverId        String?         @map("driver_id") @db.Uuid
+  
+  pickupLocation  String          @map("pickup_location")
+  patientName     String?         @map("patient_name")
+  emergencyDetails String?        @map("emergency_details")
+  
+  status          DispatchStatus  @default(en_route)
+  
+  dispatchTime    DateTime        @default(now()) @map("dispatch_time") @db.Timestamptz
+  arrivalTime     DateTime?       @map("arrival_time") @db.Timestamptz
+  
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  ambulance       Ambulance       @relation(fields: [ambulanceId], references: [id])
+  driver          User?           @relation(fields: [driverId], references: [id])
+
+  @@index([status])
+  @@map("ambulance_dispatches")
+}

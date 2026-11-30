@@ -1,0 +1,38 @@
+import { DbClient, prisma } from "../../config/database.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import { patientSummarySelect } from "../patients/patients.types.js";
+import { staffNameSelect } from "../users/users.types.js";
+
+const appointmentInclude = {
+  patient: { select: patientSummarySelect },
+  provider: { select: staffNameSelect },
+  specialty: { select: { id: true, name: true } },
+} satisfies Prisma.AppointmentInclude;
+
+export const appointmentsRepository = {
+  findForFacility: (facilityId: string, startDate: Date, endDate: Date, db: DbClient = prisma) =>
+    db.appointment.findMany({
+      where: { facilityId, startTime: { gte: startDate, lte: endDate } },
+      include: appointmentInclude,
+      orderBy: { startTime: "asc" },
+    }),
+
+  findForPatient: (patientId: string, db: DbClient = prisma) =>
+    db.appointment.findMany({ where: { patientId }, include: appointmentInclude, orderBy: { startTime: "desc" } }),
+
+  find: (id: string, db: DbClient = prisma) => db.appointment.findUnique({ where: { id } }),
+
+  patientExists: async (id: string, db: DbClient = prisma) => Boolean(await db.patient.findUnique({ where: { id }, select: { id: true } })),
+
+  findActiveUser: (id: string, db: DbClient = prisma) =>
+    db.user.findFirst({ where: { id, status: "active" }, select: { id: true } }),
+
+  findVisit: (id: string, db: DbClient = prisma) =>
+    db.visit.findUnique({ where: { id }, select: { id: true, patientId: true, facilityId: true } }),
+
+  create: (data: Prisma.AppointmentUncheckedCreateInput, db: DbClient = prisma) =>
+    db.appointment.create({ data, include: appointmentInclude }),
+
+  update: (id: string, data: Prisma.AppointmentUncheckedUpdateInput, db: DbClient = prisma) =>
+    db.appointment.update({ where: { id }, data, include: appointmentInclude }),
+};
