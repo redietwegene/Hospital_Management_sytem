@@ -112,7 +112,7 @@ export const SpecialtiesCard = ({ canManage }: { canManage: boolean }) => {
                 <Typography variant="body2" noWrap>
                   {s.name}
                 </Typography>
-                <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                <Typography variant="caption" color="textSecondary" sx={{ fontFamily: "monospace" }}>
                   {s.code}
                   {s.staffCount ? ` · ${s.staffCount} staff` : ""}
                 </Typography>

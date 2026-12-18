@@ -17,7 +17,7 @@ export const AuthLayout = ({ title, subtitle, children }: { title: string; subti
             <Box>
               <Typography variant="h5">{title}</Typography>
               {subtitle && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {subtitle}
                 </Typography>
               )}

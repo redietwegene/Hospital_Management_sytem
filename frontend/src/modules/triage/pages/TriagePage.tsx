@@ -81,7 +81,7 @@ const TriageForm = ({ visit }: { visit: VisitDetail }) => {
     if (!category) return;
     setError(null);
     try {
-      await record.mutateAsync({
+      const result = await record.mutateAsync({
         visitId: visit.id,
         input: {
           category,
@@ -94,7 +94,11 @@ const TriageForm = ({ visit }: { visit: VisitDetail }) => {
           endVisit: !!entryId && nextMode === "end",
         },
       });
-      notify(`Triage saved for ${fullName(patient)}`);
+      if (result.queue?.next?.awaitingPayment) {
+        notify(`Triage saved — next: send ${fullName(patient)} to the Cashier to pay`, "warning");
+      } else {
+        notify(`Triage saved for ${fullName(patient)}`);
+      }
       navigate(entryId ? "/queue" : `/patients/${patient.id}`);
     } catch (err) {
       setError(errorMessage(err));
@@ -167,7 +171,7 @@ const TriageForm = ({ visit }: { visit: VisitDetail }) => {
                     );
                   })}
                 </Grid>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   BMI: {bmiValue ?? "—"}
                   {patient.ageYears != null && patient.ageYears < 15 && " · Child: pulse, breathing and blood pressure are not flagged (age-specific ranges)."}
                 </Typography>
@@ -211,6 +215,9 @@ const TriageForm = ({ visit }: { visit: VisitDetail }) => {
                       </Box>
                     </Button>
                   ))}
+                  {(category === "emergency" || category === "urgent") && (
+                    <Alert severity="info">Treated first: this patient won't be held for payment. Any fees stay on the bill.</Alert>
+                  )}
                 </Stack>
               </CardContent>
             </Card>

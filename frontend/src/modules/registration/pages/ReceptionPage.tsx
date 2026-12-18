@@ -105,7 +105,7 @@ export const ReceptionPage = () => {
         ) : (
           <>
             {!q && (
-              <Typography variant="overline" color="text.secondary" sx={{ px: 2 }}>
+              <Typography variant="overline" color="textSecondary" sx={{ px: 2 }}>
                 Recently registered or updated
               </Typography>
             )}
@@ -145,7 +145,7 @@ export const ReceptionPage = () => {
                     <TableRow>
                       <TableCell colSpan={5} align="center" sx={{ py: 6 }}>
                         <Stack spacing={1.5} sx={{ alignItems: "center" }}>
-                          <Typography color="text.secondary">
+                          <Typography color="textSecondary">
                             {q ? `No patient found for “${q}”.` : "No patients registered yet."}
                           </Typography>
                           {can("patients.create") && (

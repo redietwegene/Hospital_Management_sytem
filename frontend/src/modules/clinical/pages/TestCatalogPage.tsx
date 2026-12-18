@@ -98,7 +98,7 @@ export const TestCatalogPage = () => {
                     <TableCell>{(tab === "laboratory" ? t.specimen : t.modality) ?? "—"}</TableCell>
                     {tab === "laboratory" && (
                       <TableCell>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" color="textSecondary">
                           {t.parameters.map((p) => p.name).join(", ") || "Free text"}
                         </Typography>
                       </TableCell>
@@ -289,7 +289,7 @@ const TestDialog = ({
               <Typography variant="subtitle2" sx={{ mb: 1 }}>
                 Result fields
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+              <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
                 Numbers are flagged low / high outside the normal range. For choices, list the answers and which of them are abnormal. Leave
                 empty for a single free-text result.
               </Typography>
@@ -406,7 +406,7 @@ const TestDialog = ({
                 Add result field
               </Button>
               {rows.some((r) => r.kind === "number" && (r.low || r.high)) && (
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>
                   Ranges:{" "}
                   {rows
                     .filter((r) => r.kind === "number")

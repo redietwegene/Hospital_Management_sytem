@@ -171,7 +171,7 @@ export const QueuePage = () => {
             <LoadError error={queue.error} onRetry={() => queue.refetch()} />
           </Box>
         ) : items.length === 0 ? (
-          <Typography color="text.secondary" sx={{ p: 6, textAlign: "center" }}>
+          <Typography color="textSecondary" sx={{ p: 6, textAlign: "center" }}>
             Nobody is waiting.
           </Typography>
         ) : (
@@ -194,7 +194,6 @@ export const QueuePage = () => {
                   borderLeft: 6,
                   borderLeftColor: triage ? `${triage.color}.main` : "divider",
                   bgcolor: entry.status === "in_progress" ? "action.hover" : undefined,
-                  opacity: entry.awaitingPayment ? 0.6 : 1,
                 }}
               >
                 <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -219,10 +218,15 @@ export const QueuePage = () => {
                       />
                     )}
                   </Stack>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     {entry.patient.mrn} · {ageLabel(entry.patient)} · {sexLabel(entry.patient.sex)}
                     {entry.fromLocation && ` · from ${entry.fromLocation.name}`}
                   </Typography>
+                  {entry.awaitingPayment && (
+                    <Typography variant="body2" color="warning" sx={{ mt: 0.5, fontWeight: 600 }}>
+                      Next: pay at Cashier
+                    </Typography>
+                  )}
                   {entry.note && (
                     <Typography variant="body2" sx={{ mt: 0.5 }}>
                       Note: {entry.note}

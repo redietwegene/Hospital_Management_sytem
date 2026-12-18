@@ -217,7 +217,7 @@ const Consultation = ({ chart }: { chart: Chart }) => {
                 <CardContent>
                   {NOTE_FIELDS.filter((f) => n[f.key]).map((f) => (
                     <Box key={f.key} sx={{ mb: 1 }}>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {f.label}
                       </Typography>
                       <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
@@ -381,7 +381,7 @@ const DiagnosesCard = ({ chart, editable }: { chart: Chart; editable: boolean })
           </Stack>
         )}
         {chart.diagnoses.length === 0 ? (
-          <Typography color="text.secondary">No diagnosis yet.</Typography>
+          <Typography color="textSecondary">No diagnosis yet.</Typography>
         ) : (
           <Stack divider={<Divider />}>
             {chart.diagnoses.map((d) => (
@@ -402,7 +402,7 @@ const DiagnosesCard = ({ chart, editable }: { chart: Chart; editable: boolean })
                     {d.code && <b>{d.code} </b>}
                     {d.title}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {d.diagnosedByName}
                   </Typography>
                 </Box>
@@ -459,7 +459,7 @@ const PrescriptionsCard = ({ chart, editable }: { chart: Chart; editable: boolea
         />
         <CardContent>
           {orders.length === 0 ? (
-            <Typography color="text.secondary">No medications prescribed yet.</Typography>
+            <Typography color="textSecondary">No medications prescribed yet.</Typography>
           ) : (
             <Stack spacing={2} divider={<Divider />}>
               {orders.map((o) => (
@@ -472,11 +472,11 @@ const PrescriptionsCard = ({ chart, editable }: { chart: Chart; editable: boolea
                     {o.dosage} {o.route} {o.frequency} {o.durationDays ? `for ${o.durationDays} days` : ""}
                   </Typography>
                   {o.instructions && (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       Sig: {o.instructions}
                     </Typography>
                   )}
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     Prescribed on {new Date(o.prescribedAt).toLocaleString()}
                   </Typography>
                 </Box>
@@ -607,12 +607,12 @@ const OrdersCard = ({ chart }: { chart: Chart }) => {
       <CardHeader title="Lab & imaging" subheader="Results appear here once the lab / radiology releases them." />
       <CardContent>
         {chart.orders.length === 0 ? (
-          <Typography color="text.secondary">Nothing ordered in this visit.</Typography>
+          <Typography color="textSecondary">Nothing ordered in this visit.</Typography>
         ) : (
           <Stack spacing={2} divider={<Divider />}>
             {chart.orders.map((o) => (
               <Box key={o.id}>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {new Date(o.createdAt).toLocaleString()} · {o.orderedByName}
                   {o.priority === "urgent" && " · URGENT"}
                   {o.clinicalNote && ` · ${o.clinicalNote}`}
@@ -624,7 +624,7 @@ const OrdersCard = ({ chart }: { chart: Chart }) => {
                       <Chip size="small" color={ITEM_STATUS[i.status].color} label={ITEM_STATUS[i.status].label} />
                       {i.awaitingPayment && i.status === "ordered" && <Chip size="small" color="warning" label="Not paid yet" />}
                       {i.charge?.amountMinor != null && i.charge.currency && i.charge.status !== "cancelled" && (
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="textSecondary">
                           {formatMoney(i.charge.amountMinor, i.charge.currency)}
                         </Typography>
                       )}
@@ -638,7 +638,7 @@ const OrdersCard = ({ chart }: { chart: Chart }) => {
                         )}
                     </Stack>
                     {i.status === "cancelled" && i.cancelReason && (
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {i.cancelReason}
                       </Typography>
                     )}
@@ -703,7 +703,7 @@ const TriageCard = ({ chart }: { chart: Chart }) => {
       <CardHeader title="Triage & vital signs" subheader={t ? new Date(t.assessedAt).toLocaleString() : undefined} />
       <CardContent>
         {!t ? (
-          <Typography color="text.secondary">Not triaged.</Typography>
+          <Typography color="textSecondary">Not triaged.</Typography>
         ) : (
           <>
             {t.chiefComplaint && (
@@ -714,7 +714,7 @@ const TriageCard = ({ chart }: { chart: Chart }) => {
             <Grid container spacing={1}>
               {rows.map(([label, value, unit]) => (
                 <Grid key={label as string} size={6}>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {label}
                   </Typography>
                   <Typography sx={{ fontWeight: 600 }}>
@@ -740,7 +740,7 @@ const HistoryCard = ({ chart }: { chart: Chart }) => (
     <CardHeader title="Previous visits" />
     <CardContent>
       {chart.history.length === 0 ? (
-        <Typography color="text.secondary">First visit.</Typography>
+        <Typography color="textSecondary">First visit.</Typography>
       ) : (
         <Stack spacing={1.5}>
           {chart.history.map((h) => (
@@ -749,7 +749,7 @@ const HistoryCard = ({ chart }: { chart: Chart }) => (
                 {new Date(h.startedAt).toLocaleDateString()} {h.type === "emergency" && "· Emergency"}
               </Typography>
               {h.diagnoses.length === 0 ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   No diagnosis recorded
                 </Typography>
               ) : (

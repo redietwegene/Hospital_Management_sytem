@@ -5,6 +5,7 @@ import { auditService } from "../audit/audit.service.js";
 import { AuthUser } from "../auth/auth.types.js";
 import { canSeeMoney } from "../billing/billing.access.js";
 import { billingRepository } from "../billing/billing.repository.js";
+import { canHoldForPayment } from "../billing/payment-hold.js";
 import { toPatientSummary } from "../patients/patients.types.js";
 import { registrationRepository } from "../registration/registration.repository.js";
 import { registrationService } from "../registration/registration.service.js";
@@ -381,7 +382,7 @@ export const clinicalService = {
       );
       for (const [category, categoryTests] of groups) {
         const place = places.get(category)!;
-        const payFirst = payment[category] && visit.paymentMode === "cash" && visit.type !== "emergency";
+        const payFirst = payment[category] && canHoldForPayment(visit);
         const names = categoryTests.map((t) => t.name).join(", ");
         // One queue step per place: tests ordered later are added to it.
         const open = await clinicalRepository.findOpenEntry(visitId, place.id, place.service, tx);

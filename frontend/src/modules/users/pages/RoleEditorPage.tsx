@@ -235,7 +235,7 @@ const RoleForm = ({ roleId, initial, modules, templates, initialTemplateKey }: R
                 {selectedSensitive.length > 0 && (
                   <>
                     <Divider sx={{ my: 1.5 }} />
-                    <Typography variant="body2" color="warning.main" sx={{ fontWeight: 600, mb: 1 }}>
+                    <Typography variant="body2" color="warning" sx={{ fontWeight: 600, mb: 1 }}>
                       {selectedSensitive.length} sensitive privilege{selectedSensitive.length === 1 ? "" : "s"}
                     </Typography>
                     <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>

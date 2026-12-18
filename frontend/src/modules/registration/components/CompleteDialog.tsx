@@ -71,7 +71,7 @@ export const CompleteDialog = ({
               <TextField label="Note for the next desk" value={note} onChange={(e) => setNote(e.target.value)} multiline />
             </>
           ) : (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               The patient will be removed from every queue they are still waiting in.
             </Typography>
           )}

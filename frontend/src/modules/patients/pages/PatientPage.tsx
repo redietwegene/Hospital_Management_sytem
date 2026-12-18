@@ -19,7 +19,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { LoadError, Loading } from "../../../components/common/QueryState";
 import { useAuth } from "../../auth/auth-context";
@@ -31,7 +31,7 @@ import { ageLabel, fullName, sexLabel, usePatient, usePatientVisits } from "../p
 
 const Field = ({ label, value }: { label: string; value: string | null | undefined }) => (
   <Box>
-    <Typography variant="caption" color="text.secondary">
+    <Typography variant="caption" color="textSecondary">
       {label}
     </Typography>
     <Typography variant="body2">{value || "—"}</Typography>
@@ -42,6 +42,7 @@ const VISIT_STATUS = { active: "Open", completed: "Completed", cancelled: "Cance
 
 export const PatientPage = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { can, location } = useAuth();
   const patient = usePatient(id);
   const visits = usePatientVisits(id);
@@ -101,7 +102,7 @@ export const PatientPage = () => {
           <CardContent>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
               <Typography sx={{ fontWeight: 700 }}>Open visit</Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 since {new Date(activeVisit.startedAt).toLocaleString()}
               </Typography>
               {triageInfo(activeVisit.triageCategory) && (
@@ -118,6 +119,21 @@ export const PatientPage = () => {
                 />
               ))}
             </Box>
+            {activeVisit.queueEntries.some((e) => e.awaitingPayment && (e.status === "waiting" || e.status === "called")) && (
+              <Alert
+                severity="warning"
+                sx={{ mt: 2 }}
+                action={
+                  can("billing.payments.collect") && (
+                    <Button color="inherit" size="small" onClick={() => navigate(`/cashier?visit=${activeVisit.id}`)}>
+                      Take payment
+                    </Button>
+                  )
+                }
+              >
+                Next: pay at Cashier
+              </Alert>
+            )}
           </CardContent>
         </Card>
       )}
@@ -148,7 +164,7 @@ export const PatientPage = () => {
               <CardHeader title="Emergency contacts" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
               <CardContent sx={{ pt: 0 }}>
                 {p.contacts.length === 0 ? (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     None recorded.
                   </Typography>
                 ) : (

@@ -99,7 +99,7 @@ export const RoutesDialog = ({ location, locations, onClose }: { location: Locat
           <Loading />
         ) : (
           <Stack spacing={2}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               The first row that matches the patient's age is suggested when sending a patient on. Leave ages empty for
               everyone. Example: Triage Child for age under 15, Triage Adult for 15 and over.
             </Typography>

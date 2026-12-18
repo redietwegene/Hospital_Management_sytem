@@ -26,7 +26,7 @@ export const OrderPaymentCard = () => {
     <Card sx={{ mb: 2 }}>
       <CardHeader
         title="Lab & imaging payment"
-        subheader="Each test is charged at its own price when the doctor orders it. Emergency, insurance, credit and free patients are never made to wait."
+        subheader="Each test is charged at its own price when the doctor orders it. Emergency, urgent (by triage), insurance, credit and free patients are never made to wait."
       />
       <CardContent>
         {payment.data && (
@@ -53,7 +53,7 @@ export const OrderPaymentCard = () => {
             />
           </Stack>
         )}
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+        <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
           When off, the tests are done first and the patient pays before leaving.
         </Typography>
       </CardContent>

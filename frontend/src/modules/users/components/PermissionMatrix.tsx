@@ -129,7 +129,7 @@ export const PermissionMatrix = ({
       </Stack>
 
       {visibleModules.length === 0 && (
-        <Typography color="text.secondary" sx={{ py: 4, textAlign: "center" }}>
+        <Typography color="textSecondary" sx={{ py: 4, textAlign: "center" }}>
           No privileges match.
         </Typography>
       )}
@@ -201,7 +201,7 @@ export const PermissionMatrix = ({
                                 </Tooltip>
                               )}
                             </Stack>
-                            <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                            <Typography variant="caption" color="textSecondary" sx={{ fontFamily: "monospace" }}>
                               {permission.key}
                             </Typography>
                           </Box>

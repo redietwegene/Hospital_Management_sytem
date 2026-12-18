@@ -129,7 +129,7 @@ export const RolesPage = () => {
                           {role.isSystem && <Chip size="small" icon={<LockIcon />} label="Built-in" />}
                         </Stack>
                         {role.description && (
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" color="textSecondary">
                             {role.description}
                           </Typography>
                         )}

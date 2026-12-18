@@ -168,7 +168,7 @@ export const AuditLogPage = () => {
             <DialogTitle>{actionLabel(open.action)}</DialogTitle>
             <DialogContent>
               <Stack spacing={2}>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {formatTime(open.occurredAt)} · {actorName(open)} · {open.ip ?? "unknown IP"}
                   <br />
                   <code>{open.action}</code> on {open.entityType} {open.entityId ?? ""}
@@ -176,7 +176,7 @@ export const AuditLogPage = () => {
                 <JsonBlock label="Before" value={open.before} />
                 <JsonBlock label="After" value={open.after} />
                 <JsonBlock label="Details" value={open.metadata} />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="textSecondary">
                   Request {open.requestId ?? "—"} · {open.userAgent ?? ""}
                 </Typography>
               </Stack>

@@ -132,7 +132,7 @@ export const theme = createTheme({
         sizeSmall: { minHeight: 30, paddingInline: 10 },
         // Disabled primary actions stay recognisable as the main action, just faded.
         contained: ({ theme }) => ({
-          "&.Mui-disabled": {
+          "&.MuiButton-colorPrimary.Mui-disabled": {
             backgroundColor: theme.vars.palette.primary.main,
             color: theme.vars.palette.primary.contrastText,
             opacity: 0.4,

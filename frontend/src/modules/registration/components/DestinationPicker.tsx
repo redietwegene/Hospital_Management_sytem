@@ -110,7 +110,7 @@ export const DestinationPicker = ({ patientId, value, onChange, label = "Send to
 
       {suggestions.length > 0 ? (
         <Box>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             Suggested {specialtyId ? "for this specialty" : "for this patient"} — least busy first
           </Typography>
           <Stack spacing={1} sx={{ mt: 0.5 }}>
@@ -138,7 +138,7 @@ export const DestinationPicker = ({ patientId, value, onChange, label = "Send to
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       {s.locationName} — {serviceLabel(s.service)}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {waitingText(s.waiting)}
                     </Typography>
                   </Box>
@@ -150,7 +150,7 @@ export const DestinationPicker = ({ patientId, value, onChange, label = "Send to
         </Box>
       ) : (
         specialtyId && (
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             No clinic or on-duty specialist for this specialty right now — choose a destination below.
           </Typography>
         )
@@ -195,7 +195,7 @@ export const DestinationPicker = ({ patientId, value, onChange, label = "Send to
               />
               {clinicianName(c)}
               {c.specialty && (
-                <Typography component="span" variant="body2" color="text.secondary" sx={{ ml: 1 }}>
+                <Typography component="span" variant="body2" color="textSecondary" sx={{ ml: 1 }}>
                   · {c.specialty.name}
                 </Typography>
               )}

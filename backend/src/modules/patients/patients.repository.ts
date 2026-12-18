@@ -94,7 +94,7 @@ export const patientsRepository = {
         checkInLocation: { select: { id: true, name: true } },
         queueEntries: {
           orderBy: { enteredAt: "asc" },
-          select: { id: true, service: true, status: true, enteredAt: true, completedAt: true, location: { select: { id: true, name: true } } },
+          select: { id: true, service: true, status: true, awaitingPayment: true, enteredAt: true, completedAt: true, location: { select: { id: true, name: true } } },
         },
       },
     }),

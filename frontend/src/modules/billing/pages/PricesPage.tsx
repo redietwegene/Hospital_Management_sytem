@@ -144,7 +144,7 @@ const RuleDialog = ({ services, currency, onClose }: { services: BillableService
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
           {error && <Alert severity="error">{error}</Alert>}
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             When a patient is sent to…
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -190,7 +190,7 @@ const RuleDialog = ({ services, currency, onClose }: { services: BillableService
             label="Charge only once per visit"
           />
           <Alert severity="info">
-            Emergency visits and insurance / credit / free patients are never held — they are charged but pay later. A rule for
+            Emergency visits, patients triaged Emergency or Urgent, and insurance / credit / free patients are never held — they are charged but pay later. A rule for
             a specific location replaces the "any location" rule there.
           </Alert>
         </Stack>
@@ -251,7 +251,7 @@ export const PricesPage = () => {
         />
         <Divider />
         {rules.data.length === 0 ? (
-          <Typography color="text.secondary" sx={{ p: 3 }}>
+          <Typography color="textSecondary" sx={{ p: 3 }}>
             No rules — nobody is charged automatically.
           </Typography>
         ) : (
@@ -272,8 +272,8 @@ export const PricesPage = () => {
                   {formatMoney(r.billableService.priceMinor, currency)}
                   {!r.payBefore && " (pays later, is not stopped)"}
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {r.oncePerVisit ? "Charged once per visit." : "Charged every time."} Emergency, insurance, credit and free patients are
+                <Typography variant="caption" color="textSecondary">
+                  {r.oncePerVisit ? "Charged once per visit." : "Charged every time."} Emergency, urgent, insurance, credit and free patients are
                   never stopped.
                   {!r.isActive && " This rule is switched off."}
                   {!r.billableService.isActive && " The service is inactive, so nothing is charged."}

@@ -41,7 +41,7 @@ const StatCard = ({ label, value, icon, loading }: { label: string; value: React
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
         <Box sx={{ p: 1.25, borderRadius: 2, bgcolor: "action.hover", color: "primary.main", display: "flex" }}>{icon}</Box>
         <Box>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {label}
           </Typography>
           <Typography variant="h5">{loading ? <Skeleton width={48} /> : value}</Typography>
@@ -173,7 +173,7 @@ export const DashboardPage = () => {
                   <ListItem
                     key={log.id}
                     secondaryAction={
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {new Date(log.occurredAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </Typography>
                     }

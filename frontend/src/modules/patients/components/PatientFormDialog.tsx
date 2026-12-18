@@ -15,16 +15,15 @@ import {
   DialogContent,
   DialogTitle,
   Grid,
+  Link,
   List,
   ListItem,
   ListItemText,
   Stack,
   TextField,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 import { useNotify } from "../../../components/common/notifier-context";
 import { useDebounced } from "../../../hooks/useDebounced";
 import { errorMessage } from "../../../services/http/errors";
@@ -39,6 +38,8 @@ import {
   type PatientInput,
 } from "../patients.api";
 
+import { SexSelect } from "./SexSelect";
+
 interface PatientFormDialogProps {
   // Editing an existing patient; omit to register a new one.
   patient?: PatientDetail;
@@ -51,29 +52,6 @@ interface PatientFormDialogProps {
 }
 
 type BirthMode = "date" | "estimate";
-
-// A labelled block of the form ("Name", "Contact"…), as on paper registration forms.
-const FormSection = ({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) => (
-  <Box>
-    <Stack direction="row" spacing={1} sx={{ alignItems: "baseline", mb: 1.25 }}>
-      <Typography variant="overline" color="text.secondary">
-        {title}
-      </Typography>
-      {hint && (
-        <Typography variant="caption" color="text.disabled">
-          {hint}
-        </Typography>
-      )}
-    </Stack>
-    {children}
-  </Box>
-);
-
-const FieldLabel = ({ children }: { children: React.ReactNode }) => (
-  <Typography variant="caption" component="div" color="text.secondary" sx={{ fontWeight: 600, mb: 0.5 }}>
-    {children}
-  </Typography>
-);
 
 // "34 years", "8 months" — shown next to the date of birth so the clerk can double-check it.
 const ageFromDate = (iso: string) => {
@@ -181,7 +159,21 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
   };
 
   return (
-    <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="md" fullWidth>
+    <Dialog open onClose={save.isPending ? undefined : onClose}
+      maxWidth="md"
+      fullWidth
+      slotProps={{
+        paper: {
+          component: "form",
+          noValidate: true,
+          // Enter in any field registers the patient.
+          onSubmit: (e: FormEvent) => {
+            e.preventDefault();
+            if (valid && !save.isPending) void submit();
+          },
+        } as object,
+      }}
+    >
       <DialogTitle component="div">
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
           <Box
@@ -202,7 +194,7 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
             <Typography variant="h6" component="h2" sx={{ lineHeight: 1.3 }}>
               {patient ? `Edit ${fullName(patient)}` : "Register new patient"}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {patient ? `MRN ${patient.mrn}` : "Only name and phone are required. Everything else can be added later."}
             </Typography>
           </Box>
@@ -251,111 +243,81 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
             </Alert>
           )}
 
-          <FormSection title="Name">
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <TextField label="Given name" value={givenName} onChange={(e) => setGivenName(e.target.value)} required autoFocus />
-              </Grid>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <TextField label="Middle / father's name" value={middleName} onChange={(e) => setMiddleName(e.target.value)} />
-              </Grid>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <TextField label="Family name" value={familyName} onChange={(e) => setFamilyName(e.target.value)} required />
-              </Grid>
+          <Grid container spacing={2}>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <TextField label="Given name" value={givenName} onChange={(e) => setGivenName(e.target.value)} required autoFocus />
             </Grid>
-          </FormSection>
-
-          <FormSection title="Contact">
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 6 }}>
-                <TextField
-                  label="Phone number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  error={phone.length > 0 && !phoneValid}
-                  helperText={phone.length > 0 && !phoneValid ? "Enter at least 5 digits" : "Patient's or guardian's phone"}
-                  slotProps={{ htmlInput: { inputMode: "tel" } }}
-                />
-              </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <TextField label="Middle / father's name" value={middleName} onChange={(e) => setMiddleName(e.target.value)} />
             </Grid>
-          </FormSection>
-
-          <FormSection title="Sex & age">
-            <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
-              <Grid size={{ xs: 12, md: 6 }}>
-                <FieldLabel>Sex</FieldLabel>
-                <ToggleButtonGroup
-                  exclusive
-                  size="small"
-                  value={sex}
-                  onChange={(_e, v: Sex | null) => v && setSex(v)}
-                  fullWidth
-                  aria-label="Sex"
-                >
-                  <ToggleButton value="female">Female</ToggleButton>
-                  <ToggleButton value="male">Male</ToggleButton>
-                  <ToggleButton value="other">Other</ToggleButton>
-                  <ToggleButton value="unknown">Unknown</ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
-              <Grid size={{ xs: 12, md: 6 }}>
-                <FieldLabel>Age known as</FieldLabel>
-                <ToggleButtonGroup
-                  exclusive
-                  size="small"
-                  value={birthMode}
-                  onChange={(_e, v: BirthMode | null) => v && setBirthMode(v)}
-                  fullWidth
-                  aria-label="Age known as"
-                >
-                  <ToggleButton value="date">Date of birth</ToggleButton>
-                  <ToggleButton value="estimate">Estimated age</ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <TextField label="Family name" value={familyName} onChange={(e) => setFamilyName(e.target.value)} required />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <TextField
+                label="Phone number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+                error={phone.length > 0 && !phoneValid}
+                helperText={phone.length > 0 && !phoneValid ? "Enter at least 5 digits" : "Patient's or guardian's"}
+                slotProps={{ htmlInput: { inputMode: "tel" } }}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <SexSelect value={sex} onChange={setSex} />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
               {birthMode === "date" ? (
-                <Grid size={{ xs: 12, md: 6 }} sx={{ ml: { md: "auto" } }}>
-                  <TextField
-                    label="Date of birth"
-                    type="date"
-                    value={birthDate}
-                    onChange={(e) => setBirthDate(e.target.value)}
-                    helperText={birthDate && ageFromDate(birthDate) ? `Age: ${ageFromDate(birthDate)}` : " "}
-                    slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: new Date().toISOString().slice(0, 10) } }}
-                  />
-                </Grid>
+                <TextField
+                  label="Date of birth"
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: new Date().toISOString().slice(0, 10) } }}
+                />
               ) : (
-                <Grid size={{ xs: 12, md: 6 }} sx={{ ml: { md: "auto" } }}>
-                  <Stack direction="row" spacing={2}>
-                    <TextField
-                      label="Years"
-                      type="number"
-                      value={ageYears}
-                      onChange={(e) => setAgeYears(e.target.value)}
-                      helperText="When the date isn't known"
-                      slotProps={{ htmlInput: { min: 0, max: 130 } }}
-                    />
-                    <TextField
-                      label="Months"
-                      type="number"
-                      value={ageMonths}
-                      onChange={(e) => setAgeMonths(e.target.value)}
-                      helperText="For babies"
-                      slotProps={{ htmlInput: { min: 0, max: 11 } }}
-                    />
-                  </Stack>
-                </Grid>
+                <Stack direction="row" spacing={1}>
+                  <TextField
+                    label="Age (years)"
+                    type="number"
+                    value={ageYears}
+                    onChange={(e) => setAgeYears(e.target.value)}
+                    slotProps={{ htmlInput: { min: 0, max: 130 } }}
+                  />
+                  <TextField
+                    label="Months"
+                    type="number"
+                    value={ageMonths}
+                    onChange={(e) => setAgeMonths(e.target.value)}
+                    slotProps={{ htmlInput: { min: 0, max: 11 } }}
+                  />
+                </Stack>
               )}
+              <Stack direction="row" sx={{ mt: 0.5, justifyContent: "space-between", alignItems: "center" }}>
+                <Typography variant="caption" color="textSecondary">
+                  {birthMode === "date" && birthDate && ageFromDate(birthDate) ? `Age: ${ageFromDate(birthDate)}` : ""}
+                </Typography>
+                <Link
+                  component="button"
+                  type="button"
+                  variant="caption"
+                  underline="hover"
+                  onClick={() => setBirthMode(birthMode === "date" ? "estimate" : "date")}
+                >
+                  {birthMode === "date" ? "Enter age instead" : "Enter date of birth"}
+                </Link>
+              </Stack>
             </Grid>
-          </FormSection>
+          </Grid>
 
           <Accordion defaultExpanded={!!patient}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
               <Box>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  More details <Typography component="span" variant="caption" color="text.secondary">(optional)</Typography>
+                  More details <Typography component="span" variant="caption" color="textSecondary">(optional)</Typography>
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="textSecondary">
                   ID numbers, address, occupation, emergency contact, notes
                 </Typography>
               </Box>
@@ -396,7 +358,7 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
                   />
                 </Grid>
                 <Grid size={12}>
-                  <Typography variant="overline" color="text.secondary">
+                  <Typography variant="overline" color="textSecondary">
                     Emergency contact / guardian
                   </Typography>
                 </Grid>
@@ -423,14 +385,14 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
       </DialogContent>
       <DialogActions>
         {!patient && (
-          <Typography variant="caption" color="text.secondary" sx={{ mr: "auto", display: { xs: "none", sm: "block" } }}>
+          <Typography variant="caption" color="textSecondary" sx={{ mr: "auto", display: { xs: "none", sm: "block" } }}>
             The MRN is assigned automatically.
           </Typography>
         )}
         <Button onClick={onClose} disabled={save.isPending} color="inherit">
           Cancel
         </Button>
-        <Button variant="contained" onClick={submit} loading={save.isPending} disabled={!valid}>
+        <Button type="submit" variant="contained" loading={save.isPending} disabled={!valid}>
           {patient ? "Save changes" : "Register patient"}
         </Button>
       </DialogActions>

@@ -41,11 +41,11 @@ export const CredentialsDialog = ({
         <Stack spacing={2}>
           <Alert severity="warning">This password is shown only once. The user must change it at first sign-in.</Alert>
           <Box sx={{ p: 2, border: 1, borderColor: "divider", borderRadius: 2 }}>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               Username
             </Typography>
             <Typography sx={{ fontFamily: "monospace", fontSize: 18 }}>{username}</Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+            <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>
               Temporary password
             </Typography>
             <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>

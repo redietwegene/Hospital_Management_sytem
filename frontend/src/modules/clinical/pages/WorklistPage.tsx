@@ -126,7 +126,7 @@ const Worklist = ({ category }: { category: OrderCategory }) => {
         <LoadError error={list.error} onRetry={() => list.refetch()} />
       ) : groups.length === 0 ? (
         <Card>
-          <Typography color="text.secondary" sx={{ p: 6, textAlign: "center" }}>
+          <Typography color="textSecondary" sx={{ p: 6, textAlign: "center" }}>
             {view === "active" ? "Nothing to do." : "Nothing finished in the last day."}
           </Typography>
         </Card>
@@ -153,7 +153,7 @@ const Worklist = ({ category }: { category: OrderCategory }) => {
                     {urgent && <Chip size="small" color="warning" label="Urgent" />}
                   </Stack>
                   {p && (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       {p.mrn} · {ageLabel(p)} · {sexLabel(p.sex)}
                     </Typography>
                   )}
@@ -178,7 +178,7 @@ const Worklist = ({ category }: { category: OrderCategory }) => {
                         <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
                           <Typography sx={{ fontWeight: 600 }}>{i.test.name}</Typography>
                           {(i.test.specimen || i.test.modality) && (
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="textSecondary">
                               {i.test.specimen ?? i.test.modality}
                             </Typography>
                           )}
@@ -193,7 +193,7 @@ const Worklist = ({ category }: { category: OrderCategory }) => {
                           )}
                         </Stack>
                         {i.status === "cancelled" && i.cancelReason && (
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" color="textSecondary">
                             Cancelled: {i.cancelReason}
                           </Typography>
                         )}
@@ -359,7 +359,7 @@ const ResultDialog = ({
     <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="sm" fullWidth>
       <DialogTitle>
         {title}: {item.test.name}
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {item.patient ? `${fullName(item.patient)} · ${item.patient.mrn}` : ""}
         </Typography>
       </DialogTitle>

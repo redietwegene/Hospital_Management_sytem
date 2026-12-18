@@ -359,7 +359,7 @@ const StaffForm = ({ member, roles, facilities, locations, specialties, modules 
                                 {role.name}
                               </Typography>
                               {role.description && (
-                                <Typography variant="caption" color="text.secondary">
+                                <Typography variant="caption" color="textSecondary">
                                   {role.description}
                                 </Typography>
                               )}
@@ -398,7 +398,7 @@ const StaffForm = ({ member, roles, facilities, locations, specialties, modules 
                   <Typography sx={{ fontWeight: 600 }}>
                     Extra privileges {extraCount > 0 && `(${extraCount})`}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     Only for this person, on top of their roles. Can do {effectiveCount} things in total.
                   </Typography>
                 </Box>

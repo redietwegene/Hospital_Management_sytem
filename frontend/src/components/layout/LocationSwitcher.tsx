@@ -54,7 +54,7 @@ export const LocationSwitcher = () => {
           {location ? location.name : "Select Location"}
         </Typography>
         {location && multipleFacilities && (
-          <Typography variant="body2" noWrap color="text.secondary" sx={{ ml: 0.75, display: { xs: "none", md: "block" } }}>
+          <Typography variant="body2" noWrap color="textSecondary" sx={{ ml: 0.75, display: { xs: "none", md: "block" } }}>
             · {location.facility.name}
           </Typography>
         )}

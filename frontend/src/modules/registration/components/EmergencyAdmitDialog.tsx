@@ -15,8 +15,6 @@ import {
   Tab,
   Tabs,
   TextField,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
@@ -26,6 +24,7 @@ import { errorMessage } from "../../../services/http/errors";
 import type { PatientSummary, Sex } from "../../../types/api";
 import { useAuth } from "../../auth/auth-context";
 import { ageLabel, fullName, sexLabel, usePatientSearch } from "../../patients/patients.api";
+import { SexSelect } from "../../patients/components/SexSelect";
 import { useEmergencyAdmit } from "../registration.api";
 
 // Emergency: whoever receives the patient registers with whatever is known (even nothing),
@@ -74,7 +73,7 @@ export const EmergencyAdmitDialog = ({ onClose }: { onClose: () => void }) => {
       <DialogTitle>New emergency patient</DialogTitle>
       <DialogContent>
         <Stack spacing={2}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             Enter only what you know now. The patient is admitted to you and never held for payment; reception completes
             the details once they are stable.
           </Typography>
@@ -93,12 +92,7 @@ export const EmergencyAdmitDialog = ({ onClose }: { onClose: () => void }) => {
                 <TextField label="Family name" value={familyName} onChange={(e) => setFamilyName(e.target.value)} placeholder="Unknown" />
               </Grid>
               <Grid size={12}>
-                <ToggleButtonGroup exclusive size="small" fullWidth value={sex} onChange={(_e, v: Sex | null) => v && setSex(v)}>
-                  <ToggleButton value="female">Female</ToggleButton>
-                  <ToggleButton value="male">Male</ToggleButton>
-                  <ToggleButton value="other">Other</ToggleButton>
-                  <ToggleButton value="unknown">Unknown</ToggleButton>
-                </ToggleButtonGroup>
+                <SexSelect value={sex} onChange={setSex} />
               </Grid>
               <Grid size={{ xs: 6 }}>
                 <TextField

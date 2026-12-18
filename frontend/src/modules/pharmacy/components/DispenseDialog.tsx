@@ -78,12 +78,12 @@ export const DispenseDialog = ({ order, stock, onClose }: Props) => {
               <Typography>
                 {order.medication.name} {order.medication.strength} ({order.medication.form})
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {order.dosage} · {order.route} · {order.frequency}
                 {order.durationDays ? ` · ${order.durationDays} days` : ""}
               </Typography>
               {order.instructions && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   “{order.instructions}”
                 </Typography>
               )}
@@ -128,7 +128,7 @@ export const DispenseDialog = ({ order, stock, onClose }: Props) => {
             (available === 0 ? (
               <Alert severity="error">None in stock (expired batches are never dispensed).</Alert>
             ) : (
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 In stock: {available} (the batch expiring first is used)
               </Typography>
             ))}

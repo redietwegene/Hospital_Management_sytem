@@ -79,13 +79,13 @@ export const PharmacyStorePage = () => {
                           <TableCell>{new Date(order.prescribedAt).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}</TableCell>
                           <TableCell>
                             <Typography sx={{ fontWeight: 600 }}>{fullName(order.patient)}</Typography>
-                            <Typography variant="caption" color="text.secondary">
+                            <Typography variant="caption" color="textSecondary">
                               {order.patient.mrn}{order.visit.type === "inpatient" ? " · Inpatient" : order.visit.type === "emergency" ? " · Emergency" : ""}
                             </Typography>
                           </TableCell>
                           <TableCell>
                             <Typography>{order.medication.name} {order.medication.strength}</Typography>
-                            <Typography variant="caption" color="text.secondary">
+                            <Typography variant="caption" color="textSecondary">
                               {order.dosage} · {order.route} · {order.frequency}{order.durationDays ? ` · ${order.durationDays} days` : ""}
                               {order.dispensedQuantity > 0 ? ` · ${order.dispensedQuantity} supplied so far` : ""}
                             </Typography>

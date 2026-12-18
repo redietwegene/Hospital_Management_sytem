@@ -211,6 +211,29 @@ describe.runIf(hasTestDatabase)("consultation: diagnoses, lab and imaging orders
     expect((await api.get("/queue")).body.data[0].awaitingPayment).toBe(true);
   });
 
+  it.each(["emergency", "urgent"])("does not hold tests of a patient triaged %s", async (category) => {
+    const { visitId } = await inConsultation();
+    await api.post(`/visits/${visitId}/triage`, { category });
+    await api.post(`/visits/${visitId}/orders`, { testIds: [test.cbc, test.cxr] });
+    for (const [place, kind] of [[loc.lab, "laboratory"], [loc.radiology, "imaging"]] as const) {
+      await workAt(place);
+      expect((await api.get("/queue")).body.data[0].awaitingPayment).toBe(false);
+      expect((await api.get("/diagnostics/worklist", { category: kind })).body.data[0].awaitingPayment).toBe(false);
+    }
+    expect(await prisma.charge.count({ where: { visitId, status: "unpaid" } })).toBe(2);
+  });
+
+  it.each(["urgent", "insurance"])("lets tests already held for payment go ahead when the patient becomes %s", async (change) => {
+    const { visitId } = await inConsultation();
+    await api.post(`/visits/${visitId}/orders`, { testIds: [test.cbc] });
+    await workAt(loc.lab);
+    const item = async () => (await api.get("/diagnostics/worklist", { category: "laboratory" })).body.data[0];
+    expect((await item()).awaitingPayment).toBe(true);
+    if (change === "urgent") await api.post(`/visits/${visitId}/triage`, { category: "urgent" });
+    else await api.patch(`/visits/${visitId}/payment-mode`, { paymentMode: "insurance" });
+    expect((await item()).awaitingPayment).toBe(false);
+  });
+
   it("cancelling unpaid tests removes their fees and frees the patient", async () => {
     const { visitId } = await inConsultation();
     const order = (await api.post(`/visits/${visitId}/orders`, { testIds: [test.cbc, test.bf] })).body.data;

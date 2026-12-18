@@ -98,7 +98,7 @@ const WaiveDialog = ({ charge, onClose }: { charge: Charge; onClose: () => void 
     <Dialog open onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Waive {charge.description}?</DialogTitle>
       <DialogContent>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
           The patient won't pay {formatMoney(charge.amountMinor, charge.currency)}. The reason is kept in the audit log.
         </Typography>
         <TextField label="Reason" value={reason} onChange={(e) => setReason(e.target.value)} autoFocus multiline />
@@ -166,7 +166,7 @@ const PaymentPanel = ({ visit }: { visit: UnpaidVisit }) => {
             <Box sx={{ flexGrow: 1 }}>
               <Typography>{c.description}</Typography>
               {c.queueEntry && (
-                <Typography variant="caption" color="warning.main">
+                <Typography variant="caption" color="warning">
                   Waiting to enter {c.queueEntry.location.name} until paid
                 </Typography>
               )}
@@ -253,7 +253,7 @@ const RecentReceipts = () => {
     <Card>
       <List>
         {payments.data.length === 0 && (
-          <Typography color="text.secondary" sx={{ p: 3, textAlign: "center" }}>
+          <Typography color="textSecondary" sx={{ p: 3, textAlign: "center" }}>
             No payments yet.
           </Typography>
         )}
@@ -321,7 +321,7 @@ export const CashierPage = () => {
                   <LoadError error={unpaid.error} onRetry={() => unpaid.refetch()} />
                 </Box>
               ) : unpaid.data.length === 0 ? (
-                <Typography color="text.secondary" sx={{ p: 4, textAlign: "center" }}>
+                <Typography color="textSecondary" sx={{ p: 4, textAlign: "center" }}>
                   Nobody needs to pay right now.
                 </Typography>
               ) : (
@@ -349,7 +349,7 @@ export const CashierPage = () => {
               <PaymentPanel key={selected.id + selected.charges.map((c) => c.id).join()} visit={selected} />
             ) : (
               <Card>
-                <Typography color="text.secondary" sx={{ p: 6, textAlign: "center" }}>
+                <Typography color="textSecondary" sx={{ p: 6, textAlign: "center" }}>
                   Choose a patient on the left.
                 </Typography>
               </Card>

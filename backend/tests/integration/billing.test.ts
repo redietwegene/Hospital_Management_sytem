@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import request from "supertest";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { ADMIN_NEW_PASSWORD, ADMIN_USERNAME, app, hasTestDatabase, loginAsAdmin, prisma, resetDatabase } from "../helpers/db.js";
@@ -110,6 +111,61 @@ describe.runIf(hasTestDatabase)("billing: when patients pay", () => {
     await api.patch(`/visits/${cash.visitId}/payment-mode`, { paymentMode: "insurance" });
     await workAt(loc.triage);
     expect((await api.post(`/queue-entries/${cash.entry.id}/call`)).status).toBe(200);
+  });
+
+  // Triage itself is free here; the patient is sent on to the doctor, who charges a pay-first fee.
+  const triageTo = async (category: string) => {
+    await api.delete(`/billing/charge-rules/${triageRuleId}`);
+    await workAt(loc.reception);
+    const { entry, visitId } = await checkIn({ locationId: loc.triage, service: "triage" });
+    await workAt(loc.triage);
+    await api.post(`/queue-entries/${entry.id}/start`);
+    const res = await api.post(`/visits/${visitId}/triage`, { category, queueEntryId: entry.id, next: { locationId: loc.opd, service: "consultation" } });
+    expect(res.status).toBeLessThan(300);
+    return { visitId, next: res.body.data.queue.next as { id: string; awaitingPayment: boolean } };
+  };
+
+  it.each([
+    ["emergency", false],
+    ["urgent", false],
+    ["standard", true],
+    ["non_urgent", true],
+  ])("after triage as %s, the doctor's step waits for payment: %s", async (category, held) => {
+    const { visitId, next } = await triageTo(category);
+    expect(next.awaitingPayment).toBe(held);
+    await workAt(loc.opd);
+    expect((await api.post(`/queue-entries/${next.id}/start`)).status).toBe(held ? 409 : 200);
+    // The fee is owed either way.
+    expect((await api.get(`/visits/${visitId}/bill`)).body.data.totals.unpaidMinor).toBe(10000);
+  });
+
+  it("releases a held patient re-triaged as urgent, keeps the fee payable, and audits it", async () => {
+    const { visitId, next } = await triageTo("standard");
+    const patientId = (await prisma.visit.findUniqueOrThrow({ where: { id: visitId } })).patientId;
+    const open = async () =>
+      (await api.get(`/patients/${patientId}/visits`)).body.data[0].queueEntries.find((e: { id: string }) => e.id === next.id);
+    expect((await open()).awaitingPayment).toBe(true);
+    await api.post(`/visits/${visitId}/triage`, { category: "urgent" });
+    expect((await open()).awaitingPayment).toBe(false);
+    expect(await prisma.auditLog.count({ where: { action: "visit.payment_hold.released", entityId: visitId } })).toBe(1);
+
+    await workAt(loc.cashier);
+    const [charge] = (await api.get(`/visits/${visitId}/bill`)).body.data.charges;
+    expect((await api.post("/billing/payments", { visitId, chargeIds: [charge.id], method: "cash" })).status).toBe(201);
+  });
+
+  it("migration releases only emergency / urgent patients held under the old rule", async () => {
+    const urgent = await triageTo("standard");
+    const standard = await triageTo("standard");
+    await prisma.visit.update({ where: { id: urgent.visitId }, data: { triageCategory: "urgent" } });
+    const sql = readFileSync("src/database/migrations/20261130150000_release_urgent_payment_holds/migration.sql", "utf8");
+    await prisma.$executeRawUnsafe(sql);
+    await prisma.$executeRawUnsafe(sql); // running it again changes nothing
+    const held = async (id: string) => (await prisma.queueEntry.findUniqueOrThrow({ where: { id } })).awaitingPayment;
+    expect(await held(urgent.next.id)).toBe(false);
+    expect(await held(standard.next.id)).toBe(true);
+    expect(await prisma.charge.count({ where: { visitId: urgent.visitId, status: "unpaid", queueEntryId: null } })).toBe(1);
+    expect(await prisma.auditLog.count({ where: { action: "visit.payment_hold.released" } })).toBe(1);
   });
 
   it("can be set up to pay after triage instead", async () => {

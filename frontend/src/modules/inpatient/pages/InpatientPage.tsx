@@ -42,7 +42,7 @@ export const InpatientPage = () => {
           ))}
           {wards.data.length === 0 && (
             <Card>
-              <Typography color="text.secondary" sx={{ p: 6, textAlign: "center" }}>
+              <Typography color="textSecondary" sx={{ p: 6, textAlign: "center" }}>
                 No active wards found in this facility.
               </Typography>
             </Card>
@@ -60,7 +60,7 @@ const WardCard = ({ ward }: { ward: Ward }) => {
     <Card>
       <Box sx={{ p: 2, borderBottom: 1, borderColor: "divider" }}>
         <Typography variant="h6" sx={{ fontWeight: 600 }}>{ward.name}</Typography>
-        {ward.description && <Typography variant="body2" color="text.secondary">{ward.description}</Typography>}
+        {ward.description && <Typography variant="body2" color="textSecondary">{ward.description}</Typography>}
       </Box>
       <CardContent>
         <Grid container spacing={2}>
@@ -165,7 +165,7 @@ const BedActionDialog = ({ bed, onClose }: { bed: Bed; onClose: () => void }) =>
               </Box>
               <CardContent>
                 {orders.length === 0 ? (
-                  <Typography variant="body2" color="text.secondary">No active medications.</Typography>
+                  <Typography variant="body2" color="textSecondary">No active medications.</Typography>
                 ) : (
                   <Stack spacing={2}>
                     {orders.map(o => (

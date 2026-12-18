@@ -66,7 +66,7 @@ export const LocationPicker = ({
           {byFacility.map(({ facility, rows }) => (
             <Box key={facility.id}>
               {byFacility.length > 1 && (
-                <Typography variant="overline" color="text.secondary">
+                <Typography variant="overline" color="textSecondary">
                   {facility.name}
                 </Typography>
               )}
@@ -86,7 +86,7 @@ export const LocationPicker = ({
                           {row.name}
                         </Typography>
                         {row.children.length > 0 && (
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" color="textSecondary">
                             includes all inside
                           </Typography>
                         )}
@@ -100,12 +100,12 @@ export const LocationPicker = ({
         </>
       )}
       <Box>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           Can sign in at ({covered.length}):
         </Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mt: 0.5 }}>
           {covered.length === 0 ? (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               No location — suitable for back-office staff only.
             </Typography>
           ) : (

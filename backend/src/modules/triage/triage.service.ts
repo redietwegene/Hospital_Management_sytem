@@ -2,6 +2,8 @@ import { prisma } from "../../config/database.js";
 import { conflict, notFound } from "../../utils/errors.js";
 import { auditService } from "../audit/audit.service.js";
 import { AuthUser } from "../auth/auth.types.js";
+import { billingService } from "../billing/billing.service.js";
+import { isTreatedFirst } from "../billing/payment-hold.js";
 import { registrationRepository } from "../registration/registration.repository.js";
 import { registrationService } from "../registration/registration.service.js";
 import { SessionLocation } from "../settings/settings.types.js";
@@ -45,6 +47,20 @@ export const triageService = {
 
       await registrationRepository.updateVisit(visitId, { triageCategory: input.category }, tx);
       await registrationRepository.setOpenEntriesPriority(visitId, input.category, tx);
+
+      // Needs care now: steps and tests already waiting for payment are let through.
+      if (isTreatedFirst(input.category) && (await billingService.releaseVisitHolds(visitId, tx))) {
+        await auditService.record(
+          {
+            action: "visit.payment_hold.released",
+            entityType: "visit",
+            entityId: visitId,
+            patientId: visit.patientId,
+            metadata: { reason: "triage_category", category: input.category },
+          },
+          tx,
+        );
+      }
 
       const queue = input.queueEntryId
         ? await registrationService.complete(

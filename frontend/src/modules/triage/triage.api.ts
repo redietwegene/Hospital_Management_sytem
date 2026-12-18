@@ -28,7 +28,7 @@ export const useRecordTriage = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ visitId, input }: { visitId: string; input: TriageInput }) =>
-      api.post<{ assessment: TriageAssessment }>(`/visits/${visitId}/triage`, input),
+      api.post<{ assessment: TriageAssessment; queue: { next: { awaitingPayment: boolean } | null } | null }>(`/visits/${visitId}/triage`, input),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ["queue"] }),

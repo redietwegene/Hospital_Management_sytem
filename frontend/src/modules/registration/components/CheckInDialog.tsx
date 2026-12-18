@@ -74,7 +74,7 @@ export const CheckInDialog = ({ patient, onClose }: { patient: PatientSummary; o
         <Stack spacing={2.5}>
           <div>
             <Typography sx={{ fontWeight: 600 }}>{fullName(patient)}</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {patient.mrn} · {ageLabel(patient)} · {sexLabel(patient.sex)} · {patient.phone}
             </Typography>
           </div>

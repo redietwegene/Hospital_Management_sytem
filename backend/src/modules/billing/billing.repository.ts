@@ -119,6 +119,10 @@ export const billingRepository = {
     (await db.charge.updateMany({ where: { id: { in: ids }, status: "unpaid" }, data })).count,
 
   // Queue steps whose pay-before charges are all settled.
+  // A lab / imaging test is held through its own charge, so the link has to go as well.
+  detachHeldCharges: (visitId: string, db: DbClient) =>
+    db.charge.updateMany({ where: { visitId, status: "unpaid", queueEntryId: { not: null } }, data: { queueEntryId: null } }),
+
   releasableEntries: async (entryIds: string[], db: DbClient) => {
     if (entryIds.length === 0) return [];
     const stillHeld = await db.charge.findMany({

@@ -168,14 +168,14 @@ export const StaffPage = () => {
                         <Typography sx={{ fontWeight: 600 }}>
                           {[user.title, user.givenName, user.familyName].filter(Boolean).join(" ")}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" color="textSecondary">
                           {[user.username, professionLabel(user.profession), user.specialty?.name].filter(Boolean).join(" · ")}
                         </Typography>
                       </TableCell>
                       <TableCell>
                         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                           {user.roles.length === 0 ? (
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="textSecondary">
                               None
                             </Typography>
                           ) : (
@@ -187,7 +187,7 @@ export const StaffPage = () => {
                         </Box>
                       </TableCell>
                       <TableCell>
-                        <Typography variant="body2" color={user.allLocations || user.locations.length ? "text.primary" : "text.secondary"}>
+                        <Typography variant="body2" color={user.allLocations || user.locations.length ? "textPrimary" : "textSecondary"}>
                           {user.allLocations
                             ? "All locations"
                             : user.locations.length === 0

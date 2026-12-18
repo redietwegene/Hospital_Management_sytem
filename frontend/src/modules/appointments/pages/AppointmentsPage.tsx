@@ -51,7 +51,7 @@ export const AppointmentsPage = () => {
         <Grid container spacing={2}>
           {query.data.length === 0 ? (
             <Grid size={12}>
-              <Card><Typography sx={{ p: 4, textAlign: "center" }} color="text.secondary">No appointments for this date.</Typography></Card>
+              <Card><Typography sx={{ p: 4, textAlign: "center" }} color="textSecondary">No appointments for this date.</Typography></Card>
             </Grid>
           ) : (
             query.data.map((appt) => (
@@ -97,7 +97,7 @@ const AppointmentCard = ({ appt }: { appt: any }) => {
           } />
         </Stack>
         <Typography sx={{ fontWeight: 600, mt: 1 }}>{name}</Typography>
-        <Typography variant="body2" color="text.secondary">{phone}</Typography>
+        <Typography variant="body2" color="textSecondary">{phone}</Typography>
         {appt.reason && <Typography variant="body2" sx={{ mt: 1 }}>Reason: {appt.reason}</Typography>}
         
         {appt.status === 'scheduled' && can("appointments.manage") && (

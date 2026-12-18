@@ -59,7 +59,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
           <Typography variant="subtitle1" noWrap sx={{ lineHeight: 1.2 }}>
             HMS
           </Typography>
-          <Typography variant="caption" color="text.secondary" noWrap component="div" sx={{ lineHeight: 1.3 }}>
+          <Typography variant="caption" color="textSecondary" noWrap component="div" sx={{ lineHeight: 1.3 }}>
             {location?.facility.name ?? "Hospital Management"}
           </Typography>
         </Box>
@@ -179,7 +179,7 @@ export const AppLayout = () => {
               <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.25 }}>
                 {user?.givenName} {user?.familyName}
               </Typography>
-              <Typography variant="caption" color="text.secondary" noWrap component="div" sx={{ lineHeight: 1.25, maxWidth: 200 }}>
+              <Typography variant="caption" color="textSecondary" noWrap component="div" sx={{ lineHeight: 1.25, maxWidth: 200 }}>
                 {user?.roles.map((r) => r.name).join(", ") || "No role"}
               </Typography>
             </Box>
@@ -198,7 +198,7 @@ export const AppLayout = () => {
               <Typography variant="subtitle2">
                 {user?.givenName} {user?.familyName}
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="textSecondary">
                 {user?.roles.map((r) => r.name).join(", ") || "No roles"}
               </Typography>
             </Box>

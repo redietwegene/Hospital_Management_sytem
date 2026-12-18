@@ -39,7 +39,7 @@ import { useFacilities, useLocations, useSaveLocation } from "../settings.api";
 
 const Detail = ({ label, value }: { label: string; value: string | null }) => (
   <Box>
-    <Typography variant="caption" color="text.secondary">
+    <Typography variant="caption" color="textSecondary">
       {label}
     </Typography>
     <Typography variant="body2">{value || "—"}</Typography>
@@ -166,8 +166,8 @@ export const LocationsPage = () => {
           </Box>
         ) : rows.length === 0 ? (
           <Box sx={{ p: 4, textAlign: "center" }}>
-            <Typography color="text.secondary">No locations yet.</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography color="textSecondary">No locations yet.</Typography>
+            <Typography variant="body2" color="textSecondary">
               Start with departments such as OPD, Triage, Laboratory and Pharmacy, then add the rooms or units inside them.
             </Typography>
           </Box>
@@ -192,7 +192,7 @@ export const LocationsPage = () => {
                 <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
                     <Typography sx={{ fontWeight: row.children.length > 0 ? 600 : 400 }}>{row.name}</Typography>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                    <Typography variant="caption" color="textSecondary" sx={{ fontFamily: "monospace" }}>
                       {row.code}
                     </Typography>
                     {row.isLoginLocation && (
@@ -202,7 +202,7 @@ export const LocationsPage = () => {
                     {!row.isActive && <Chip size="small" label="Inactive" />}
                   </Stack>
                   {row.services.length > 0 && (
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {row.services.map(serviceLabel).join(" · ")}
                     </Typography>
                   )}

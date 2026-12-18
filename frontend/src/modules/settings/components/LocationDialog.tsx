@@ -120,7 +120,7 @@ export const LocationDialog = ({ facilityId, locations, location, defaultParentI
               control={<Switch checked={isLoginLocation} onChange={(e) => setIsLoginLocation(e.target.checked)} />}
               label="Staff can sign in here"
             />
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", ml: 6, mt: -0.5 }}>
+            <Typography variant="caption" color="textSecondary" sx={{ display: "block", ml: 6, mt: -0.5 }}>
               Turn off for groups like “OPD” that only contain other locations.
             </Typography>
           </Box>
@@ -139,7 +139,7 @@ export const LocationDialog = ({ facilityId, locations, location, defaultParentI
                 />
               ))}
             </Box>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+            <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>
               Decides which queues and worklists staff see when signed in here. A group (e.g. “OPD”) with
               Consultation gets a shared queue that every room inside it can take patients from.
             </Typography>

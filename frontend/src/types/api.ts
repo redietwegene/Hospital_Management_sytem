@@ -349,7 +349,7 @@ export interface PatientVisit {
   startedAt: string;
   endedAt: string | null;
   checkInLocation: { id: string; name: string } | null;
-  queueEntries: { id: string; service: LocationService; status: QueueStatus; enteredAt: string; location: { id: string; name: string } }[];
+  queueEntries: { id: string; service: LocationService; status: QueueStatus; awaitingPayment: boolean; enteredAt: string; location: { id: string; name: string } }[];
 }
 
 export interface Destination {

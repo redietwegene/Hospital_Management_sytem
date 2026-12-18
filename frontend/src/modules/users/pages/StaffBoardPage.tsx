@@ -67,7 +67,7 @@ const Person = ({ person, onDuty, now }: { person: BoardPerson; onDuty: boolean;
       <Typography variant="body2" sx={{ fontWeight: onDuty ? 600 : 400 }} noWrap>
         {personName(person)}
       </Typography>
-      <Typography variant="caption" color="text.secondary" component="div" noWrap>
+      <Typography variant="caption" color="textSecondary" component="div" noWrap>
         {personRole(person) || "Staff"}
         {onDuty && person.lastActiveAt && ` · active ${Math.max(0, Math.round((now - new Date(person.lastActiveAt).getTime()) / 60000))} min ago`}
       </Typography>
@@ -143,7 +143,7 @@ export const StaffBoardPage = () => {
               </Typography>
             )}
             {cards.length === 0 && (
-              <Typography color="text.secondary" sx={{ py: 4 }}>
+              <Typography color="textSecondary" sx={{ py: 4 }}>
                 Nobody matches.
               </Typography>
             )}
@@ -157,13 +157,13 @@ export const StaffBoardPage = () => {
                       </Typography>
                       {l.id === location?.id && <Chip size="small" label="You are here" color="primary" />}
                     </Stack>
-                    <Typography variant="caption" color="text.secondary" component="div" sx={{ mb: 1 }}>
+                    <Typography variant="caption" color="textSecondary" component="div" sx={{ mb: 1 }}>
                       {[l.groupName && `in ${l.groupName}`, l.specialty?.name, l.services.map(serviceLabel).join(", ")]
                         .filter(Boolean)
                         .join(" · ") || "—"}
                     </Typography>
                     {l.onDuty.length === 0 && l.assigned.length === 0 && (
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="textSecondary">
                         Nobody on duty
                       </Typography>
                     )}

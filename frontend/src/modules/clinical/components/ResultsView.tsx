@@ -17,7 +17,7 @@ export const ResultsView = ({ parameters, results, flags, comment, findings, imp
       <Box sx={{ mt: 1 }}>
         {findings && (
           <>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               Findings
             </Typography>
             <Typography variant="body2" sx={{ whiteSpace: "pre-wrap", mb: 1 }}>
@@ -27,7 +27,7 @@ export const ResultsView = ({ parameters, results, flags, comment, findings, imp
         )}
         {impression && (
           <>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               Impression
             </Typography>
             <Typography variant="body2" sx={{ whiteSpace: "pre-wrap", fontWeight: 600 }}>

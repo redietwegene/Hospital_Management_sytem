@@ -1,5 +1,5 @@
 import { DbClient, prisma } from "../../config/database.js";
-import { LocationService, PaymentMode, VisitType } from "../../generated/prisma/client.js";
+import { LocationService, PaymentMode, TriageCategory, VisitType } from "../../generated/prisma/client.js";
 import { digitsOnly } from "../../utils/age.js";
 import { badRequest, conflict, notFound } from "../../utils/errors.js";
 import { nextFormattedNumber } from "../../utils/sequences.js";
@@ -9,6 +9,7 @@ import { toPatientSummary } from "../patients/patients.types.js";
 import { registrationRepository } from "../registration/registration.repository.js";
 import { SessionLocation } from "../settings/settings.types.js";
 import { billingRepository } from "./billing.repository.js";
+import { canHoldForPayment } from "./payment-hold.js";
 import {
   CreateRuleInput,
   CreateServiceInput,
@@ -62,7 +63,14 @@ const releaseRuleHolds = async (
 };
 
 export interface ChargeContext {
-  visit: { id: string; patientId: string; facilityId: string; type: VisitType; paymentMode: PaymentMode };
+  visit: {
+    id: string;
+    patientId: string;
+    facilityId: string;
+    type: VisitType;
+    paymentMode: PaymentMode;
+    triageCategory: TriageCategory | null;
+  };
   entry: { id: string; locationId: string; service: LocationService };
   // The entry's location and the groups above it, nearest first.
   locationChain: string[];
@@ -74,6 +82,7 @@ export const billingService = {
   // Called whenever a patient joins a queue. Adds the charges the hospital's rules ask for and,
   // for pay-before rules, holds the step until paid. Emergencies and non-cash patients are never
   // held: they are treated first and settle later.
+  // Who may be held is decided in payment-hold.ts.
   applyChargeRules: async (ctx: ChargeContext, db: DbClient) => {
     const rules = await billingRepository.matchingRules(ctx.visit.facilityId, ctx.entry.service, db);
     // The most specific rules win: those for this room, else its group…, else hospital-wide ones.
@@ -87,7 +96,7 @@ export const billingService = {
       if (service.priceMinor === 0) continue;
       if (rule.oncePerVisit && (await billingRepository.visitHasCharge(ctx.visit.id, service.id, db))) continue;
 
-      const holds = rule.payBefore && ctx.visit.paymentMode === "cash" && ctx.visit.type !== "emergency";
+      const holds = rule.payBefore && canHoldForPayment(ctx.visit);
       created.push(
         await billingRepository.createCharge(
           {
@@ -354,12 +363,20 @@ export const billingService = {
   },
 
   // Insurance / credit / free patients are billed later: nothing holds them in queues.
+  // Stops holding every step of a visit, tests included: the fees stay unpaid on the bill, but nothing
+  // waits for them any more. Returns whether anything was being held.
+  releaseVisitHolds: async (visitId: string, db: DbClient): Promise<boolean> => {
+    const entries = await registrationRepository.releaseVisitHolds(visitId, db);
+    const fees = await billingRepository.detachHeldCharges(visitId, db);
+    return entries.count + fees.count > 0;
+  },
+
   setPaymentMode: async (visitId: string, paymentMode: PaymentMode) => {
     const visit = await billingRepository.findVisit(visitId);
     if (!visit) throw notFound("Visit");
     await prisma.$transaction(async (tx) => {
       await billingRepository.updateVisitPaymentMode(visitId, paymentMode, tx);
-      if (paymentMode !== "cash") await registrationRepository.releaseVisitHolds(visitId, tx);
+      if (paymentMode !== "cash") await billingService.releaseVisitHolds(visitId, tx);
       await auditService.record(
         { action: "visit.payment_mode.changed", entityType: "visit", entityId: visitId, patientId: visit.patientId, before: { paymentMode: visit.paymentMode }, after: { paymentMode } },
         tx,

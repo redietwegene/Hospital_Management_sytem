@@ -119,7 +119,7 @@ export const OrderTestsDialog = ({ visitId, paysCash, entryId, onClose, onOrdere
           </Tabs>
           <TextField size="small" placeholder="Search tests" value={search} onChange={(e) => setSearch(e.target.value)} autoFocus />
           {shown.length === 0 ? (
-            <Typography color="text.secondary" sx={{ py: 2 }}>
+            <Typography color="textSecondary" sx={{ py: 2 }}>
               {tests.some((t) => t.category === tab)
                 ? "No test matches."
                 : "No tests set up yet. An administrator adds them under Tests & imaging."}
@@ -136,7 +136,7 @@ export const OrderTestsDialog = ({ visitId, paysCash, entryId, onClose, onOrdere
                         <Typography variant="body2" sx={{ fontWeight: 600 }}>
                           {t.name}
                         </Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="textSecondary">
                           {[t.specimen ?? t.modality, money && formatMoney(t.billableService?.priceMinor ?? 0, currency)]
                             .filter(Boolean)
                             .join(" · ")}

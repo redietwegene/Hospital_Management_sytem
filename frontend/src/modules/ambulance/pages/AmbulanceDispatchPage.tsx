@@ -70,7 +70,7 @@ export const AmbulanceDispatchPage = () => {
                     )}
                     {vehiclesQuery.data.map(v => (
                       <TableRow key={v.id}>
-                        <TableCell sx={{ fontWeight: 600 }}>{v.vehicleNumber} <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{v.model}</Typography></TableCell>
+                        <TableCell sx={{ fontWeight: 600 }}>{v.vehicleNumber} <Typography variant="caption" color="textSecondary" sx={{ display: "block" }}>{v.model}</Typography></TableCell>
                         <TableCell align="right">
                           {v.status === "available" && canDispatch ? (
                             <Button size="small" variant="contained" color="error" onClick={() => setDispatching(v.id)}>Dispatch</Button>
@@ -115,7 +115,7 @@ export const AmbulanceDispatchPage = () => {
                         <TableCell>
                           {d.pickupLocation}
                           {(d.patientName || d.emergencyDetails) && (
-                            <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                            <Typography variant="caption" color="textSecondary" sx={{ display: "block" }}>
                               {[d.patientName, d.emergencyDetails].filter(Boolean).join(" - ")}
                             </Typography>
                           )}

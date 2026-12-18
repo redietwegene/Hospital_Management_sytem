@@ -42,7 +42,7 @@ Doctor starts the patient from the queue → consultation screen (/consultation/
       • each test is charged at its own price (test ↔ billable service LAB-<code> / IMG-<code>)
       • patient joins the queue of the lab (sample_collection or laboratory) / radiology location
       • cash patients wait for payment if the hospital says so (Setting billing.orders.payBefore:<facility>);
-        emergency, insurance, credit and free patients never wait
+        emergency visits, patients triaged emergency / urgent, insurance, credit and free patients never wait
       • "patient goes now" finishes the doctor's queue step
   → Lab / radiology worklist (/worklist/laboratory, /worklist/imaging)
       sample taken / study done → results or report entered (numbers flagged low/high, abnormal choices flagged)
