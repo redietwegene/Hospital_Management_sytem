@@ -153,6 +153,16 @@ export type Charge = Prisma.ChargeModel
  */
 export type Payment = Prisma.PaymentModel
 /**
+ * Model Refund
+ * 
+ */
+export type Refund = Prisma.RefundModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
  * Model ClinicalNote
  * 
  */
@@ -202,6 +212,26 @@ export type Admission = Prisma.AdmissionModel
  * 
  */
 export type Medication = Prisma.MedicationModel
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = Prisma.SupplierModel
+/**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderLine
+ * 
+ */
+export type PurchaseOrderLine = Prisma.PurchaseOrderLineModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
 /**
  * Model MedicationOrder
  * 
@@ -257,3 +287,8 @@ export type Ambulance = Prisma.AmbulanceModel
  * 
  */
 export type AmbulanceDispatch = Prisma.AmbulanceDispatchModel
+/**
+ * Model SmsMessage
+ * 
+ */
+export type SmsMessage = Prisma.SmsMessageModel

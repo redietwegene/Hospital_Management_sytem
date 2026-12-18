@@ -238,6 +238,8 @@ export type VisitWhereInput = {
   triageAssessments?: Prisma.TriageAssessmentListRelationFilter
   charges?: Prisma.ChargeListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  refunds?: Prisma.RefundListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
   clinicalNotes?: Prisma.ClinicalNoteListRelationFilter
   diagnoses?: Prisma.DiagnosisListRelationFilter
   orders?: Prisma.ClinicalOrderListRelationFilter
@@ -267,6 +269,8 @@ export type VisitOrderByWithRelationInput = {
   triageAssessments?: Prisma.TriageAssessmentOrderByRelationAggregateInput
   charges?: Prisma.ChargeOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  refunds?: Prisma.RefundOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   clinicalNotes?: Prisma.ClinicalNoteOrderByRelationAggregateInput
   diagnoses?: Prisma.DiagnosisOrderByRelationAggregateInput
   orders?: Prisma.ClinicalOrderOrderByRelationAggregateInput
@@ -299,6 +303,8 @@ export type VisitWhereUniqueInput = Prisma.AtLeast<{
   triageAssessments?: Prisma.TriageAssessmentListRelationFilter
   charges?: Prisma.ChargeListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  refunds?: Prisma.RefundListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
   clinicalNotes?: Prisma.ClinicalNoteListRelationFilter
   diagnoses?: Prisma.DiagnosisListRelationFilter
   orders?: Prisma.ClinicalOrderListRelationFilter
@@ -359,6 +365,8 @@ export type VisitCreateInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -385,6 +393,8 @@ export type VisitUncheckedCreateInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -411,6 +421,8 @@ export type VisitUpdateInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -437,6 +449,8 @@ export type VisitUncheckedUpdateInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -759,6 +773,34 @@ export type VisitUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VisitUpdateToOneWithWhereWithoutPaymentsInput, Prisma.VisitUpdateWithoutPaymentsInput>, Prisma.VisitUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type VisitCreateNestedOneWithoutRefundsInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutRefundsInput, Prisma.VisitUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutRefundsInput
+  connect?: Prisma.VisitWhereUniqueInput
+}
+
+export type VisitUpdateOneRequiredWithoutRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutRefundsInput, Prisma.VisitUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutRefundsInput
+  upsert?: Prisma.VisitUpsertWithoutRefundsInput
+  connect?: Prisma.VisitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VisitUpdateToOneWithWhereWithoutRefundsInput, Prisma.VisitUpdateWithoutRefundsInput>, Prisma.VisitUncheckedUpdateWithoutRefundsInput>
+}
+
+export type VisitCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutInvoicesInput, Prisma.VisitUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.VisitWhereUniqueInput
+}
+
+export type VisitUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutInvoicesInput, Prisma.VisitUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.VisitUpsertWithoutInvoicesInput
+  connect?: Prisma.VisitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VisitUpdateToOneWithWhereWithoutInvoicesInput, Prisma.VisitUpdateWithoutInvoicesInput>, Prisma.VisitUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type VisitCreateNestedOneWithoutClinicalNotesInput = {
   create?: Prisma.XOR<Prisma.VisitCreateWithoutClinicalNotesInput, Prisma.VisitUncheckedCreateWithoutClinicalNotesInput>
   connectOrCreate?: Prisma.VisitCreateOrConnectWithoutClinicalNotesInput
@@ -875,6 +917,8 @@ export type VisitCreateWithoutFacilityInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -900,6 +944,8 @@ export type VisitUncheckedCreateWithoutFacilityInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -968,6 +1014,8 @@ export type VisitCreateWithoutCheckInLocationInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -993,6 +1041,8 @@ export type VisitUncheckedCreateWithoutCheckInLocationInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1044,6 +1094,8 @@ export type VisitCreateWithoutPatientInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1069,6 +1121,8 @@ export type VisitUncheckedCreateWithoutPatientInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1120,6 +1174,8 @@ export type VisitCreateWithoutQueueEntriesInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1145,6 +1201,8 @@ export type VisitUncheckedCreateWithoutQueueEntriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1186,6 +1244,8 @@ export type VisitUpdateWithoutQueueEntriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -1211,6 +1271,8 @@ export type VisitUncheckedUpdateWithoutQueueEntriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -1236,6 +1298,8 @@ export type VisitCreateWithoutVitalSignsInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1261,6 +1325,8 @@ export type VisitUncheckedCreateWithoutVitalSignsInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1302,6 +1368,8 @@ export type VisitUpdateWithoutVitalSignsInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -1327,6 +1395,8 @@ export type VisitUncheckedUpdateWithoutVitalSignsInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -1352,6 +1422,8 @@ export type VisitCreateWithoutTriageAssessmentsInput = {
   vitalSigns?: Prisma.VitalSignsCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1377,6 +1449,8 @@ export type VisitUncheckedCreateWithoutTriageAssessmentsInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1418,6 +1492,8 @@ export type VisitUpdateWithoutTriageAssessmentsInput = {
   vitalSigns?: Prisma.VitalSignsUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -1443,6 +1519,8 @@ export type VisitUncheckedUpdateWithoutTriageAssessmentsInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -1468,6 +1546,8 @@ export type VisitCreateWithoutChargesInput = {
   vitalSigns?: Prisma.VitalSignsCreateNestedManyWithoutVisitInput
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1493,6 +1573,8 @@ export type VisitUncheckedCreateWithoutChargesInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedCreateNestedManyWithoutVisitInput
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1534,6 +1616,8 @@ export type VisitUpdateWithoutChargesInput = {
   vitalSigns?: Prisma.VitalSignsUpdateManyWithoutVisitNestedInput
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -1559,6 +1643,8 @@ export type VisitUncheckedUpdateWithoutChargesInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedUpdateManyWithoutVisitNestedInput
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -1584,6 +1670,8 @@ export type VisitCreateWithoutPaymentsInput = {
   vitalSigns?: Prisma.VitalSignsCreateNestedManyWithoutVisitInput
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -1609,6 +1697,8 @@ export type VisitUncheckedCreateWithoutPaymentsInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedCreateNestedManyWithoutVisitInput
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -1650,6 +1740,8 @@ export type VisitUpdateWithoutPaymentsInput = {
   vitalSigns?: Prisma.VitalSignsUpdateManyWithoutVisitNestedInput
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -1675,6 +1767,256 @@ export type VisitUncheckedUpdateWithoutPaymentsInput = {
   vitalSigns?: Prisma.VitalSignsUncheckedUpdateManyWithoutVisitNestedInput
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
+  orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutVisitNestedInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutVisitNestedInput
+  appointment?: Prisma.AppointmentUncheckedUpdateOneWithoutVisitNestedInput
+  surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitCreateWithoutRefundsInput = {
+  id?: string
+  type?: $Enums.VisitType
+  status?: $Enums.VisitStatus
+  triageCategory?: $Enums.TriageCategory | null
+  paymentMode?: $Enums.PaymentMode
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdBy?: string | null
+  patient: Prisma.PatientCreateNestedOneWithoutVisitsInput
+  facility: Prisma.FacilityCreateNestedOneWithoutVisitsInput
+  checkInLocation?: Prisma.LocationCreateNestedOneWithoutCheckInsInput
+  queueEntries?: Prisma.QueueEntryCreateNestedManyWithoutVisitInput
+  vitalSigns?: Prisma.VitalSignsCreateNestedManyWithoutVisitInput
+  triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
+  charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
+  clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
+  orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutVisitInput
+  medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutVisitInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutVisitInput
+  surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutVisitInput
+}
+
+export type VisitUncheckedCreateWithoutRefundsInput = {
+  id?: string
+  patientId: string
+  facilityId: string
+  type?: $Enums.VisitType
+  status?: $Enums.VisitStatus
+  triageCategory?: $Enums.TriageCategory | null
+  paymentMode?: $Enums.PaymentMode
+  checkInLocationId?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdBy?: string | null
+  queueEntries?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutVisitInput
+  vitalSigns?: Prisma.VitalSignsUncheckedCreateNestedManyWithoutVisitInput
+  triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
+  charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
+  clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
+  orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutVisitInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutVisitInput
+  appointment?: Prisma.AppointmentUncheckedCreateNestedOneWithoutVisitInput
+  surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutVisitInput
+}
+
+export type VisitCreateOrConnectWithoutRefundsInput = {
+  where: Prisma.VisitWhereUniqueInput
+  create: Prisma.XOR<Prisma.VisitCreateWithoutRefundsInput, Prisma.VisitUncheckedCreateWithoutRefundsInput>
+}
+
+export type VisitUpsertWithoutRefundsInput = {
+  update: Prisma.XOR<Prisma.VisitUpdateWithoutRefundsInput, Prisma.VisitUncheckedUpdateWithoutRefundsInput>
+  create: Prisma.XOR<Prisma.VisitCreateWithoutRefundsInput, Prisma.VisitUncheckedCreateWithoutRefundsInput>
+  where?: Prisma.VisitWhereInput
+}
+
+export type VisitUpdateToOneWithWhereWithoutRefundsInput = {
+  where?: Prisma.VisitWhereInput
+  data: Prisma.XOR<Prisma.VisitUpdateWithoutRefundsInput, Prisma.VisitUncheckedUpdateWithoutRefundsInput>
+}
+
+export type VisitUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumVisitTypeFieldUpdateOperationsInput | $Enums.VisitType
+  status?: Prisma.EnumVisitStatusFieldUpdateOperationsInput | $Enums.VisitStatus
+  triageCategory?: Prisma.NullableEnumTriageCategoryFieldUpdateOperationsInput | $Enums.TriageCategory | null
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patient?: Prisma.PatientUpdateOneRequiredWithoutVisitsNestedInput
+  facility?: Prisma.FacilityUpdateOneRequiredWithoutVisitsNestedInput
+  checkInLocation?: Prisma.LocationUpdateOneWithoutCheckInsNestedInput
+  queueEntries?: Prisma.QueueEntryUpdateManyWithoutVisitNestedInput
+  vitalSigns?: Prisma.VitalSignsUpdateManyWithoutVisitNestedInput
+  triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
+  charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
+  clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
+  orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutVisitNestedInput
+  medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutVisitNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutVisitNestedInput
+  surgeries?: Prisma.SurgeryRecordUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitUncheckedUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  facilityId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumVisitTypeFieldUpdateOperationsInput | $Enums.VisitType
+  status?: Prisma.EnumVisitStatusFieldUpdateOperationsInput | $Enums.VisitStatus
+  triageCategory?: Prisma.NullableEnumTriageCategoryFieldUpdateOperationsInput | $Enums.TriageCategory | null
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  checkInLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  queueEntries?: Prisma.QueueEntryUncheckedUpdateManyWithoutVisitNestedInput
+  vitalSigns?: Prisma.VitalSignsUncheckedUpdateManyWithoutVisitNestedInput
+  triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
+  charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
+  orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutVisitNestedInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutVisitNestedInput
+  appointment?: Prisma.AppointmentUncheckedUpdateOneWithoutVisitNestedInput
+  surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitCreateWithoutInvoicesInput = {
+  id?: string
+  type?: $Enums.VisitType
+  status?: $Enums.VisitStatus
+  triageCategory?: $Enums.TriageCategory | null
+  paymentMode?: $Enums.PaymentMode
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdBy?: string | null
+  patient: Prisma.PatientCreateNestedOneWithoutVisitsInput
+  facility: Prisma.FacilityCreateNestedOneWithoutVisitsInput
+  checkInLocation?: Prisma.LocationCreateNestedOneWithoutCheckInsInput
+  queueEntries?: Prisma.QueueEntryCreateNestedManyWithoutVisitInput
+  vitalSigns?: Prisma.VitalSignsCreateNestedManyWithoutVisitInput
+  triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
+  charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
+  orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutVisitInput
+  medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutVisitInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutVisitInput
+  surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutVisitInput
+}
+
+export type VisitUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  patientId: string
+  facilityId: string
+  type?: $Enums.VisitType
+  status?: $Enums.VisitStatus
+  triageCategory?: $Enums.TriageCategory | null
+  paymentMode?: $Enums.PaymentMode
+  checkInLocationId?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdBy?: string | null
+  queueEntries?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutVisitInput
+  vitalSigns?: Prisma.VitalSignsUncheckedCreateNestedManyWithoutVisitInput
+  triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
+  charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
+  orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutVisitInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutVisitInput
+  appointment?: Prisma.AppointmentUncheckedCreateNestedOneWithoutVisitInput
+  surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutVisitInput
+}
+
+export type VisitCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.VisitWhereUniqueInput
+  create: Prisma.XOR<Prisma.VisitCreateWithoutInvoicesInput, Prisma.VisitUncheckedCreateWithoutInvoicesInput>
+}
+
+export type VisitUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.VisitUpdateWithoutInvoicesInput, Prisma.VisitUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.VisitCreateWithoutInvoicesInput, Prisma.VisitUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.VisitWhereInput
+}
+
+export type VisitUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.VisitWhereInput
+  data: Prisma.XOR<Prisma.VisitUpdateWithoutInvoicesInput, Prisma.VisitUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type VisitUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumVisitTypeFieldUpdateOperationsInput | $Enums.VisitType
+  status?: Prisma.EnumVisitStatusFieldUpdateOperationsInput | $Enums.VisitStatus
+  triageCategory?: Prisma.NullableEnumTriageCategoryFieldUpdateOperationsInput | $Enums.TriageCategory | null
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patient?: Prisma.PatientUpdateOneRequiredWithoutVisitsNestedInput
+  facility?: Prisma.FacilityUpdateOneRequiredWithoutVisitsNestedInput
+  checkInLocation?: Prisma.LocationUpdateOneWithoutCheckInsNestedInput
+  queueEntries?: Prisma.QueueEntryUpdateManyWithoutVisitNestedInput
+  vitalSigns?: Prisma.VitalSignsUpdateManyWithoutVisitNestedInput
+  triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
+  charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
+  orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutVisitNestedInput
+  medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutVisitNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutVisitNestedInput
+  surgeries?: Prisma.SurgeryRecordUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  facilityId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumVisitTypeFieldUpdateOperationsInput | $Enums.VisitType
+  status?: Prisma.EnumVisitStatusFieldUpdateOperationsInput | $Enums.VisitStatus
+  triageCategory?: Prisma.NullableEnumTriageCategoryFieldUpdateOperationsInput | $Enums.TriageCategory | null
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  checkInLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  queueEntries?: Prisma.QueueEntryUncheckedUpdateManyWithoutVisitNestedInput
+  vitalSigns?: Prisma.VitalSignsUncheckedUpdateManyWithoutVisitNestedInput
+  triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
+  charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -1701,6 +2043,8 @@ export type VisitCreateWithoutClinicalNotesInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutVisitInput
@@ -1726,6 +2070,8 @@ export type VisitUncheckedCreateWithoutClinicalNotesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutVisitInput
@@ -1767,6 +2113,8 @@ export type VisitUpdateWithoutClinicalNotesInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutVisitNestedInput
@@ -1792,6 +2140,8 @@ export type VisitUncheckedUpdateWithoutClinicalNotesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutVisitNestedInput
@@ -1817,6 +2167,8 @@ export type VisitCreateWithoutDiagnosesInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutVisitInput
@@ -1842,6 +2194,8 @@ export type VisitUncheckedCreateWithoutDiagnosesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutVisitInput
@@ -1883,6 +2237,8 @@ export type VisitUpdateWithoutDiagnosesInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutVisitNestedInput
@@ -1908,6 +2264,8 @@ export type VisitUncheckedUpdateWithoutDiagnosesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutVisitNestedInput
@@ -1933,6 +2291,8 @@ export type VisitCreateWithoutOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutVisitInput
@@ -1958,6 +2318,8 @@ export type VisitUncheckedCreateWithoutOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutVisitInput
@@ -1999,6 +2361,8 @@ export type VisitUpdateWithoutOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutVisitNestedInput
@@ -2024,6 +2388,8 @@ export type VisitUncheckedUpdateWithoutOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutVisitNestedInput
@@ -2049,6 +2415,8 @@ export type VisitCreateWithoutAdmissionInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -2074,6 +2442,8 @@ export type VisitUncheckedCreateWithoutAdmissionInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -2115,6 +2485,8 @@ export type VisitUpdateWithoutAdmissionInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2140,6 +2512,8 @@ export type VisitUncheckedUpdateWithoutAdmissionInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2165,6 +2539,8 @@ export type VisitCreateWithoutMedicationOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -2190,6 +2566,8 @@ export type VisitUncheckedCreateWithoutMedicationOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -2231,6 +2609,8 @@ export type VisitUpdateWithoutMedicationOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2256,6 +2636,8 @@ export type VisitUncheckedUpdateWithoutMedicationOrdersInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2281,6 +2663,8 @@ export type VisitCreateWithoutAppointmentInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -2306,6 +2690,8 @@ export type VisitUncheckedCreateWithoutAppointmentInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -2347,6 +2733,8 @@ export type VisitUpdateWithoutAppointmentInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2372,6 +2760,8 @@ export type VisitUncheckedUpdateWithoutAppointmentInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2397,6 +2787,8 @@ export type VisitCreateWithoutSurgeriesInput = {
   triageAssessments?: Prisma.TriageAssessmentCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderCreateNestedManyWithoutVisitInput
@@ -2422,6 +2814,8 @@ export type VisitUncheckedCreateWithoutSurgeriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedCreateNestedManyWithoutVisitInput
   charges?: Prisma.ChargeUncheckedCreateNestedManyWithoutVisitInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutVisitInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutVisitInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVisitInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutVisitInput
   diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutVisitInput
   orders?: Prisma.ClinicalOrderUncheckedCreateNestedManyWithoutVisitInput
@@ -2463,6 +2857,8 @@ export type VisitUpdateWithoutSurgeriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2488,6 +2884,8 @@ export type VisitUncheckedUpdateWithoutSurgeriesInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2525,6 +2923,8 @@ export type VisitUpdateWithoutFacilityInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2550,6 +2950,8 @@ export type VisitUncheckedUpdateWithoutFacilityInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2601,6 +3003,8 @@ export type VisitUpdateWithoutCheckInLocationInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2626,6 +3030,8 @@ export type VisitUncheckedUpdateWithoutCheckInLocationInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2677,6 +3083,8 @@ export type VisitUpdateWithoutPatientInput = {
   triageAssessments?: Prisma.TriageAssessmentUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUpdateManyWithoutVisitNestedInput
@@ -2702,6 +3110,8 @@ export type VisitUncheckedUpdateWithoutPatientInput = {
   triageAssessments?: Prisma.TriageAssessmentUncheckedUpdateManyWithoutVisitNestedInput
   charges?: Prisma.ChargeUncheckedUpdateManyWithoutVisitNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutVisitNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutVisitNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVisitNestedInput
   clinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutVisitNestedInput
   diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutVisitNestedInput
   orders?: Prisma.ClinicalOrderUncheckedUpdateManyWithoutVisitNestedInput
@@ -2735,6 +3145,8 @@ export type VisitCountOutputType = {
   triageAssessments: number
   charges: number
   payments: number
+  refunds: number
+  invoices: number
   clinicalNotes: number
   diagnoses: number
   orders: number
@@ -2748,6 +3160,8 @@ export type VisitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   triageAssessments?: boolean | VisitCountOutputTypeCountTriageAssessmentsArgs
   charges?: boolean | VisitCountOutputTypeCountChargesArgs
   payments?: boolean | VisitCountOutputTypeCountPaymentsArgs
+  refunds?: boolean | VisitCountOutputTypeCountRefundsArgs
+  invoices?: boolean | VisitCountOutputTypeCountInvoicesArgs
   clinicalNotes?: boolean | VisitCountOutputTypeCountClinicalNotesArgs
   diagnoses?: boolean | VisitCountOutputTypeCountDiagnosesArgs
   orders?: boolean | VisitCountOutputTypeCountOrdersArgs
@@ -2798,6 +3212,20 @@ export type VisitCountOutputTypeCountChargesArgs<ExtArgs extends runtime.Types.E
  */
 export type VisitCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * VisitCountOutputType without action
+ */
+export type VisitCountOutputTypeCountRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefundWhereInput
+}
+
+/**
+ * VisitCountOutputType without action
+ */
+export type VisitCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
 }
 
 /**
@@ -2856,6 +3284,8 @@ export type VisitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   triageAssessments?: boolean | Prisma.Visit$triageAssessmentsArgs<ExtArgs>
   charges?: boolean | Prisma.Visit$chargesArgs<ExtArgs>
   payments?: boolean | Prisma.Visit$paymentsArgs<ExtArgs>
+  refunds?: boolean | Prisma.Visit$refundsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Visit$invoicesArgs<ExtArgs>
   clinicalNotes?: boolean | Prisma.Visit$clinicalNotesArgs<ExtArgs>
   diagnoses?: boolean | Prisma.Visit$diagnosesArgs<ExtArgs>
   orders?: boolean | Prisma.Visit$ordersArgs<ExtArgs>
@@ -2924,6 +3354,8 @@ export type VisitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   triageAssessments?: boolean | Prisma.Visit$triageAssessmentsArgs<ExtArgs>
   charges?: boolean | Prisma.Visit$chargesArgs<ExtArgs>
   payments?: boolean | Prisma.Visit$paymentsArgs<ExtArgs>
+  refunds?: boolean | Prisma.Visit$refundsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Visit$invoicesArgs<ExtArgs>
   clinicalNotes?: boolean | Prisma.Visit$clinicalNotesArgs<ExtArgs>
   diagnoses?: boolean | Prisma.Visit$diagnosesArgs<ExtArgs>
   orders?: boolean | Prisma.Visit$ordersArgs<ExtArgs>
@@ -2955,6 +3387,8 @@ export type $VisitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     triageAssessments: Prisma.$TriageAssessmentPayload<ExtArgs>[]
     charges: Prisma.$ChargePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
+    refunds: Prisma.$RefundPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
     clinicalNotes: Prisma.$ClinicalNotePayload<ExtArgs>[]
     diagnoses: Prisma.$DiagnosisPayload<ExtArgs>[]
     orders: Prisma.$ClinicalOrderPayload<ExtArgs>[]
@@ -3377,6 +3811,8 @@ export interface Prisma__VisitClient<T, Null = never, ExtArgs extends runtime.Ty
   triageAssessments<T extends Prisma.Visit$triageAssessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$triageAssessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TriageAssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   charges<T extends Prisma.Visit$chargesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$chargesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Visit$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refunds<T extends Prisma.Visit$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Visit$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clinicalNotes<T extends Prisma.Visit$clinicalNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$clinicalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   diagnoses<T extends Prisma.Visit$diagnosesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$diagnosesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiagnosisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.Visit$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3961,6 +4397,54 @@ export type Visit$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Visit.refunds
+ */
+export type Visit$refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Refund
+   */
+  select?: Prisma.RefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Refund
+   */
+  omit?: Prisma.RefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefundInclude<ExtArgs> | null
+  where?: Prisma.RefundWhereInput
+  orderBy?: Prisma.RefundOrderByWithRelationInput | Prisma.RefundOrderByWithRelationInput[]
+  cursor?: Prisma.RefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefundScalarFieldEnum | Prisma.RefundScalarFieldEnum[]
+}
+
+/**
+ * Visit.invoices
+ */
+export type Visit$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

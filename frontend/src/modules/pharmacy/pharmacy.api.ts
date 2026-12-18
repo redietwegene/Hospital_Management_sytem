@@ -9,6 +9,8 @@ export interface Medication {
   genericName: string | null;
   form: string;
   strength: string;
+  reorderLevel: number | null;
+  isActive: boolean;
 }
 
 export type MedicationOrderStatus = "active" | "completed" | "discontinued" | "cancelled";
@@ -64,11 +66,32 @@ export interface DispenseRecord {
   dispensedBy: any;
 }
 
-export const useMedications = () =>
+// Active medicines (for prescribing); the formulary screen also asks for inactive ones.
+export const useMedications = (includeInactive = false) =>
   useQuery({
-    queryKey: ["pharmacy", "medications"],
-    queryFn: () => api.get<Medication[]>("/pharmacy/medications"),
+    queryKey: ["pharmacy", "medications", { includeInactive }],
+    queryFn: () => api.get<Medication[]>(`/pharmacy/medications${includeInactive ? "?includeInactive=true" : ""}`),
   });
+
+export interface MedicationInput {
+  code?: string;
+  name?: string;
+  genericName?: string | null;
+  form?: string;
+  strength?: string;
+  reorderLevel?: number | null;
+  isActive?: boolean;
+}
+
+// Without an id: adds a medicine (code required). With one: changes it (the code can't change).
+export const useSaveMedication = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: MedicationInput }) =>
+      id ? api.patch<Medication>(`/pharmacy/medications/${id}`, input) : api.post<Medication>("/pharmacy/medications", input),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pharmacy", "medications"] }),
+  });
+};
 
 export const useVisitMedicationOrders = (visitId: string) =>
   useQuery({

@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { created, ok } from "../../utils/response.js";
 import { canSeeMoney } from "./billing.access.js";
 import { billingService } from "./billing.service.js";
+import { invoicesService } from "./invoices.service.js";
 import {
   CreateRuleInput,
   CreateServiceInput,
@@ -10,6 +11,8 @@ import {
   PaymentInput,
   PaymentModeInput,
   RecentPaymentsQuery,
+  ListInvoicesQuery,
+  RefundInput,
   UnpaidQuery,
   UpdateRuleInput,
   UpdateServiceInput,
@@ -63,6 +66,25 @@ export const billingController = {
   },
   waive: async (req: Request<IdParams>, res: Response) => {
     ok(res, await billingService.waive(req.params.id, req.user!, (req.body as WaiveInput).reason));
+  },
+  refund: async (req: Request<IdParams>, res: Response) => {
+    created(res, await invoicesService.refund(req.user!, req.location, req.params.id, req.body as RefundInput));
+  },
+  getRefund: async (req: Request<IdParams>, res: Response) => {
+    ok(res, await invoicesService.getRefund(req.params.id));
+  },
+  issueInvoice: async (req: Request<IdParams>, res: Response) => {
+    created(res, await invoicesService.issue(req.user!, req.location, req.params.id));
+  },
+  listInvoices: async (req: Request, res: Response) => {
+    const facilityId = req.location?.facility.id ?? (await billingService.defaultFacilityId());
+    ok(res, await invoicesService.list(facilityId, req.query as unknown as ListInvoicesQuery));
+  },
+  getInvoice: async (req: Request<IdParams>, res: Response) => {
+    ok(res, await invoicesService.getInvoice(req.params.id, req.location));
+  },
+  voidInvoice: async (req: Request<IdParams>, res: Response) => {
+    ok(res, await invoicesService.void(req.user!, req.location, req.params.id, (req.body as { reason: string }).reason));
   },
   setPaymentMode: async (req: Request<IdParams>, res: Response) => {
     const { paymentMode } = req.body as PaymentModeInput;

@@ -126,7 +126,8 @@ const transition = async (
 
 export const registrationService = {
   // Opens a visit and puts the patient in the first queue.
-  checkIn: async (actor: AuthUser, location: SessionLocation, input: CheckInInput) => {
+  // Pass `tx` to run inside a larger transaction (e.g. checking in an appointment).
+  checkIn: async (actor: AuthUser, location: SessionLocation, input: CheckInInput, tx?: DbClient) => {
     const patient = await patientsRepository.findDetail(input.patientId);
     if (!patient || !patient.isActive) throw notFound("Patient");
 
@@ -138,7 +139,7 @@ export const registrationService = {
     }
     const destination = await validateDestination(input.destination, location);
 
-    return prisma.$transaction(async (tx) => {
+    const run = async (tx: DbClient) => {
       const visit = await registrationRepository.createVisit(
         {
           patientId: patient.id,
@@ -174,7 +175,8 @@ export const registrationService = {
         tx,
       );
       return { visit, entry: toQueueItem(entry, new Map([[location.id, location.name]]), entry.locationId) };
-    });
+    };
+    return tx ? run(tx) : prisma.$transaction(run);
   },
 
   // Emergency: whoever receives the patient (often a doctor) registers, admits and starts care in

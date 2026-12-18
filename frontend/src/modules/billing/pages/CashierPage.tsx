@@ -15,6 +15,7 @@ import {
   DialogTitle,
   Divider,
   Grid,
+  IconButton,
   InputAdornment,
   LinearProgress,
   List,
@@ -25,6 +26,7 @@ import {
   Tab,
   Tabs,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
@@ -50,6 +52,8 @@ import {
   type Receipt,
   type UnpaidVisit,
 } from "../billing.api";
+import { InvoicesTab } from "../components/InvoicesTab";
+import { VisitBillDialog } from "../components/VisitBillDialog";
 import { printReceipt } from "../print-receipt";
 
 const ReceiptDialog = ({ receipt, onClose }: { receipt: Receipt; onClose: () => void }) => {
@@ -240,6 +244,7 @@ const PaymentPanel = ({ visit }: { visit: UnpaidVisit }) => {
 const RecentReceipts = () => {
   const notify = useNotify();
   const payments = useRecentPayments();
+  const [openVisit, setOpenVisit] = useState<string | null>(null);
   if (payments.isPending) return <Loading />;
   if (payments.isError) return <LoadError error={payments.error} onRetry={() => payments.refetch()} />;
   const reprint = async (id: string) => {
@@ -258,23 +263,35 @@ const RecentReceipts = () => {
           </Typography>
         )}
         {payments.data.map((p) => (
-          <ListItemButton key={p.id} onClick={() => reprint(p.id)}>
+          <ListItemButton key={p.id} onClick={() => setOpenVisit(p.visitId)}>
             <ListItemText
               primary={`${p.receiptNumber} · ${fullName(p.patient)}`}
-              secondary={`${new Date(p.receivedAt).toLocaleString()} · ${METHOD_LABELS[p.method]}`}
+              secondary={`${new Date(p.receivedAt).toLocaleString()} · ${METHOD_LABELS[p.method]} · open the bill to refund or invoice`}
             />
-            <Typography sx={{ fontWeight: 600, mr: 2 }}>{formatMoney(p.amountMinor, p.currency)}</Typography>
-            <PrintIcon fontSize="small" color="action" />
+            <Typography sx={{ fontWeight: 600, mr: 1 }}>{formatMoney(p.amountMinor, p.currency)}</Typography>
+            <Tooltip title="Reprint receipt">
+              <IconButton
+                size="small"
+                aria-label={`Reprint ${p.receiptNumber}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  reprint(p.id);
+                }}
+              >
+                <PrintIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
           </ListItemButton>
         ))}
       </List>
+      {openVisit && <VisitBillDialog visitId={openVisit} onClose={() => setOpenVisit(null)} />}
     </Card>
   );
 };
 
 export const CashierPage = () => {
   const now = useNow();
-  const [tab, setTab] = useState<"pay" | "receipts">("pay");
+  const [tab, setTab] = useState<"pay" | "receipts" | "invoices">("pay");
   const [search, setSearch] = useState("");
   // /cashier?visit=<id> opens with that patient selected (e.g. from a queue).
   const [searchParams] = useSearchParams();
@@ -289,10 +306,13 @@ export const CashierPage = () => {
       <Tabs value={tab} onChange={(_e, v) => setTab(v)} sx={{ mb: 2 }}>
         <Tab value="pay" label="To pay" />
         <Tab value="receipts" label="My receipts" />
+        <Tab value="invoices" label="Invoices" />
       </Tabs>
 
       {tab === "receipts" ? (
         <RecentReceipts />
+      ) : tab === "invoices" ? (
+        <InvoicesTab />
       ) : (
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 5 }}>

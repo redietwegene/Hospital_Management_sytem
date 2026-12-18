@@ -78,6 +78,8 @@ export const ModelName = {
   ChargeRule: 'ChargeRule',
   Charge: 'Charge',
   Payment: 'Payment',
+  Refund: 'Refund',
+  Invoice: 'Invoice',
   ClinicalNote: 'ClinicalNote',
   DiagnosisCode: 'DiagnosisCode',
   Diagnosis: 'Diagnosis',
@@ -88,6 +90,10 @@ export const ModelName = {
   Bed: 'Bed',
   Admission: 'Admission',
   Medication: 'Medication',
+  Supplier: 'Supplier',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderLine: 'PurchaseOrderLine',
+  StockMovement: 'StockMovement',
   MedicationOrder: 'MedicationOrder',
   MedicationAdministration: 'MedicationAdministration',
   MedicationInventory: 'MedicationInventory',
@@ -98,7 +104,8 @@ export const ModelName = {
   ShiftRoster: 'ShiftRoster',
   PayrollRecord: 'PayrollRecord',
   Ambulance: 'Ambulance',
-  AmbulanceDispatch: 'AmbulanceDispatch'
+  AmbulanceDispatch: 'AmbulanceDispatch',
+  SmsMessage: 'SmsMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -350,6 +357,7 @@ export const PatientScalarFieldEnum = {
   notes: 'notes',
   registeredFacilityId: 'registeredFacilityId',
   isUnknown: 'isUnknown',
+  smsOptOut: 'smsOptOut',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -520,6 +528,8 @@ export const ChargeScalarFieldEnum = {
   queueEntryId: 'queueEntryId',
   orderItemId: 'orderItemId',
   paymentId: 'paymentId',
+  refundId: 'refundId',
+  invoiceId: 'invoiceId',
   waivedReason: 'waivedReason',
   createdAt: 'createdAt',
   createdBy: 'createdBy',
@@ -546,6 +556,45 @@ export const PaymentScalarFieldEnum = {
 } as const
 
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  refundNumber: 'refundNumber',
+  paymentId: 'paymentId',
+  visitId: 'visitId',
+  patientId: 'patientId',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  method: 'method',
+  reason: 'reason',
+  refundedBy: 'refundedBy',
+  refundedAt: 'refundedAt',
+  locationId: 'locationId'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  visitId: 'visitId',
+  patientId: 'patientId',
+  facilityId: 'facilityId',
+  payer: 'payer',
+  status: 'status',
+  totalMinor: 'totalMinor',
+  paidMinor: 'paidMinor',
+  currency: 'currency',
+  issuedAt: 'issuedAt',
+  issuedBy: 'issuedBy',
+  voidedAt: 'voidedAt',
+  voidedBy: 'voidedBy',
+  voidReason: 'voidReason'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
 
 
 export const ClinicalNoteScalarFieldEnum = {
@@ -701,12 +750,81 @@ export const MedicationScalarFieldEnum = {
   genericName: 'genericName',
   form: 'form',
   strength: 'strength',
+  reorderLevel: 'reorderLevel',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type MedicationScalarFieldEnum = (typeof MedicationScalarFieldEnum)[keyof typeof MedicationScalarFieldEnum]
+
+
+export const SupplierScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  contactPerson: 'contactPerson',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
+
+
+export const PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  poNumber: 'poNumber',
+  facilityId: 'facilityId',
+  supplierId: 'supplierId',
+  status: 'status',
+  expectedDate: 'expectedDate',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  orderedAt: 'orderedAt',
+  orderedBy: 'orderedBy',
+  closedAt: 'closedAt',
+  closedBy: 'closedBy',
+  closeReason: 'closeReason',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
+
+
+export const PurchaseOrderLineScalarFieldEnum = {
+  id: 'id',
+  purchaseOrderId: 'purchaseOrderId',
+  medicationId: 'medicationId',
+  quantityOrdered: 'quantityOrdered',
+  quantityReceived: 'quantityReceived',
+  unitCostMinor: 'unitCostMinor'
+} as const
+
+export type PurchaseOrderLineScalarFieldEnum = (typeof PurchaseOrderLineScalarFieldEnum)[keyof typeof PurchaseOrderLineScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  facilityId: 'facilityId',
+  medicationId: 'medicationId',
+  inventoryId: 'inventoryId',
+  type: 'type',
+  quantity: 'quantity',
+  balanceAfter: 'balanceAfter',
+  reason: 'reason',
+  note: 'note',
+  purchaseOrderLineId: 'purchaseOrderLineId',
+  dispenseId: 'dispenseId',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
 
 
 export const MedicationOrderScalarFieldEnum = {
@@ -887,6 +1005,27 @@ export const AmbulanceDispatchScalarFieldEnum = {
 } as const
 
 export type AmbulanceDispatchScalarFieldEnum = (typeof AmbulanceDispatchScalarFieldEnum)[keyof typeof AmbulanceDispatchScalarFieldEnum]
+
+
+export const SmsMessageScalarFieldEnum = {
+  id: 'id',
+  facilityId: 'facilityId',
+  patientId: 'patientId',
+  type: 'type',
+  relatedId: 'relatedId',
+  to: 'to',
+  message: 'message',
+  status: 'status',
+  sendAfter: 'sendAfter',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  skipReason: 'skipReason',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy'
+} as const
+
+export type SmsMessageScalarFieldEnum = (typeof SmsMessageScalarFieldEnum)[keyof typeof SmsMessageScalarFieldEnum]
 
 
 export const SortOrder = {

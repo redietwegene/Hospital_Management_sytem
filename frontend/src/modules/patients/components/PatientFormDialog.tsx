@@ -14,6 +14,8 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Checkbox,
+  FormControlLabel,
   Grid,
   Link,
   List,
@@ -96,6 +98,7 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
   const [region, setRegion] = useState(patient?.region ?? "");
   const [country, setCountry] = useState(patient?.country ?? "");
   const [occupation, setOccupation] = useState(patient?.occupation ?? "");
+  const [smsOptOut, setSmsOptOut] = useState(patient?.smsOptOut ?? false);
   const [notes, setNotes] = useState(patient?.notes ?? "");
   const [identifiers, setIdentifiers] = useState<Record<string, string>>(
     Object.fromEntries(patient?.identifiers.map((i) => [i.typeId, i.value]) ?? []),
@@ -132,6 +135,7 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
       region: orNull(region),
       country: orNull(country),
       occupation: orNull(occupation),
+      smsOptOut,
       notes: orNull(notes),
       identifiers: Object.entries(identifiers)
         .filter(([, value]) => value.trim())
@@ -262,6 +266,11 @@ export const PatientFormDialog = ({ patient, initialSearch, onClose, onSaved, on
                 error={phone.length > 0 && !phoneValid}
                 helperText={phone.length > 0 && !phoneValid ? "Enter at least 5 digits" : "Patient's or guardian's"}
                 slotProps={{ htmlInput: { inputMode: "tel" } }}
+              />
+              <FormControlLabel
+                sx={{ mt: -0.5, ml: 0 }}
+                control={<Checkbox size="small" checked={smsOptOut} onChange={(e) => setSmsOptOut(e.target.checked)} sx={{ p: 0.5 }} />}
+                label={<Typography variant="caption">No SMS messages</Typography>}
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 4 }}>

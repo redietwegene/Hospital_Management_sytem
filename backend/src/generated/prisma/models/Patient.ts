@@ -44,6 +44,7 @@ export type PatientMinAggregateOutputType = {
   notes: string | null
   registeredFacilityId: string | null
   isUnknown: boolean | null
+  smsOptOut: boolean | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -71,6 +72,7 @@ export type PatientMaxAggregateOutputType = {
   notes: string | null
   registeredFacilityId: string | null
   isUnknown: boolean | null
+  smsOptOut: boolean | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -98,6 +100,7 @@ export type PatientCountAggregateOutputType = {
   notes: number
   registeredFacilityId: number
   isUnknown: number
+  smsOptOut: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -127,6 +130,7 @@ export type PatientMinAggregateInputType = {
   notes?: true
   registeredFacilityId?: true
   isUnknown?: true
+  smsOptOut?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -154,6 +158,7 @@ export type PatientMaxAggregateInputType = {
   notes?: true
   registeredFacilityId?: true
   isUnknown?: true
+  smsOptOut?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -181,6 +186,7 @@ export type PatientCountAggregateInputType = {
   notes?: true
   registeredFacilityId?: true
   isUnknown?: true
+  smsOptOut?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -281,6 +287,7 @@ export type PatientGroupByOutputType = {
   notes: string | null
   registeredFacilityId: string | null
   isUnknown: boolean
+  smsOptOut: boolean
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -329,6 +336,7 @@ export type PatientWhereInput = {
   notes?: Prisma.StringNullableFilter<"Patient"> | string | null
   registeredFacilityId?: Prisma.UuidNullableFilter<"Patient"> | string | null
   isUnknown?: Prisma.BoolFilter<"Patient"> | boolean
+  smsOptOut?: Prisma.BoolFilter<"Patient"> | boolean
   isActive?: Prisma.BoolFilter<"Patient"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
@@ -343,6 +351,7 @@ export type PatientWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   medicationDispenses?: Prisma.MedicationDispenseListRelationFilter
   surgeries?: Prisma.SurgeryRecordListRelationFilter
+  smsMessages?: Prisma.SmsMessageListRelationFilter
 }
 
 export type PatientOrderByWithRelationInput = {
@@ -365,6 +374,7 @@ export type PatientOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   registeredFacilityId?: Prisma.SortOrderInput | Prisma.SortOrder
   isUnknown?: Prisma.SortOrder
+  smsOptOut?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,6 +389,7 @@ export type PatientOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   medicationDispenses?: Prisma.MedicationDispenseOrderByRelationAggregateInput
   surgeries?: Prisma.SurgeryRecordOrderByRelationAggregateInput
+  smsMessages?: Prisma.SmsMessageOrderByRelationAggregateInput
 }
 
 export type PatientWhereUniqueInput = Prisma.AtLeast<{
@@ -404,6 +415,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Patient"> | string | null
   registeredFacilityId?: Prisma.UuidNullableFilter<"Patient"> | string | null
   isUnknown?: Prisma.BoolFilter<"Patient"> | boolean
+  smsOptOut?: Prisma.BoolFilter<"Patient"> | boolean
   isActive?: Prisma.BoolFilter<"Patient"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
@@ -418,6 +430,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   medicationDispenses?: Prisma.MedicationDispenseListRelationFilter
   surgeries?: Prisma.SurgeryRecordListRelationFilter
+  smsMessages?: Prisma.SmsMessageListRelationFilter
 }, "id" | "mrn">
 
 export type PatientOrderByWithAggregationInput = {
@@ -440,6 +453,7 @@ export type PatientOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   registeredFacilityId?: Prisma.SortOrderInput | Prisma.SortOrder
   isUnknown?: Prisma.SortOrder
+  smsOptOut?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -473,6 +487,7 @@ export type PatientScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   registeredFacilityId?: Prisma.UuidNullableWithAggregatesFilter<"Patient"> | string | null
   isUnknown?: Prisma.BoolWithAggregatesFilter<"Patient"> | boolean
+  smsOptOut?: Prisma.BoolWithAggregatesFilter<"Patient"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"Patient"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Patient"> | Date | string
@@ -500,6 +515,7 @@ export type PatientCreateInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -514,6 +530,7 @@ export type PatientCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateInput = {
@@ -536,6 +553,7 @@ export type PatientUncheckedCreateInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -550,6 +568,7 @@ export type PatientUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUpdateInput = {
@@ -572,6 +591,7 @@ export type PatientUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -586,6 +606,7 @@ export type PatientUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateInput = {
@@ -608,6 +629,7 @@ export type PatientUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -622,6 +644,7 @@ export type PatientUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateManyInput = {
@@ -644,6 +667,7 @@ export type PatientCreateManyInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -671,6 +695,7 @@ export type PatientUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -698,6 +723,7 @@ export type PatientUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -725,6 +751,7 @@ export type PatientCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   registeredFacilityId?: Prisma.SortOrder
   isUnknown?: Prisma.SortOrder
+  smsOptOut?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -752,6 +779,7 @@ export type PatientMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   registeredFacilityId?: Prisma.SortOrder
   isUnknown?: Prisma.SortOrder
+  smsOptOut?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -779,6 +807,7 @@ export type PatientMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   registeredFacilityId?: Prisma.SortOrder
   isUnknown?: Prisma.SortOrder
+  smsOptOut?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -928,6 +957,22 @@ export type PatientUpdateOneRequiredWithoutSurgeriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutSurgeriesInput, Prisma.PatientUpdateWithoutSurgeriesInput>, Prisma.PatientUncheckedUpdateWithoutSurgeriesInput>
 }
 
+export type PatientCreateNestedOneWithoutSmsMessagesInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutSmsMessagesInput, Prisma.PatientUncheckedCreateWithoutSmsMessagesInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutSmsMessagesInput
+  connect?: Prisma.PatientWhereUniqueInput
+}
+
+export type PatientUpdateOneWithoutSmsMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutSmsMessagesInput, Prisma.PatientUncheckedCreateWithoutSmsMessagesInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutSmsMessagesInput
+  upsert?: Prisma.PatientUpsertWithoutSmsMessagesInput
+  disconnect?: Prisma.PatientWhereInput | boolean
+  delete?: Prisma.PatientWhereInput | boolean
+  connect?: Prisma.PatientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutSmsMessagesInput, Prisma.PatientUpdateWithoutSmsMessagesInput>, Prisma.PatientUncheckedUpdateWithoutSmsMessagesInput>
+}
+
 export type PatientCreateWithoutIdentifiersInput = {
   id?: string
   mrn: string
@@ -948,6 +993,7 @@ export type PatientCreateWithoutIdentifiersInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -961,6 +1007,7 @@ export type PatientCreateWithoutIdentifiersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutIdentifiersInput = {
@@ -983,6 +1030,7 @@ export type PatientUncheckedCreateWithoutIdentifiersInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -996,6 +1044,7 @@ export type PatientUncheckedCreateWithoutIdentifiersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutIdentifiersInput = {
@@ -1034,6 +1083,7 @@ export type PatientUpdateWithoutIdentifiersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1047,6 +1097,7 @@ export type PatientUpdateWithoutIdentifiersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutIdentifiersInput = {
@@ -1069,6 +1120,7 @@ export type PatientUncheckedUpdateWithoutIdentifiersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1082,6 +1134,7 @@ export type PatientUncheckedUpdateWithoutIdentifiersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutContactsInput = {
@@ -1104,6 +1157,7 @@ export type PatientCreateWithoutContactsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1117,6 +1171,7 @@ export type PatientCreateWithoutContactsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutContactsInput = {
@@ -1139,6 +1194,7 @@ export type PatientUncheckedCreateWithoutContactsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1152,6 +1208,7 @@ export type PatientUncheckedCreateWithoutContactsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutContactsInput = {
@@ -1190,6 +1247,7 @@ export type PatientUpdateWithoutContactsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1203,6 +1261,7 @@ export type PatientUpdateWithoutContactsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutContactsInput = {
@@ -1225,6 +1284,7 @@ export type PatientUncheckedUpdateWithoutContactsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1238,6 +1298,7 @@ export type PatientUncheckedUpdateWithoutContactsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutVisitsInput = {
@@ -1260,6 +1321,7 @@ export type PatientCreateWithoutVisitsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1273,6 +1335,7 @@ export type PatientCreateWithoutVisitsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutVisitsInput = {
@@ -1295,6 +1358,7 @@ export type PatientUncheckedCreateWithoutVisitsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1308,6 +1372,7 @@ export type PatientUncheckedCreateWithoutVisitsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutVisitsInput = {
@@ -1346,6 +1411,7 @@ export type PatientUpdateWithoutVisitsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1359,6 +1425,7 @@ export type PatientUpdateWithoutVisitsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutVisitsInput = {
@@ -1381,6 +1448,7 @@ export type PatientUncheckedUpdateWithoutVisitsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1394,6 +1462,7 @@ export type PatientUncheckedUpdateWithoutVisitsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutQueueEntriesInput = {
@@ -1416,6 +1485,7 @@ export type PatientCreateWithoutQueueEntriesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1429,6 +1499,7 @@ export type PatientCreateWithoutQueueEntriesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutQueueEntriesInput = {
@@ -1451,6 +1522,7 @@ export type PatientUncheckedCreateWithoutQueueEntriesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1464,6 +1536,7 @@ export type PatientUncheckedCreateWithoutQueueEntriesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutQueueEntriesInput = {
@@ -1502,6 +1575,7 @@ export type PatientUpdateWithoutQueueEntriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1515,6 +1589,7 @@ export type PatientUpdateWithoutQueueEntriesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutQueueEntriesInput = {
@@ -1537,6 +1612,7 @@ export type PatientUncheckedUpdateWithoutQueueEntriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1550,6 +1626,7 @@ export type PatientUncheckedUpdateWithoutQueueEntriesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutAdmissionsInput = {
@@ -1572,6 +1649,7 @@ export type PatientCreateWithoutAdmissionsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1585,6 +1663,7 @@ export type PatientCreateWithoutAdmissionsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutAdmissionsInput = {
@@ -1607,6 +1686,7 @@ export type PatientUncheckedCreateWithoutAdmissionsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1620,6 +1700,7 @@ export type PatientUncheckedCreateWithoutAdmissionsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutAdmissionsInput = {
@@ -1658,6 +1739,7 @@ export type PatientUpdateWithoutAdmissionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1671,6 +1753,7 @@ export type PatientUpdateWithoutAdmissionsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutAdmissionsInput = {
@@ -1693,6 +1776,7 @@ export type PatientUncheckedUpdateWithoutAdmissionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1706,6 +1790,7 @@ export type PatientUncheckedUpdateWithoutAdmissionsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutMedicationOrdersInput = {
@@ -1728,6 +1813,7 @@ export type PatientCreateWithoutMedicationOrdersInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1741,6 +1827,7 @@ export type PatientCreateWithoutMedicationOrdersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutMedicationOrdersInput = {
@@ -1763,6 +1850,7 @@ export type PatientUncheckedCreateWithoutMedicationOrdersInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1776,6 +1864,7 @@ export type PatientUncheckedCreateWithoutMedicationOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutMedicationOrdersInput = {
@@ -1814,6 +1903,7 @@ export type PatientUpdateWithoutMedicationOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1827,6 +1917,7 @@ export type PatientUpdateWithoutMedicationOrdersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutMedicationOrdersInput = {
@@ -1849,6 +1940,7 @@ export type PatientUncheckedUpdateWithoutMedicationOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1862,6 +1954,7 @@ export type PatientUncheckedUpdateWithoutMedicationOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutMedicationDispensesInput = {
@@ -1884,6 +1977,7 @@ export type PatientCreateWithoutMedicationDispensesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1897,6 +1991,7 @@ export type PatientCreateWithoutMedicationDispensesInput = {
   medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutMedicationDispensesInput = {
@@ -1919,6 +2014,7 @@ export type PatientUncheckedCreateWithoutMedicationDispensesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1932,6 +2028,7 @@ export type PatientUncheckedCreateWithoutMedicationDispensesInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutMedicationDispensesInput = {
@@ -1970,6 +2067,7 @@ export type PatientUpdateWithoutMedicationDispensesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1983,6 +2081,7 @@ export type PatientUpdateWithoutMedicationDispensesInput = {
   medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutMedicationDispensesInput = {
@@ -2005,6 +2104,7 @@ export type PatientUncheckedUpdateWithoutMedicationDispensesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2018,6 +2118,7 @@ export type PatientUncheckedUpdateWithoutMedicationDispensesInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutAppointmentsInput = {
@@ -2040,6 +2141,7 @@ export type PatientCreateWithoutAppointmentsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2053,6 +2155,7 @@ export type PatientCreateWithoutAppointmentsInput = {
   medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutAppointmentsInput = {
@@ -2075,6 +2178,7 @@ export type PatientUncheckedCreateWithoutAppointmentsInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2088,6 +2192,7 @@ export type PatientUncheckedCreateWithoutAppointmentsInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
   surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutAppointmentsInput = {
@@ -2126,6 +2231,7 @@ export type PatientUpdateWithoutAppointmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2139,6 +2245,7 @@ export type PatientUpdateWithoutAppointmentsInput = {
   medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutAppointmentsInput = {
@@ -2161,6 +2268,7 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2174,6 +2282,7 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
   surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutSurgeriesInput = {
@@ -2196,6 +2305,7 @@ export type PatientCreateWithoutSurgeriesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2209,6 +2319,7 @@ export type PatientCreateWithoutSurgeriesInput = {
   medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutSurgeriesInput = {
@@ -2231,6 +2342,7 @@ export type PatientUncheckedCreateWithoutSurgeriesInput = {
   notes?: string | null
   registeredFacilityId?: string | null
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2244,6 +2356,7 @@ export type PatientUncheckedCreateWithoutSurgeriesInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
+  smsMessages?: Prisma.SmsMessageUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutSurgeriesInput = {
@@ -2282,6 +2395,7 @@ export type PatientUpdateWithoutSurgeriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2295,6 +2409,7 @@ export type PatientUpdateWithoutSurgeriesInput = {
   medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutSurgeriesInput = {
@@ -2317,6 +2432,7 @@ export type PatientUncheckedUpdateWithoutSurgeriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2330,6 +2446,171 @@ export type PatientUncheckedUpdateWithoutSurgeriesInput = {
   medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
+  smsMessages?: Prisma.SmsMessageUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientCreateWithoutSmsMessagesInput = {
+  id?: string
+  mrn: string
+  givenName: string
+  middleName?: string | null
+  familyName: string
+  sex?: $Enums.Sex
+  birthDate?: Date | string | null
+  birthDateEstimated?: boolean
+  phone: string
+  phoneDigits: string
+  email?: string | null
+  addressLine?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  occupation?: string | null
+  notes?: string | null
+  registeredFacilityId?: string | null
+  isUnknown?: boolean
+  smsOptOut?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  identifiers?: Prisma.PatientIdentifierCreateNestedManyWithoutPatientInput
+  contacts?: Prisma.PatientContactCreateNestedManyWithoutPatientInput
+  visits?: Prisma.VisitCreateNestedManyWithoutPatientInput
+  queueEntries?: Prisma.QueueEntryCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  medicationOrders?: Prisma.MedicationOrderCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutPatientInput
+  surgeries?: Prisma.SurgeryRecordCreateNestedManyWithoutPatientInput
+}
+
+export type PatientUncheckedCreateWithoutSmsMessagesInput = {
+  id?: string
+  mrn: string
+  givenName: string
+  middleName?: string | null
+  familyName: string
+  sex?: $Enums.Sex
+  birthDate?: Date | string | null
+  birthDateEstimated?: boolean
+  phone: string
+  phoneDigits: string
+  email?: string | null
+  addressLine?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  occupation?: string | null
+  notes?: string | null
+  registeredFacilityId?: string | null
+  isUnknown?: boolean
+  smsOptOut?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  identifiers?: Prisma.PatientIdentifierUncheckedCreateNestedManyWithoutPatientInput
+  contacts?: Prisma.PatientContactUncheckedCreateNestedManyWithoutPatientInput
+  visits?: Prisma.VisitUncheckedCreateNestedManyWithoutPatientInput
+  queueEntries?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutPatientInput
+  surgeries?: Prisma.SurgeryRecordUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PatientCreateOrConnectWithoutSmsMessagesInput = {
+  where: Prisma.PatientWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientCreateWithoutSmsMessagesInput, Prisma.PatientUncheckedCreateWithoutSmsMessagesInput>
+}
+
+export type PatientUpsertWithoutSmsMessagesInput = {
+  update: Prisma.XOR<Prisma.PatientUpdateWithoutSmsMessagesInput, Prisma.PatientUncheckedUpdateWithoutSmsMessagesInput>
+  create: Prisma.XOR<Prisma.PatientCreateWithoutSmsMessagesInput, Prisma.PatientUncheckedCreateWithoutSmsMessagesInput>
+  where?: Prisma.PatientWhereInput
+}
+
+export type PatientUpdateToOneWithWhereWithoutSmsMessagesInput = {
+  where?: Prisma.PatientWhereInput
+  data: Prisma.XOR<Prisma.PatientUpdateWithoutSmsMessagesInput, Prisma.PatientUncheckedUpdateWithoutSmsMessagesInput>
+}
+
+export type PatientUpdateWithoutSmsMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mrn?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  birthDateEstimated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneDigits?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identifiers?: Prisma.PatientIdentifierUpdateManyWithoutPatientNestedInput
+  contacts?: Prisma.PatientContactUpdateManyWithoutPatientNestedInput
+  visits?: Prisma.VisitUpdateManyWithoutPatientNestedInput
+  queueEntries?: Prisma.QueueEntryUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  medicationOrders?: Prisma.MedicationOrderUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutPatientNestedInput
+  surgeries?: Prisma.SurgeryRecordUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientUncheckedUpdateWithoutSmsMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mrn?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  familyName?: Prisma.StringFieldUpdateOperationsInput | string
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  birthDateEstimated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneDigits?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredFacilityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isUnknown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identifiers?: Prisma.PatientIdentifierUncheckedUpdateManyWithoutPatientNestedInput
+  contacts?: Prisma.PatientContactUncheckedUpdateManyWithoutPatientNestedInput
+  visits?: Prisma.VisitUncheckedUpdateManyWithoutPatientNestedInput
+  queueEntries?: Prisma.QueueEntryUncheckedUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  medicationOrders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutPatientNestedInput
+  surgeries?: Prisma.SurgeryRecordUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 
@@ -2347,6 +2628,7 @@ export type PatientCountOutputType = {
   appointments: number
   medicationDispenses: number
   surgeries: number
+  smsMessages: number
 }
 
 export type PatientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2359,6 +2641,7 @@ export type PatientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   appointments?: boolean | PatientCountOutputTypeCountAppointmentsArgs
   medicationDispenses?: boolean | PatientCountOutputTypeCountMedicationDispensesArgs
   surgeries?: boolean | PatientCountOutputTypeCountSurgeriesArgs
+  smsMessages?: boolean | PatientCountOutputTypeCountSmsMessagesArgs
 }
 
 /**
@@ -2434,6 +2717,13 @@ export type PatientCountOutputTypeCountSurgeriesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.SurgeryRecordWhereInput
 }
 
+/**
+ * PatientCountOutputType without action
+ */
+export type PatientCountOutputTypeCountSmsMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmsMessageWhereInput
+}
+
 
 export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2455,6 +2745,7 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   notes?: boolean
   registeredFacilityId?: boolean
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2469,6 +2760,7 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
   medicationDispenses?: boolean | Prisma.Patient$medicationDispensesArgs<ExtArgs>
   surgeries?: boolean | Prisma.Patient$surgeriesArgs<ExtArgs>
+  smsMessages?: boolean | Prisma.Patient$smsMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["patient"]>
 
@@ -2492,6 +2784,7 @@ export type PatientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   notes?: boolean
   registeredFacilityId?: boolean
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2519,6 +2812,7 @@ export type PatientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   notes?: boolean
   registeredFacilityId?: boolean
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2546,6 +2840,7 @@ export type PatientSelectScalar = {
   notes?: boolean
   registeredFacilityId?: boolean
   isUnknown?: boolean
+  smsOptOut?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2553,7 +2848,7 @@ export type PatientSelectScalar = {
   updatedBy?: boolean
 }
 
-export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "mrn" | "givenName" | "middleName" | "familyName" | "sex" | "birthDate" | "birthDateEstimated" | "phone" | "phoneDigits" | "email" | "addressLine" | "city" | "region" | "country" | "occupation" | "notes" | "registeredFacilityId" | "isUnknown" | "isActive" | "createdAt" | "updatedAt" | "createdBy" | "updatedBy", ExtArgs["result"]["patient"]>
+export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "mrn" | "givenName" | "middleName" | "familyName" | "sex" | "birthDate" | "birthDateEstimated" | "phone" | "phoneDigits" | "email" | "addressLine" | "city" | "region" | "country" | "occupation" | "notes" | "registeredFacilityId" | "isUnknown" | "smsOptOut" | "isActive" | "createdAt" | "updatedAt" | "createdBy" | "updatedBy", ExtArgs["result"]["patient"]>
 export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   identifiers?: boolean | Prisma.Patient$identifiersArgs<ExtArgs>
   contacts?: boolean | Prisma.Patient$contactsArgs<ExtArgs>
@@ -2564,6 +2859,7 @@ export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
   medicationDispenses?: boolean | Prisma.Patient$medicationDispensesArgs<ExtArgs>
   surgeries?: boolean | Prisma.Patient$surgeriesArgs<ExtArgs>
+  smsMessages?: boolean | Prisma.Patient$smsMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PatientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2581,6 +2877,7 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     medicationDispenses: Prisma.$MedicationDispensePayload<ExtArgs>[]
     surgeries: Prisma.$SurgeryRecordPayload<ExtArgs>[]
+    smsMessages: Prisma.$SmsMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2602,6 +2899,7 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     notes: string | null
     registeredFacilityId: string | null
     isUnknown: boolean
+    smsOptOut: boolean
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -3010,6 +3308,7 @@ export interface Prisma__PatientClient<T, Null = never, ExtArgs extends runtime.
   appointments<T extends Prisma.Patient$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medicationDispenses<T extends Prisma.Patient$medicationDispensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$medicationDispensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationDispensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   surgeries<T extends Prisma.Patient$surgeriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$surgeriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurgeryRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsMessages<T extends Prisma.Patient$smsMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$smsMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3058,6 +3357,7 @@ export interface PatientFieldRefs {
   readonly notes: Prisma.FieldRef<"Patient", 'String'>
   readonly registeredFacilityId: Prisma.FieldRef<"Patient", 'String'>
   readonly isUnknown: Prisma.FieldRef<"Patient", 'Boolean'>
+  readonly smsOptOut: Prisma.FieldRef<"Patient", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"Patient", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Patient", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Patient", 'DateTime'>
@@ -3669,6 +3969,30 @@ export type Patient$surgeriesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.SurgeryRecordScalarFieldEnum | Prisma.SurgeryRecordScalarFieldEnum[]
+}
+
+/**
+ * Patient.smsMessages
+ */
+export type Patient$smsMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsMessage
+   */
+  select?: Prisma.SmsMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsMessage
+   */
+  omit?: Prisma.SmsMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsMessageInclude<ExtArgs> | null
+  where?: Prisma.SmsMessageWhereInput
+  orderBy?: Prisma.SmsMessageOrderByWithRelationInput | Prisma.SmsMessageOrderByWithRelationInput[]
+  cursor?: Prisma.SmsMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmsMessageScalarFieldEnum | Prisma.SmsMessageScalarFieldEnum[]
 }
 
 /**

@@ -33,6 +33,10 @@ export const appointmentsRepository = {
   create: (data: Prisma.AppointmentUncheckedCreateInput, db: DbClient = prisma) =>
     db.appointment.create({ data, include: appointmentInclude }),
 
+  // Moves a booked appointment to checked in; false if someone else already changed it.
+  claimForCheckIn: async (id: string, patientId: string, db: DbClient) =>
+    (await db.appointment.updateMany({ where: { id, status: "scheduled" }, data: { status: "checked_in", patientId } })).count === 1,
+
   update: (id: string, data: Prisma.AppointmentUncheckedUpdateInput, db: DbClient = prisma) =>
     db.appointment.update({ where: { id }, data, include: appointmentInclude }),
 };

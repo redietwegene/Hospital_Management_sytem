@@ -19,6 +19,9 @@ import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
 import surgeryRoutes from "../modules/surgery/surgery.routes.js";
 import hrRoutes from "../modules/hr/hr.routes.js";
 import ambulanceRoutes from "../modules/ambulance/ambulance.routes.js";
+import reportsRoutes from "../modules/reports/reports.routes.js";
+import inventoryRoutes from "../modules/inventory/inventory.routes.js";
+import notificationsRoutes from "../modules/notifications/notifications.routes.js";
 
 // Same relative location from src/routes and dist/routes.
 const { version } = JSON.parse(readFileSync(join(import.meta.dirname, "../../package.json"), "utf8")) as { version: string };
@@ -55,6 +58,9 @@ v1.use(dashboardRoutes);
 v1.use(surgeryRoutes);
 v1.use(hrRoutes);
 v1.use(ambulanceRoutes);
+v1.use(reportsRoutes);
+v1.use(inventoryRoutes);
+v1.use(notificationsRoutes);
 
 router.use("/v1", v1);
 

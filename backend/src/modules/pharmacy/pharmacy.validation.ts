@@ -1,5 +1,25 @@
 import { z } from "zod";
 
+const text = (max: number) => z.string().trim().min(1).max(max);
+
+export const listMedicationsQuerySchema = z.object({ includeInactive: z.stringbool().default(false) });
+export type ListMedicationsQuery = z.infer<typeof listMedicationsQuerySchema>;
+
+export const createMedicationSchema = z.object({
+  // Short code printed on labels and used in searches, e.g. PCM-500.
+  code: z.string().trim().min(1).max(30).regex(/^[A-Za-z0-9._-]+$/, "Letters, digits, dot, dash or underscore only").transform((v) => v.toUpperCase()),
+  name: text(150),
+  genericName: z.string().trim().max(150).nullable().optional(),
+  form: text(50),
+  strength: text(50),
+  // Low-stock warning below this many units (optional).
+  reorderLevel: z.number().int().nonnegative().max(1_000_000).nullable().optional(),
+});
+export type CreateMedicationInput = z.infer<typeof createMedicationSchema>;
+
+export const updateMedicationSchema = createMedicationSchema.omit({ code: true }).partial().extend({ isActive: z.boolean().optional() });
+export type UpdateMedicationInput = z.infer<typeof updateMedicationSchema>;
+
 export const visitIdParamSchema = z.object({ visitId: z.uuid() });
 export const patientIdParamSchema = z.object({ patientId: z.uuid() });
 

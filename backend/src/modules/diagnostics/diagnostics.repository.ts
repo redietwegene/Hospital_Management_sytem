@@ -58,9 +58,12 @@ export const diagnosticsRepository = {
       where: { id },
       include: {
         items: { select: { status: true, performLocationId: true } },
-        visit: { select: { id: true, status: true, patientId: true, triageCategory: true } },
+        visit: { select: { id: true, status: true, patientId: true, facilityId: true, triageCategory: true } },
       },
     }),
+
+  findPatientContact: (id: string, db: DbClient) =>
+    db.patient.findUnique({ where: { id }, select: { givenName: true, phone: true, isUnknown: true } }),
 
   markReturned: async (id: string, db: DbClient) =>
     (await db.clinicalOrder.updateMany({ where: { id, returnedAt: null }, data: { returnedAt: new Date() } })).count === 1,

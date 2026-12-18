@@ -5,7 +5,7 @@ import type { LocationService, PatientSummary, VisitStatus, VisitType } from "..
 export type BillableCategory = "registration" | "consultation" | "laboratory" | "imaging" | "procedure" | "medicine" | "bed" | "other";
 export type PaymentMethod = "cash" | "mobile_money" | "card" | "bank_transfer" | "other";
 export type PaymentMode = "cash" | "insurance" | "credit" | "free";
-export type ChargeStatus = "unpaid" | "paid" | "waived" | "cancelled";
+export type ChargeStatus = "unpaid" | "paid" | "waived" | "cancelled" | "refunded";
 
 export interface BillableService {
   id: string;
@@ -72,6 +72,7 @@ export interface Receipt {
 
 export interface RecentPayment {
   id: string;
+  visitId: string;
   receiptNumber: string;
   amountMinor: number;
   currency: string;
@@ -184,3 +185,103 @@ export const useWaiveCharge = () => {
 };
 
 export const fetchReceipt = (id: string) => api.get<Receipt>(`/billing/payments/${id}`);
+
+// ─── Visit bill, refunds and invoices ───
+
+export interface BillCharge extends Charge {
+  paymentId: string | null;
+  refundId: string | null;
+  invoiceId: string | null;
+  payment: { receiptNumber: string } | null;
+}
+
+export interface VisitBill {
+  visit: { id: string; type: VisitType; status: VisitStatus; paymentMode: PaymentMode; startedAt: string; patient: PatientSummary };
+  charges: BillCharge[];
+  currency: string;
+  totals: { unpaidMinor: number; paidMinor: number; waivedMinor: number; refundedMinor: number };
+  invoices: { id: string; invoiceNumber: string; status: "issued" | "void"; totalMinor: number; issuedAt: string; payer: PaymentMode }[];
+  refunds: { id: string; refundNumber: string; amountMinor: number; refundedAt: string; reason: string }[];
+}
+
+export interface Refund {
+  id: string;
+  refundNumber: string;
+  receiptNumber: string;
+  amountMinor: number;
+  currency: string;
+  method: PaymentMethod;
+  reason: string;
+  refundedAt: string;
+  refundedByName: string | null;
+  charges: { id: string; description: string; quantity: number; amountMinor: number }[];
+  facility: { name: string; phone: string | null; addressLine1: string | null; city: string | null; email: string | null };
+  patient: PatientSummary;
+}
+
+export interface Invoice {
+  id: string;
+  invoiceNumber: string;
+  payer: PaymentMode;
+  status: "issued" | "void";
+  totalMinor: number;
+  paidMinor: number;
+  currency: string;
+  issuedAt: string;
+  issuedByName: string | null;
+  voidedAt: string | null;
+  voidedByName: string | null;
+  voidReason: string | null;
+  items: { id: string; description: string; quantity: number; unitPriceMinor: number; amountMinor: number; status: ChargeStatus; createdAt: string; receiptNumber: string | null }[];
+  now: { paidMinor: number; balanceMinor: number };
+  visit: { startedAt: string; endedAt: string | null; type: VisitType };
+  facility: Refund["facility"];
+  patient: PatientSummary;
+}
+
+export interface InvoiceRow {
+  id: string;
+  invoiceNumber: string;
+  payer: PaymentMode;
+  status: "issued" | "void";
+  totalMinor: number;
+  balanceMinor: number;
+  currency: string;
+  issuedAt: string;
+  visitId: string;
+  patient: PatientSummary;
+}
+
+export const useVisitBill = (visitId: string | null) =>
+  useQuery({ queryKey: ["billing", "bill", visitId], queryFn: () => api.get<VisitBill>(`/visits/${visitId}/bill`), enabled: !!visitId });
+
+export const useRefund = () => {
+  const invalidate = useInvalidateMoney();
+  return useMutation({
+    mutationFn: ({ paymentId, ...input }: { paymentId: string; chargeIds: string[]; method: PaymentMethod; reason: string }) =>
+      api.post<Refund>(`/billing/payments/${paymentId}/refund`, input),
+    onSuccess: invalidate,
+  });
+};
+
+export const useIssueInvoice = () => {
+  const invalidate = useInvalidateMoney();
+  return useMutation({ mutationFn: (visitId: string) => api.post<Invoice>(`/visits/${visitId}/invoices`), onSuccess: invalidate });
+};
+
+export const useVoidInvoice = () => {
+  const invalidate = useInvalidateMoney();
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason: string }) => api.post<Invoice>(`/billing/invoices/${id}/void`, { reason }),
+    onSuccess: invalidate,
+  });
+};
+
+export const useInvoices = (filter: { payer?: PaymentMode; outstanding?: boolean }) =>
+  useQuery({
+    queryKey: ["billing", "invoices", filter],
+    queryFn: () => api.get<InvoiceRow[]>("/billing/invoices", { payer: filter.payer, outstanding: filter.outstanding ? "true" : undefined }),
+  });
+
+export const fetchInvoice = (id: string) => api.get<Invoice>(`/billing/invoices/${id}`);
+export const fetchRefund = (id: string) => api.get<Refund>(`/billing/refunds/${id}`);

@@ -9,8 +9,15 @@ const orderInclude = {
 } satisfies Prisma.MedicationOrderInclude;
 
 export const pharmacyRepository = {
-  findMedications: (db: DbClient = prisma) =>
-    db.medication.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+  findMedications: (includeInactive = false, db: DbClient = prisma) =>
+    db.medication.findMany({ where: includeInactive ? {} : { isActive: true }, orderBy: [{ isActive: "desc" }, { name: "asc" }] }),
+
+  findMedicationByCode: (code: string, db: DbClient = prisma) => db.medication.findUnique({ where: { code } }),
+
+  createMedication: (data: Prisma.MedicationCreateInput, db: DbClient = prisma) => db.medication.create({ data }),
+
+  updateMedication: (id: string, data: Prisma.MedicationUpdateInput, db: DbClient = prisma) =>
+    db.medication.update({ where: { id }, data }),
 
   findMedication: (id: string, db: DbClient = prisma) => db.medication.findUnique({ where: { id } }),
 
@@ -67,6 +74,9 @@ export const pharmacyRepository = {
       include: { medication: true },
       orderBy: { expiryDate: "asc" },
     }),
+
+  findBatch: (facilityId: string, medicationId: string, batchNumber: string, db: DbClient = prisma) =>
+    db.medicationInventory.findUnique({ where: { facilityId_medicationId_batchNumber: { facilityId, medicationId, batchNumber } } }),
 
   // Adding stock for a batch already on the shelf tops it up instead of failing as a duplicate.
   receiveStock: (

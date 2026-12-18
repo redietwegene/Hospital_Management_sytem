@@ -252,6 +252,7 @@ export interface PatientDetail extends PatientSummary {
   region: string | null;
   country: string | null;
   occupation: string | null;
+  smsOptOut: boolean;
   notes: string | null;
   createdAt: string;
   updatedAt: string;

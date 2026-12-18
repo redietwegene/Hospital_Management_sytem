@@ -26,6 +26,8 @@ import { useAuth } from "../../auth/auth-context";
 import { CheckInDialog } from "../../registration/components/CheckInDialog";
 import { triageInfo } from "../../registration/registration.api";
 import { serviceLabel } from "../../settings/location-services";
+import { seesMoney } from "../../../utils/money";
+import { VisitBillDialog } from "../../billing/components/VisitBillDialog";
 import { PatientFormDialog } from "../components/PatientFormDialog";
 import { ageLabel, fullName, sexLabel, usePatient, usePatientVisits } from "../patients.api";
 
@@ -43,7 +45,9 @@ const VISIT_STATUS = { active: "Open", completed: "Completed", cancelled: "Cance
 export const PatientPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { can, location } = useAuth();
+  const { can, location, user } = useAuth();
+  const billing = seesMoney(user?.permissions);
+  const [billFor, setBillFor] = useState<string | null>(null);
   const patient = usePatient(id);
   const visits = usePatientVisits(id);
   const [editing, setEditing] = useState(false);
@@ -195,6 +199,7 @@ export const PatientPage = () => {
                       <TableCell>Triage</TableCell>
                       <TableCell>Path</TableCell>
                       <TableCell>Status</TableCell>
+                      {billing && <TableCell />}
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -203,16 +208,23 @@ export const PatientPage = () => {
                       return (
                         <TableRow key={v.id}>
                           <TableCell sx={{ whiteSpace: "nowrap" }}>{new Date(v.startedAt).toLocaleDateString()}</TableCell>
-                          <TableCell>{v.type === "emergency" ? "Emergency" : "Outpatient"}</TableCell>
+                          <TableCell>{v.type === "emergency" ? "Emergency" : v.type === "inpatient" ? "Inpatient" : "Outpatient"}</TableCell>
                           <TableCell>{triage ? <Chip size="small" color={triage.color} label={triage.label} /> : "—"}</TableCell>
                           <TableCell>{v.queueEntries.map((e) => e.location.name).join(" → ") || "—"}</TableCell>
                           <TableCell>{VISIT_STATUS[v.status]}</TableCell>
+                          {billing && (
+                            <TableCell align="right">
+                              <Button size="small" onClick={() => setBillFor(v.id)}>
+                                Bill
+                              </Button>
+                            </TableCell>
+                          )}
                         </TableRow>
                       );
                     })}
                     {visits.data?.length === 0 && (
                       <TableRow>
-                        <TableCell colSpan={5} align="center" sx={{ color: "text.secondary", py: 4 }}>
+                        <TableCell colSpan={billing ? 6 : 5} align="center" sx={{ color: "text.secondary", py: 4 }}>
                           No visits yet.
                         </TableCell>
                       </TableRow>
@@ -228,6 +240,7 @@ export const PatientPage = () => {
       {editing && (
         <PatientFormDialog patient={p} onClose={() => setEditing(false)} onSaved={() => setEditing(false)} />
       )}
+      {billFor && <VisitBillDialog visitId={billFor} onClose={() => setBillFor(null)} />}
       {checkingIn && <CheckInDialog patient={p} onClose={() => setCheckingIn(false)} />}
     </>
   );

@@ -17,6 +17,11 @@ import MedicationIcon from '@mui/icons-material/Medication';
 import VaccinesIcon from '@mui/icons-material/Vaccines';
 import WorkHistoryIcon from '@mui/icons-material/WorkHistory';
 import MinorCrashIcon from '@mui/icons-material/MinorCrash';
+import AssessmentIcon from "@mui/icons-material/Assessment";
+import BedIcon from "@mui/icons-material/Bed";
+import SmsIcon from "@mui/icons-material/Sms";
+import InventoryIcon from "@mui/icons-material/Inventory2";
+import MedicationLiquidIcon from "@mui/icons-material/MedicationLiquid";
 import type { ReactNode } from "react";
 
 export interface NavItem {
@@ -84,6 +89,8 @@ export const NAVIGATION: NavSection[] = [
   {
     title: "Administration",
     items: [
+      { label: "Inventory", to: "/inventory", icon: <InventoryIcon />, anyPermissions: ["inventory.read", "inventory.purchase_orders.manage", "inventory.receive"] },
+      { label: "Reports", to: "/reports", icon: <AssessmentIcon />, anyPermissions: ["reports.operational", "reports.clinical", "reports.financial"] },
       { label: "HR & Payroll", to: "/admin/hr", icon: <WorkHistoryIcon />, anyPermissions: ["hr.shifts.read", "hr.payroll.read"] },
       { label: "Staff accounts", to: "/admin/staff", icon: <GroupIcon />, permissions: ["users.read"] },
       { label: "Roles & privileges", to: "/admin/roles", icon: <AdminPanelSettingsIcon />, permissions: ["roles.read"] },
@@ -95,6 +102,9 @@ export const NAVIGATION: NavSection[] = [
         icon: <BiotechIcon />,
         anyPermissions: ["lab.catalog.manage", "radiology.catalog.manage", "billing.price_lists.manage"],
       },
+      { label: "Medicines", to: "/admin/medicines", icon: <MedicationLiquidIcon />, permissions: ["pharmacy.formulary.manage"] },
+      { label: "Wards & beds", to: "/admin/wards", icon: <BedIcon />, permissions: ["inpatient.beds.manage"] },
+      { label: "SMS messages", to: "/admin/sms", icon: <SmsIcon />, permissions: ["settings.manage"] },
       { label: "Audit log", to: "/admin/audit", icon: <HistoryIcon />, permissions: ["audit.read"] },
     ],
   },

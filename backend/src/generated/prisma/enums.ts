@@ -132,10 +132,19 @@ export const ChargeStatus = {
   unpaid: 'unpaid',
   paid: 'paid',
   waived: 'waived',
-  cancelled: 'cancelled'
+  cancelled: 'cancelled',
+  refunded: 'refunded'
 } as const
 
 export type ChargeStatus = (typeof ChargeStatus)[keyof typeof ChargeStatus]
+
+
+export const InvoiceStatus = {
+  issued: 'issued',
+  void: 'void'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
 
 
 export const PaymentMethod = {
@@ -192,6 +201,38 @@ export const BedStatus = {
 } as const
 
 export type BedStatus = (typeof BedStatus)[keyof typeof BedStatus]
+
+
+export const PurchaseOrderStatus = {
+  draft: 'draft',
+  ordered: 'ordered',
+  partially_received: 'partially_received',
+  received: 'received',
+  closed: 'closed',
+  cancelled: 'cancelled'
+} as const
+
+export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
+export const StockMovementType = {
+  received: 'received',
+  dispensed: 'dispensed',
+  adjusted: 'adjusted'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const StockAdjustReason = {
+  count_correction: 'count_correction',
+  expired: 'expired',
+  damaged: 'damaged',
+  lost: 'lost',
+  other: 'other'
+} as const
+
+export type StockAdjustReason = (typeof StockAdjustReason)[keyof typeof StockAdjustReason]
 
 
 export const MedicationOrderStatus = {
@@ -269,3 +310,23 @@ export const DispatchStatus = {
 } as const
 
 export type DispatchStatus = (typeof DispatchStatus)[keyof typeof DispatchStatus]
+
+
+export const SmsType = {
+  appointment_booked: 'appointment_booked',
+  appointment_reminder: 'appointment_reminder',
+  results_ready: 'results_ready',
+  test: 'test'
+} as const
+
+export type SmsType = (typeof SmsType)[keyof typeof SmsType]
+
+
+export const SmsStatus = {
+  queued: 'queued',
+  sent: 'sent',
+  failed: 'failed',
+  skipped: 'skipped'
+} as const
+
+export type SmsStatus = (typeof SmsStatus)[keyof typeof SmsStatus]

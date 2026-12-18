@@ -7,6 +7,7 @@ import { canSeeMoney } from "../billing/billing.access.js";
 import { billingRepository } from "../billing/billing.repository.js";
 import { computeFlags, DIAGNOSTIC_PERMISSIONS, TestParameter } from "../clinical/clinical.types.js";
 import { toPatientSummary } from "../patients/patients.types.js";
+import { notificationsService } from "../notifications/notifications.service.js";
 import { registrationRepository } from "../registration/registration.repository.js";
 import { ancestorIds } from "../registration/routing.js";
 import { SessionLocation } from "../settings/settings.types.js";
@@ -62,7 +63,19 @@ const returnToClinician = async (orderId: string, actorId: string, db: DbClient)
   if (!order || order.returnedAt) return;
   if (!order.items.every((i) => i.status === "verified" || i.status === "cancelled")) return;
   if (!(await diagnosticsRepository.markReturned(orderId, db))) return;
-  if (!order.items.some((i) => i.status === "verified") || order.visit.status !== "active") return;
+  if (!order.items.some((i) => i.status === "verified")) return;
+  // Tell the patient (once per order) that results are ready — no medical details in the SMS.
+  const patient = await diagnosticsRepository.findPatientContact(order.patientId, db);
+  await notificationsService.queue(db, {
+    type: "results_ready",
+    relatedId: orderId,
+    patientId: order.patientId,
+    facilityId: order.visit.facilityId,
+    phone: patient?.isUnknown ? null : (patient?.phone ?? null),
+    patientName: patient?.givenName ?? "",
+    actorId,
+  });
+  if (order.visit.status !== "active") return;
 
   // Still with the clinician (e.g. emergency patient kept in the room): just flag it.
   const open = await diagnosticsRepository.openEntryAt(order.visitId, order.locationId, db);

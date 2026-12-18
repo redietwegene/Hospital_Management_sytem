@@ -4,6 +4,7 @@ import { requirePermission } from "../../middleware/permission.middleware.js";
 import { idParamSchema, validate } from "../../middleware/validation.middleware.js";
 import { appointmentsController } from "./appointments.controller.js";
 import {
+  appointmentCheckInSchema,
   createAppointmentSchema,
   listAppointmentsQuerySchema,
   patientIdParamSchema,
@@ -33,6 +34,13 @@ router.get(
   requirePermission("appointments.read"),
   validate({ params: patientIdParamSchema }),
   appointmentsController.getPatientAppointments,
+);
+router.post(
+  "/appointments/:id/check-in",
+  requireLocation,
+  requirePermission("appointments.manage", "registration.check_in"),
+  validate({ params: idParamSchema, body: appointmentCheckInSchema }),
+  appointmentsController.checkIn,
 );
 router.patch(
   "/appointments/:id/status",

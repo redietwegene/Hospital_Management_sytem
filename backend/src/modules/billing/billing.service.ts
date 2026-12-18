@@ -9,6 +9,7 @@ import { toPatientSummary } from "../patients/patients.types.js";
 import { registrationRepository } from "../registration/registration.repository.js";
 import { SessionLocation } from "../settings/settings.types.js";
 import { billingRepository } from "./billing.repository.js";
+import { invoicesService } from "./invoices.service.js";
 import { canHoldForPayment } from "./payment-hold.js";
 import {
   CreateRuleInput,
@@ -208,6 +209,12 @@ export const billingService = {
     });
   },
 
+  defaultFacilityId: async () => {
+    const facility = await billingRepository.defaultFacility();
+    if (!facility) throw badRequest("INVALID_FACILITY", "Facility not found");
+    return facility.id;
+  },
+
   // ─── Cashier ───
 
   // Cash patients with something to pay, oldest first, optionally filtered by name/phone/MRN.
@@ -254,7 +261,8 @@ export const billingService = {
       visit: { ...visit, patient: toPatientSummary(visit.patient) },
       charges,
       currency: visit.facility.currency,
-      totals: { unpaidMinor: sum("unpaid"), paidMinor: sum("paid"), waivedMinor: sum("waived") },
+      totals: { unpaidMinor: sum("unpaid"), paidMinor: sum("paid"), waivedMinor: sum("waived"), refundedMinor: sum("refunded") },
+      ...(await invoicesService.forVisit(visitId)),
     };
   },
 

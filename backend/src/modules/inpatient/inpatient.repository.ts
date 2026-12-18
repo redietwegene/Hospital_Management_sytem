@@ -24,6 +24,41 @@ export const inpatientRepository = {
       orderBy: { name: "asc" },
     }),
 
+  // Every ward and bed of the facility, inactive ones included, for the setup screen.
+  findWardsForSetup: (facilityId: string, db: DbClient = prisma) =>
+    db.ward.findMany({
+      where: { facilityId },
+      include: {
+        beds: {
+          orderBy: { code: "asc" },
+          include: { admissions: { where: { dischargedAt: null }, select: { id: true } } },
+        },
+      },
+      orderBy: [{ isActive: "desc" }, { name: "asc" }],
+    }),
+
+  findWard: (id: string, db: DbClient = prisma) => db.ward.findUnique({ where: { id } }),
+
+  findWardByName: (facilityId: string, name: string, db: DbClient = prisma) =>
+    db.ward.findFirst({ where: { facilityId, name: { equals: name, mode: "insensitive" } } }),
+
+  createWard: (data: Prisma.WardUncheckedCreateInput, db: DbClient = prisma) => db.ward.create({ data }),
+
+  updateWard: (id: string, data: Prisma.WardUncheckedUpdateInput, db: DbClient = prisma) => db.ward.update({ where: { id }, data }),
+
+  countOccupiedBeds: (wardId: string, db: DbClient = prisma) =>
+    db.bed.count({ where: { wardId, admissions: { some: { dischargedAt: null } } } }),
+
+  findBedsByCode: (wardId: string, codes: string[], db: DbClient = prisma) =>
+    db.bed.findMany({ where: { wardId, code: { in: codes, mode: "insensitive" } }, select: { code: true } }),
+
+  createBeds: (wardId: string, codes: string[], db: DbClient = prisma) =>
+    db.bed.createMany({ data: codes.map((code) => ({ wardId, code })) }),
+
+  findBed: (id: string, db: DbClient = prisma) => db.bed.findUnique({ where: { id } }),
+
+  updateBed: (id: string, data: Prisma.BedUncheckedUpdateInput, db: DbClient = prisma) => db.bed.update({ where: { id }, data }),
+
   // Locks the bed row until the transaction ends, so two admissions can't take the same bed.
   lockBed: async (id: string, db: DbClient) => {
     const rows = await db.$queryRaw<{ id: string; status: BedStatus; is_active: boolean; facility_id: string }[]>`

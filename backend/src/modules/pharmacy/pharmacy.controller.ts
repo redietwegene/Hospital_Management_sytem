@@ -4,14 +4,24 @@ import { pharmacyService } from "./pharmacy.service.js";
 import {
   AddInventoryInput,
   AdministerMedicationInput,
+  CreateMedicationInput,
   CreateMedicationOrderInput,
+  ListMedicationsQuery,
+  UpdateMedicationInput,
   DispenseMedicationInput,
 } from "./pharmacy.validation.js";
 
 // Bodies and params are already parsed by the `validate` middleware on each route.
 export const pharmacyController = {
-  getMedications: async (_req: Request, res: Response) => {
-    ok(res, await pharmacyService.getMedications());
+  getMedications: async (req: Request, res: Response) => {
+    const { includeInactive } = req.query as unknown as ListMedicationsQuery;
+    ok(res, await pharmacyService.getMedications(includeInactive));
+  },
+  createMedication: async (req: Request, res: Response) => {
+    created(res, await pharmacyService.createMedication(req.body as CreateMedicationInput));
+  },
+  updateMedication: async (req: Request<{ id: string }>, res: Response) => {
+    ok(res, await pharmacyService.updateMedication(req.params.id, req.body as UpdateMedicationInput));
   },
   getPendingOrders: async (req: Request, res: Response) => {
     ok(res, await pharmacyService.getPendingOrders(req.location!));

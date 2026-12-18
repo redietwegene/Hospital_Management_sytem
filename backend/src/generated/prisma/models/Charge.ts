@@ -52,6 +52,8 @@ export type ChargeMinAggregateOutputType = {
   queueEntryId: string | null
   orderItemId: string | null
   paymentId: string | null
+  refundId: string | null
+  invoiceId: string | null
   waivedReason: string | null
   createdAt: Date | null
   createdBy: string | null
@@ -73,6 +75,8 @@ export type ChargeMaxAggregateOutputType = {
   queueEntryId: string | null
   orderItemId: string | null
   paymentId: string | null
+  refundId: string | null
+  invoiceId: string | null
   waivedReason: string | null
   createdAt: Date | null
   createdBy: string | null
@@ -94,6 +98,8 @@ export type ChargeCountAggregateOutputType = {
   queueEntryId: number
   orderItemId: number
   paymentId: number
+  refundId: number
+  invoiceId: number
   waivedReason: number
   createdAt: number
   createdBy: number
@@ -129,6 +135,8 @@ export type ChargeMinAggregateInputType = {
   queueEntryId?: true
   orderItemId?: true
   paymentId?: true
+  refundId?: true
+  invoiceId?: true
   waivedReason?: true
   createdAt?: true
   createdBy?: true
@@ -150,6 +158,8 @@ export type ChargeMaxAggregateInputType = {
   queueEntryId?: true
   orderItemId?: true
   paymentId?: true
+  refundId?: true
+  invoiceId?: true
   waivedReason?: true
   createdAt?: true
   createdBy?: true
@@ -171,6 +181,8 @@ export type ChargeCountAggregateInputType = {
   queueEntryId?: true
   orderItemId?: true
   paymentId?: true
+  refundId?: true
+  invoiceId?: true
   waivedReason?: true
   createdAt?: true
   createdBy?: true
@@ -279,6 +291,8 @@ export type ChargeGroupByOutputType = {
   queueEntryId: string | null
   orderItemId: string | null
   paymentId: string | null
+  refundId: string | null
+  invoiceId: string | null
   waivedReason: string | null
   createdAt: Date
   createdBy: string | null
@@ -323,6 +337,8 @@ export type ChargeWhereInput = {
   queueEntryId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   orderItemId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   paymentId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  refundId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  invoiceId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   waivedReason?: Prisma.StringNullableFilter<"Charge"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Charge"> | Date | string
   createdBy?: Prisma.UuidNullableFilter<"Charge"> | string | null
@@ -333,6 +349,8 @@ export type ChargeWhereInput = {
   queueEntry?: Prisma.XOR<Prisma.QueueEntryNullableScalarRelationFilter, Prisma.QueueEntryWhereInput> | null
   orderItem?: Prisma.XOR<Prisma.OrderItemNullableScalarRelationFilter, Prisma.OrderItemWhereInput> | null
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
+  refund?: Prisma.XOR<Prisma.RefundNullableScalarRelationFilter, Prisma.RefundWhereInput> | null
+  invoice?: Prisma.XOR<Prisma.InvoiceNullableScalarRelationFilter, Prisma.InvoiceWhereInput> | null
 }
 
 export type ChargeOrderByWithRelationInput = {
@@ -349,6 +367,8 @@ export type ChargeOrderByWithRelationInput = {
   queueEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceId?: Prisma.SortOrderInput | Prisma.SortOrder
   waivedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -359,6 +379,8 @@ export type ChargeOrderByWithRelationInput = {
   queueEntry?: Prisma.QueueEntryOrderByWithRelationInput
   orderItem?: Prisma.OrderItemOrderByWithRelationInput
   payment?: Prisma.PaymentOrderByWithRelationInput
+  refund?: Prisma.RefundOrderByWithRelationInput
+  invoice?: Prisma.InvoiceOrderByWithRelationInput
 }
 
 export type ChargeWhereUniqueInput = Prisma.AtLeast<{
@@ -378,6 +400,8 @@ export type ChargeWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumChargeStatusFilter<"Charge"> | $Enums.ChargeStatus
   queueEntryId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   paymentId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  refundId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  invoiceId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   waivedReason?: Prisma.StringNullableFilter<"Charge"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Charge"> | Date | string
   createdBy?: Prisma.UuidNullableFilter<"Charge"> | string | null
@@ -388,6 +412,8 @@ export type ChargeWhereUniqueInput = Prisma.AtLeast<{
   queueEntry?: Prisma.XOR<Prisma.QueueEntryNullableScalarRelationFilter, Prisma.QueueEntryWhereInput> | null
   orderItem?: Prisma.XOR<Prisma.OrderItemNullableScalarRelationFilter, Prisma.OrderItemWhereInput> | null
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
+  refund?: Prisma.XOR<Prisma.RefundNullableScalarRelationFilter, Prisma.RefundWhereInput> | null
+  invoice?: Prisma.XOR<Prisma.InvoiceNullableScalarRelationFilter, Prisma.InvoiceWhereInput> | null
 }, "id" | "orderItemId">
 
 export type ChargeOrderByWithAggregationInput = {
@@ -404,6 +430,8 @@ export type ChargeOrderByWithAggregationInput = {
   queueEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceId?: Prisma.SortOrderInput | Prisma.SortOrder
   waivedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -433,6 +461,8 @@ export type ChargeScalarWhereWithAggregatesInput = {
   queueEntryId?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
   orderItemId?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
   paymentId?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
+  refundId?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
+  invoiceId?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
   waivedReason?: Prisma.StringNullableWithAggregatesFilter<"Charge"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Charge"> | Date | string
   createdBy?: Prisma.UuidNullableWithAggregatesFilter<"Charge"> | string | null
@@ -459,6 +489,8 @@ export type ChargeCreateInput = {
   queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
   orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
   payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateInput = {
@@ -475,6 +507,8 @@ export type ChargeUncheckedCreateInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -501,6 +535,8 @@ export type ChargeUpdateInput = {
   queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
   orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateInput = {
@@ -517,6 +553,8 @@ export type ChargeUncheckedUpdateInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -538,6 +576,8 @@ export type ChargeCreateManyInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -575,6 +615,8 @@ export type ChargeUncheckedUpdateManyInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -606,6 +648,8 @@ export type ChargeCountOrderByAggregateInput = {
   queueEntryId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
+  refundId?: Prisma.SortOrder
+  invoiceId?: Prisma.SortOrder
   waivedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
@@ -633,6 +677,8 @@ export type ChargeMaxOrderByAggregateInput = {
   queueEntryId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
+  refundId?: Prisma.SortOrder
+  invoiceId?: Prisma.SortOrder
   waivedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
@@ -654,6 +700,8 @@ export type ChargeMinOrderByAggregateInput = {
   queueEntryId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
   paymentId?: Prisma.SortOrder
+  refundId?: Prisma.SortOrder
+  invoiceId?: Prisma.SortOrder
   waivedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
@@ -844,6 +892,90 @@ export type ChargeUncheckedUpdateManyWithoutPaymentNestedInput = {
   deleteMany?: Prisma.ChargeScalarWhereInput | Prisma.ChargeScalarWhereInput[]
 }
 
+export type ChargeCreateNestedManyWithoutRefundInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput> | Prisma.ChargeCreateWithoutRefundInput[] | Prisma.ChargeUncheckedCreateWithoutRefundInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutRefundInput | Prisma.ChargeCreateOrConnectWithoutRefundInput[]
+  createMany?: Prisma.ChargeCreateManyRefundInputEnvelope
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+}
+
+export type ChargeUncheckedCreateNestedManyWithoutRefundInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput> | Prisma.ChargeCreateWithoutRefundInput[] | Prisma.ChargeUncheckedCreateWithoutRefundInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutRefundInput | Prisma.ChargeCreateOrConnectWithoutRefundInput[]
+  createMany?: Prisma.ChargeCreateManyRefundInputEnvelope
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+}
+
+export type ChargeUpdateManyWithoutRefundNestedInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput> | Prisma.ChargeCreateWithoutRefundInput[] | Prisma.ChargeUncheckedCreateWithoutRefundInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutRefundInput | Prisma.ChargeCreateOrConnectWithoutRefundInput[]
+  upsert?: Prisma.ChargeUpsertWithWhereUniqueWithoutRefundInput | Prisma.ChargeUpsertWithWhereUniqueWithoutRefundInput[]
+  createMany?: Prisma.ChargeCreateManyRefundInputEnvelope
+  set?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  disconnect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  delete?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  update?: Prisma.ChargeUpdateWithWhereUniqueWithoutRefundInput | Prisma.ChargeUpdateWithWhereUniqueWithoutRefundInput[]
+  updateMany?: Prisma.ChargeUpdateManyWithWhereWithoutRefundInput | Prisma.ChargeUpdateManyWithWhereWithoutRefundInput[]
+  deleteMany?: Prisma.ChargeScalarWhereInput | Prisma.ChargeScalarWhereInput[]
+}
+
+export type ChargeUncheckedUpdateManyWithoutRefundNestedInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput> | Prisma.ChargeCreateWithoutRefundInput[] | Prisma.ChargeUncheckedCreateWithoutRefundInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutRefundInput | Prisma.ChargeCreateOrConnectWithoutRefundInput[]
+  upsert?: Prisma.ChargeUpsertWithWhereUniqueWithoutRefundInput | Prisma.ChargeUpsertWithWhereUniqueWithoutRefundInput[]
+  createMany?: Prisma.ChargeCreateManyRefundInputEnvelope
+  set?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  disconnect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  delete?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  update?: Prisma.ChargeUpdateWithWhereUniqueWithoutRefundInput | Prisma.ChargeUpdateWithWhereUniqueWithoutRefundInput[]
+  updateMany?: Prisma.ChargeUpdateManyWithWhereWithoutRefundInput | Prisma.ChargeUpdateManyWithWhereWithoutRefundInput[]
+  deleteMany?: Prisma.ChargeScalarWhereInput | Prisma.ChargeScalarWhereInput[]
+}
+
+export type ChargeCreateNestedManyWithoutInvoiceInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput> | Prisma.ChargeCreateWithoutInvoiceInput[] | Prisma.ChargeUncheckedCreateWithoutInvoiceInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutInvoiceInput | Prisma.ChargeCreateOrConnectWithoutInvoiceInput[]
+  createMany?: Prisma.ChargeCreateManyInvoiceInputEnvelope
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+}
+
+export type ChargeUncheckedCreateNestedManyWithoutInvoiceInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput> | Prisma.ChargeCreateWithoutInvoiceInput[] | Prisma.ChargeUncheckedCreateWithoutInvoiceInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutInvoiceInput | Prisma.ChargeCreateOrConnectWithoutInvoiceInput[]
+  createMany?: Prisma.ChargeCreateManyInvoiceInputEnvelope
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+}
+
+export type ChargeUpdateManyWithoutInvoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput> | Prisma.ChargeCreateWithoutInvoiceInput[] | Prisma.ChargeUncheckedCreateWithoutInvoiceInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutInvoiceInput | Prisma.ChargeCreateOrConnectWithoutInvoiceInput[]
+  upsert?: Prisma.ChargeUpsertWithWhereUniqueWithoutInvoiceInput | Prisma.ChargeUpsertWithWhereUniqueWithoutInvoiceInput[]
+  createMany?: Prisma.ChargeCreateManyInvoiceInputEnvelope
+  set?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  disconnect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  delete?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  update?: Prisma.ChargeUpdateWithWhereUniqueWithoutInvoiceInput | Prisma.ChargeUpdateWithWhereUniqueWithoutInvoiceInput[]
+  updateMany?: Prisma.ChargeUpdateManyWithWhereWithoutInvoiceInput | Prisma.ChargeUpdateManyWithWhereWithoutInvoiceInput[]
+  deleteMany?: Prisma.ChargeScalarWhereInput | Prisma.ChargeScalarWhereInput[]
+}
+
+export type ChargeUncheckedUpdateManyWithoutInvoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput> | Prisma.ChargeCreateWithoutInvoiceInput[] | Prisma.ChargeUncheckedCreateWithoutInvoiceInput[]
+  connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutInvoiceInput | Prisma.ChargeCreateOrConnectWithoutInvoiceInput[]
+  upsert?: Prisma.ChargeUpsertWithWhereUniqueWithoutInvoiceInput | Prisma.ChargeUpsertWithWhereUniqueWithoutInvoiceInput[]
+  createMany?: Prisma.ChargeCreateManyInvoiceInputEnvelope
+  set?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  disconnect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  delete?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  connect?: Prisma.ChargeWhereUniqueInput | Prisma.ChargeWhereUniqueInput[]
+  update?: Prisma.ChargeUpdateWithWhereUniqueWithoutInvoiceInput | Prisma.ChargeUpdateWithWhereUniqueWithoutInvoiceInput[]
+  updateMany?: Prisma.ChargeUpdateManyWithWhereWithoutInvoiceInput | Prisma.ChargeUpdateManyWithWhereWithoutInvoiceInput[]
+  deleteMany?: Prisma.ChargeScalarWhereInput | Prisma.ChargeScalarWhereInput[]
+}
+
 export type ChargeCreateNestedOneWithoutOrderItemInput = {
   create?: Prisma.XOR<Prisma.ChargeCreateWithoutOrderItemInput, Prisma.ChargeUncheckedCreateWithoutOrderItemInput>
   connectOrCreate?: Prisma.ChargeCreateOrConnectWithoutOrderItemInput
@@ -894,6 +1026,8 @@ export type ChargeCreateWithoutVisitInput = {
   queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
   orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
   payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateWithoutVisitInput = {
@@ -909,6 +1043,8 @@ export type ChargeUncheckedCreateWithoutVisitInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -959,6 +1095,8 @@ export type ChargeScalarWhereInput = {
   queueEntryId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   orderItemId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   paymentId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  refundId?: Prisma.UuidNullableFilter<"Charge"> | string | null
+  invoiceId?: Prisma.UuidNullableFilter<"Charge"> | string | null
   waivedReason?: Prisma.StringNullableFilter<"Charge"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Charge"> | Date | string
   createdBy?: Prisma.UuidNullableFilter<"Charge"> | string | null
@@ -984,6 +1122,8 @@ export type ChargeCreateWithoutQueueEntryInput = {
   billableService?: Prisma.BillableServiceCreateNestedOneWithoutChargesInput
   orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
   payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateWithoutQueueEntryInput = {
@@ -999,6 +1139,8 @@ export type ChargeUncheckedCreateWithoutQueueEntryInput = {
   status?: $Enums.ChargeStatus
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1050,6 +1192,8 @@ export type ChargeCreateWithoutBillableServiceInput = {
   queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
   orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
   payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateWithoutBillableServiceInput = {
@@ -1065,6 +1209,8 @@ export type ChargeUncheckedCreateWithoutBillableServiceInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1116,6 +1262,8 @@ export type ChargeCreateWithoutPaymentInput = {
   billableService?: Prisma.BillableServiceCreateNestedOneWithoutChargesInput
   queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
   orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateWithoutPaymentInput = {
@@ -1131,6 +1279,8 @@ export type ChargeUncheckedCreateWithoutPaymentInput = {
   status?: $Enums.ChargeStatus
   queueEntryId?: string | null
   orderItemId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1164,6 +1314,146 @@ export type ChargeUpdateManyWithWhereWithoutPaymentInput = {
   data: Prisma.XOR<Prisma.ChargeUpdateManyMutationInput, Prisma.ChargeUncheckedUpdateManyWithoutPaymentInput>
 }
 
+export type ChargeCreateWithoutRefundInput = {
+  id?: string
+  patientId: string
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+  visit: Prisma.VisitCreateNestedOneWithoutChargesInput
+  billableService?: Prisma.BillableServiceCreateNestedOneWithoutChargesInput
+  queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
+  orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
+}
+
+export type ChargeUncheckedCreateWithoutRefundInput = {
+  id?: string
+  visitId: string
+  patientId: string
+  billableServiceId?: string | null
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  queueEntryId?: string | null
+  orderItemId?: string | null
+  paymentId?: string | null
+  invoiceId?: string | null
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+}
+
+export type ChargeCreateOrConnectWithoutRefundInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput>
+}
+
+export type ChargeCreateManyRefundInputEnvelope = {
+  data: Prisma.ChargeCreateManyRefundInput | Prisma.ChargeCreateManyRefundInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChargeUpsertWithWhereUniqueWithoutRefundInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChargeUpdateWithoutRefundInput, Prisma.ChargeUncheckedUpdateWithoutRefundInput>
+  create: Prisma.XOR<Prisma.ChargeCreateWithoutRefundInput, Prisma.ChargeUncheckedCreateWithoutRefundInput>
+}
+
+export type ChargeUpdateWithWhereUniqueWithoutRefundInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChargeUpdateWithoutRefundInput, Prisma.ChargeUncheckedUpdateWithoutRefundInput>
+}
+
+export type ChargeUpdateManyWithWhereWithoutRefundInput = {
+  where: Prisma.ChargeScalarWhereInput
+  data: Prisma.XOR<Prisma.ChargeUpdateManyMutationInput, Prisma.ChargeUncheckedUpdateManyWithoutRefundInput>
+}
+
+export type ChargeCreateWithoutInvoiceInput = {
+  id?: string
+  patientId: string
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+  visit: Prisma.VisitCreateNestedOneWithoutChargesInput
+  billableService?: Prisma.BillableServiceCreateNestedOneWithoutChargesInput
+  queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
+  orderItem?: Prisma.OrderItemCreateNestedOneWithoutChargeInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+}
+
+export type ChargeUncheckedCreateWithoutInvoiceInput = {
+  id?: string
+  visitId: string
+  patientId: string
+  billableServiceId?: string | null
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  queueEntryId?: string | null
+  orderItemId?: string | null
+  paymentId?: string | null
+  refundId?: string | null
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+}
+
+export type ChargeCreateOrConnectWithoutInvoiceInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput>
+}
+
+export type ChargeCreateManyInvoiceInputEnvelope = {
+  data: Prisma.ChargeCreateManyInvoiceInput | Prisma.ChargeCreateManyInvoiceInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChargeUpsertWithWhereUniqueWithoutInvoiceInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChargeUpdateWithoutInvoiceInput, Prisma.ChargeUncheckedUpdateWithoutInvoiceInput>
+  create: Prisma.XOR<Prisma.ChargeCreateWithoutInvoiceInput, Prisma.ChargeUncheckedCreateWithoutInvoiceInput>
+}
+
+export type ChargeUpdateWithWhereUniqueWithoutInvoiceInput = {
+  where: Prisma.ChargeWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChargeUpdateWithoutInvoiceInput, Prisma.ChargeUncheckedUpdateWithoutInvoiceInput>
+}
+
+export type ChargeUpdateManyWithWhereWithoutInvoiceInput = {
+  where: Prisma.ChargeScalarWhereInput
+  data: Prisma.XOR<Prisma.ChargeUpdateManyMutationInput, Prisma.ChargeUncheckedUpdateManyWithoutInvoiceInput>
+}
+
 export type ChargeCreateWithoutOrderItemInput = {
   id?: string
   patientId: string
@@ -1182,6 +1472,8 @@ export type ChargeCreateWithoutOrderItemInput = {
   billableService?: Prisma.BillableServiceCreateNestedOneWithoutChargesInput
   queueEntry?: Prisma.QueueEntryCreateNestedOneWithoutChargesInput
   payment?: Prisma.PaymentCreateNestedOneWithoutChargesInput
+  refund?: Prisma.RefundCreateNestedOneWithoutChargesInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutChargesInput
 }
 
 export type ChargeUncheckedCreateWithoutOrderItemInput = {
@@ -1197,6 +1489,8 @@ export type ChargeUncheckedCreateWithoutOrderItemInput = {
   status?: $Enums.ChargeStatus
   queueEntryId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1238,6 +1532,8 @@ export type ChargeUpdateWithoutOrderItemInput = {
   billableService?: Prisma.BillableServiceUpdateOneWithoutChargesNestedInput
   queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateWithoutOrderItemInput = {
@@ -1253,6 +1549,8 @@ export type ChargeUncheckedUpdateWithoutOrderItemInput = {
   status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1273,6 +1571,8 @@ export type ChargeCreateManyVisitInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1298,6 +1598,8 @@ export type ChargeUpdateWithoutVisitInput = {
   queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
   orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateWithoutVisitInput = {
@@ -1313,6 +1615,8 @@ export type ChargeUncheckedUpdateWithoutVisitInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1333,6 +1637,8 @@ export type ChargeUncheckedUpdateManyWithoutVisitInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1353,6 +1659,8 @@ export type ChargeCreateManyQueueEntryInput = {
   status?: $Enums.ChargeStatus
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1378,6 +1686,8 @@ export type ChargeUpdateWithoutQueueEntryInput = {
   billableService?: Prisma.BillableServiceUpdateOneWithoutChargesNestedInput
   orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateWithoutQueueEntryInput = {
@@ -1393,6 +1703,8 @@ export type ChargeUncheckedUpdateWithoutQueueEntryInput = {
   status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1413,6 +1725,8 @@ export type ChargeUncheckedUpdateManyWithoutQueueEntryInput = {
   status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1433,6 +1747,8 @@ export type ChargeCreateManyBillableServiceInput = {
   queueEntryId?: string | null
   orderItemId?: string | null
   paymentId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1458,6 +1774,8 @@ export type ChargeUpdateWithoutBillableServiceInput = {
   queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
   orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateWithoutBillableServiceInput = {
@@ -1473,6 +1791,8 @@ export type ChargeUncheckedUpdateWithoutBillableServiceInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1493,6 +1813,8 @@ export type ChargeUncheckedUpdateManyWithoutBillableServiceInput = {
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1513,6 +1835,8 @@ export type ChargeCreateManyPaymentInput = {
   status?: $Enums.ChargeStatus
   queueEntryId?: string | null
   orderItemId?: string | null
+  refundId?: string | null
+  invoiceId?: string | null
   waivedReason?: string | null
   createdAt?: Date | string
   createdBy?: string | null
@@ -1538,6 +1862,8 @@ export type ChargeUpdateWithoutPaymentInput = {
   billableService?: Prisma.BillableServiceUpdateOneWithoutChargesNestedInput
   queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
   orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
 }
 
 export type ChargeUncheckedUpdateWithoutPaymentInput = {
@@ -1553,6 +1879,8 @@ export type ChargeUncheckedUpdateWithoutPaymentInput = {
   status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1573,6 +1901,184 @@ export type ChargeUncheckedUpdateManyWithoutPaymentInput = {
   status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
   queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ChargeCreateManyRefundInput = {
+  id?: string
+  visitId: string
+  patientId: string
+  billableServiceId?: string | null
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  queueEntryId?: string | null
+  orderItemId?: string | null
+  paymentId?: string | null
+  invoiceId?: string | null
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+}
+
+export type ChargeUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visit?: Prisma.VisitUpdateOneRequiredWithoutChargesNestedInput
+  billableService?: Prisma.BillableServiceUpdateOneWithoutChargesNestedInput
+  queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
+  orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutChargesNestedInput
+}
+
+export type ChargeUncheckedUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  visitId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  billableServiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ChargeUncheckedUpdateManyWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  visitId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  billableServiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ChargeCreateManyInvoiceInput = {
+  id?: string
+  visitId: string
+  patientId: string
+  billableServiceId?: string | null
+  description: string
+  quantity?: number
+  unitPriceMinor: number
+  amountMinor: number
+  currency: string
+  status?: $Enums.ChargeStatus
+  queueEntryId?: string | null
+  orderItemId?: string | null
+  paymentId?: string | null
+  refundId?: string | null
+  waivedReason?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  settledAt?: Date | string | null
+  settledBy?: string | null
+}
+
+export type ChargeUpdateWithoutInvoiceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visit?: Prisma.VisitUpdateOneRequiredWithoutChargesNestedInput
+  billableService?: Prisma.BillableServiceUpdateOneWithoutChargesNestedInput
+  queueEntry?: Prisma.QueueEntryUpdateOneWithoutChargesNestedInput
+  orderItem?: Prisma.OrderItemUpdateOneWithoutChargeNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutChargesNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutChargesNestedInput
+}
+
+export type ChargeUncheckedUpdateWithoutInvoiceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  visitId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  billableServiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  settledBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ChargeUncheckedUpdateManyWithoutInvoiceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  visitId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  billableServiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPriceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumChargeStatusFieldUpdateOperationsInput | $Enums.ChargeStatus
+  queueEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   waivedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1596,6 +2102,8 @@ export type ChargeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   queueEntryId?: boolean
   orderItemId?: boolean
   paymentId?: boolean
+  refundId?: boolean
+  invoiceId?: boolean
   waivedReason?: boolean
   createdAt?: boolean
   createdBy?: boolean
@@ -1606,6 +2114,8 @@ export type ChargeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }, ExtArgs["result"]["charge"]>
 
 export type ChargeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1622,6 +2132,8 @@ export type ChargeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   queueEntryId?: boolean
   orderItemId?: boolean
   paymentId?: boolean
+  refundId?: boolean
+  invoiceId?: boolean
   waivedReason?: boolean
   createdAt?: boolean
   createdBy?: boolean
@@ -1632,6 +2144,8 @@ export type ChargeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }, ExtArgs["result"]["charge"]>
 
 export type ChargeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1648,6 +2162,8 @@ export type ChargeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   queueEntryId?: boolean
   orderItemId?: boolean
   paymentId?: boolean
+  refundId?: boolean
+  invoiceId?: boolean
   waivedReason?: boolean
   createdAt?: boolean
   createdBy?: boolean
@@ -1658,6 +2174,8 @@ export type ChargeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }, ExtArgs["result"]["charge"]>
 
 export type ChargeSelectScalar = {
@@ -1674,6 +2192,8 @@ export type ChargeSelectScalar = {
   queueEntryId?: boolean
   orderItemId?: boolean
   paymentId?: boolean
+  refundId?: boolean
+  invoiceId?: boolean
   waivedReason?: boolean
   createdAt?: boolean
   createdBy?: boolean
@@ -1681,13 +2201,15 @@ export type ChargeSelectScalar = {
   settledBy?: boolean
 }
 
-export type ChargeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitId" | "patientId" | "billableServiceId" | "description" | "quantity" | "unitPriceMinor" | "amountMinor" | "currency" | "status" | "queueEntryId" | "orderItemId" | "paymentId" | "waivedReason" | "createdAt" | "createdBy" | "settledAt" | "settledBy", ExtArgs["result"]["charge"]>
+export type ChargeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitId" | "patientId" | "billableServiceId" | "description" | "quantity" | "unitPriceMinor" | "amountMinor" | "currency" | "status" | "queueEntryId" | "orderItemId" | "paymentId" | "refundId" | "invoiceId" | "waivedReason" | "createdAt" | "createdBy" | "settledAt" | "settledBy", ExtArgs["result"]["charge"]>
 export type ChargeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   visit?: boolean | Prisma.VisitDefaultArgs<ExtArgs>
   billableService?: boolean | Prisma.Charge$billableServiceArgs<ExtArgs>
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }
 export type ChargeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   visit?: boolean | Prisma.VisitDefaultArgs<ExtArgs>
@@ -1695,6 +2217,8 @@ export type ChargeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }
 export type ChargeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   visit?: boolean | Prisma.VisitDefaultArgs<ExtArgs>
@@ -1702,6 +2226,8 @@ export type ChargeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   queueEntry?: boolean | Prisma.Charge$queueEntryArgs<ExtArgs>
   orderItem?: boolean | Prisma.Charge$orderItemArgs<ExtArgs>
   payment?: boolean | Prisma.Charge$paymentArgs<ExtArgs>
+  refund?: boolean | Prisma.Charge$refundArgs<ExtArgs>
+  invoice?: boolean | Prisma.Charge$invoiceArgs<ExtArgs>
 }
 
 export type $ChargePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1712,6 +2238,8 @@ export type $ChargePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     queueEntry: Prisma.$QueueEntryPayload<ExtArgs> | null
     orderItem: Prisma.$OrderItemPayload<ExtArgs> | null
     payment: Prisma.$PaymentPayload<ExtArgs> | null
+    refund: Prisma.$RefundPayload<ExtArgs> | null
+    invoice: Prisma.$InvoicePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1727,6 +2255,8 @@ export type $ChargePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     queueEntryId: string | null
     orderItemId: string | null
     paymentId: string | null
+    refundId: string | null
+    invoiceId: string | null
     waivedReason: string | null
     createdAt: Date
     createdBy: string | null
@@ -2131,6 +2661,8 @@ export interface Prisma__ChargeClient<T, Null = never, ExtArgs extends runtime.T
   queueEntry<T extends Prisma.Charge$queueEntryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Charge$queueEntryArgs<ExtArgs>>): Prisma.Prisma__QueueEntryClient<runtime.Types.Result.GetResult<Prisma.$QueueEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   orderItem<T extends Prisma.Charge$orderItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Charge$orderItemArgs<ExtArgs>>): Prisma.Prisma__OrderItemClient<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payment<T extends Prisma.Charge$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Charge$paymentArgs<ExtArgs>>): Prisma.Prisma__PaymentClient<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  refund<T extends Prisma.Charge$refundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Charge$refundArgs<ExtArgs>>): Prisma.Prisma__RefundClient<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  invoice<T extends Prisma.Charge$invoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Charge$invoiceArgs<ExtArgs>>): Prisma.Prisma__InvoiceClient<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2173,6 +2705,8 @@ export interface ChargeFieldRefs {
   readonly queueEntryId: Prisma.FieldRef<"Charge", 'String'>
   readonly orderItemId: Prisma.FieldRef<"Charge", 'String'>
   readonly paymentId: Prisma.FieldRef<"Charge", 'String'>
+  readonly refundId: Prisma.FieldRef<"Charge", 'String'>
+  readonly invoiceId: Prisma.FieldRef<"Charge", 'String'>
   readonly waivedReason: Prisma.FieldRef<"Charge", 'String'>
   readonly createdAt: Prisma.FieldRef<"Charge", 'DateTime'>
   readonly createdBy: Prisma.FieldRef<"Charge", 'String'>
@@ -2652,6 +3186,44 @@ export type Charge$paymentArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.PaymentInclude<ExtArgs> | null
   where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * Charge.refund
+ */
+export type Charge$refundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Refund
+   */
+  select?: Prisma.RefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Refund
+   */
+  omit?: Prisma.RefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefundInclude<ExtArgs> | null
+  where?: Prisma.RefundWhereInput
+}
+
+/**
+ * Charge.invoice
+ */
+export type Charge$invoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
 }
 
 /**

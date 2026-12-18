@@ -3,11 +3,14 @@ import { badRequest, conflict, notFound } from "../../utils/errors.js";
 import { auditService } from "../audit/audit.service.js";
 import { AuthUser, SessionLocation } from "../auth/auth.types.js";
 import { canSeeMoney } from "../billing/billing.access.js";
+import { inventoryRepository } from "../inventory/inventory.repository.js";
 import { pharmacyRepository } from "./pharmacy.repository.js";
 import {
   AddInventoryInput,
   AdministerMedicationInput,
+  CreateMedicationInput,
   CreateMedicationOrderInput,
+  UpdateMedicationInput,
   DispenseMedicationInput,
 } from "./pharmacy.validation.js";
 
@@ -43,7 +46,31 @@ const hideCost = <T extends { unitCostMinor: number | null }>(item: T, actor: Au
   canSeeMoney(actor) ? item : { ...item, unitCostMinor: null };
 
 export const pharmacyService = {
-  getMedications: () => pharmacyRepository.findMedications(),
+  getMedications: (includeInactive = false) => pharmacyRepository.findMedications(includeInactive),
+
+  // The formulary is shared by every facility of the installation.
+  createMedication: (input: CreateMedicationInput) =>
+    prisma.$transaction(async (tx) => {
+      if (await pharmacyRepository.findMedicationByCode(input.code, tx)) {
+        throw conflict("MEDICATION_CODE_TAKEN", `Code ${input.code} is already used by another medicine`, [{ field: "code", code: "TAKEN" }]);
+      }
+      const medication = await pharmacyRepository.createMedication(input, tx);
+      await auditService.record({ action: "pharmacy.medication.created", entityType: "medication", entityId: medication.id, after: medication }, tx);
+      return medication;
+    }),
+
+  // Deactivating stops new prescriptions; existing ones and stock are kept.
+  updateMedication: (id: string, input: UpdateMedicationInput) =>
+    prisma.$transaction(async (tx) => {
+      const before = await pharmacyRepository.findMedication(id, tx);
+      if (!before) throw notFound("Medicine");
+      const medication = await pharmacyRepository.updateMedication(id, input, tx);
+      await auditService.record(
+        { action: "pharmacy.medication.updated", entityType: "medication", entityId: id, before, after: medication },
+        tx,
+      );
+      return medication;
+    }),
 
   // The pharmacy's queue, with who prescribed each order and how much has been handed out so far.
   getPendingOrders: async (location: SessionLocation) => {
@@ -144,9 +171,17 @@ export const pharmacyService = {
       const medication = await pharmacyRepository.findMedication(input.medicationId, tx);
       if (!medication) throw badRequest("INVALID_MEDICATION", "Medication not found");
 
+      const existing = await pharmacyRepository.findBatch(location.facility.id, medication.id, input.batchNumber, tx);
+      if (existing && existing.expiryDate.toISOString().slice(0, 10) !== input.expiryDate.toISOString().slice(0, 10)) {
+        throw conflict("BATCH_EXPIRY_MISMATCH", `Batch ${input.batchNumber} is already on the shelf with expiry ${existing.expiryDate.toISOString().slice(0, 10)}`);
+      }
       const item = await pharmacyRepository.receiveStock(
         { facilityId: location.facility.id, medicationId: medication.id, batchNumber: input.batchNumber },
         { expiryDate: input.expiryDate, quantity: input.quantity, unitCostMinor: input.unitCostMinor },
+        tx,
+      );
+      await inventoryRepository.recordMovement(
+        { facilityId: location.facility.id, medicationId: medication.id, inventoryId: item.id, type: "received", quantity: input.quantity, balanceAfter: item.quantity, note: "Received without a purchase order", createdBy: actor.id },
         tx,
       );
       await auditService.record(
@@ -181,12 +216,12 @@ export const pharmacyService = {
       }
 
       let remaining = input.quantity;
-      const taken: { batchId: string; quantity: number }[] = [];
+      const taken: { batchId: string; quantity: number; balanceAfter: number }[] = [];
       for (const batch of batches) {
         if (remaining === 0) break;
         const take = Math.min(batch.quantity, remaining);
-        await pharmacyRepository.decrementStock(batch.id, take, tx);
-        taken.push({ batchId: batch.id, quantity: take });
+        const after = await pharmacyRepository.decrementStock(batch.id, take, tx);
+        taken.push({ batchId: batch.id, quantity: take, balanceAfter: after.quantity });
         remaining -= take;
       }
 
@@ -201,6 +236,13 @@ export const pharmacyService = {
         },
         tx,
       );
+
+      for (const t of taken) {
+        await inventoryRepository.recordMovement(
+          { facilityId: location.facility.id, medicationId: input.medicationId, inventoryId: t.batchId, type: "dispensed", quantity: -t.quantity, balanceAfter: t.balanceAfter, dispenseId: dispense.id, createdBy: actor.id },
+          tx,
+        );
+      }
 
       if (input.orderId && input.completeOrder) {
         await pharmacyRepository.updateOrderStatus(input.orderId, "completed", tx);

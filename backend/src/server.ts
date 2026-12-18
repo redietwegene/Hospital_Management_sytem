@@ -2,13 +2,18 @@ import app from "./app.js";
 import { prisma } from "./config/database.js";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
+import { startSmsWorker } from "./modules/notifications/notifications.service.js";
 
 const server = app.listen(env.PORT, () => {
   logger.info(`HMS API listening on port ${env.PORT}`);
 });
 
+// Sends queued SMS messages in the background.
+const stopSmsWorker = startSmsWorker();
+
 const shutdown = (signal: string) => {
   logger.info(`${signal} received, shutting down`);
+  stopSmsWorker();
   server.close(async () => {
     await prisma.$disconnect();
     process.exit(0);

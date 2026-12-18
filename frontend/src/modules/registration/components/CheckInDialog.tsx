@@ -23,16 +23,28 @@ import type { Destination, PatientSummary, VisitType } from "../../../types/api"
 import { useAuth } from "../../auth/auth-context";
 import { PAYMENT_MODE_LABELS, type PaymentMode } from "../../billing/billing.api";
 import { ageLabel, fullName, sexLabel } from "../../patients/patients.api";
+import { useCheckInAppointment } from "../../appointments/appointments.api";
 import { useCheckIn, useQueueAction } from "../registration.api";
 import { DestinationPicker } from "./DestinationPicker";
 
 // Opens a visit and puts the patient in the first queue. At a desk that also does triage,
 // the user can triage straight away instead (registration and triage in one place).
-export const CheckInDialog = ({ patient, onClose }: { patient: PatientSummary; onClose: () => void }) => {
+export const CheckInDialog = ({
+  patient,
+  appointmentId,
+  onClose,
+}: {
+  patient: PatientSummary;
+  // Checking in a booked appointment: the booking is marked checked in and linked to the visit.
+  appointmentId?: string;
+  onClose: () => void;
+}) => {
   const { location, can } = useAuth();
   const navigate = useNavigate();
   const notify = useNotify();
-  const checkIn = useCheckIn();
+  const walkIn = useCheckIn();
+  const booked = useCheckInAppointment();
+  const checkIn = appointmentId ? booked : walkIn;
   const queueAction = useQueueAction();
 
   const triageHere = !!location?.services.includes("triage") && can("triage.record");
@@ -50,7 +62,8 @@ export const CheckInDialog = ({ patient, onClose }: { patient: PatientSummary; o
     if (!target) return;
     setError(null);
     try {
-      const result = await checkIn.mutateAsync({ patientId: patient.id, type, paymentMode, destination: target });
+      const input = { patientId: patient.id, type, paymentMode, destination: target };
+      const result = appointmentId ? await booked.mutateAsync({ id: appointmentId, input }) : await walkIn.mutateAsync(input);
       if (result.entry.awaitingPayment) {
         notify(`${fullName(patient)} checked in — please send them to the cashier first`, "warning");
         onClose();
@@ -69,7 +82,7 @@ export const CheckInDialog = ({ patient, onClose }: { patient: PatientSummary; o
 
   return (
     <Dialog open onClose={busy ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>Check in</DialogTitle>
+      <DialogTitle>{appointmentId ? "Check in appointment" : "Check in"}</DialogTitle>
       <DialogContent>
         <Stack spacing={2.5}>
           <div>

@@ -20,8 +20,18 @@ export type MedicationModel = runtime.Types.Result.DefaultSelection<Prisma.$Medi
 
 export type AggregateMedication = {
   _count: MedicationCountAggregateOutputType | null
+  _avg: MedicationAvgAggregateOutputType | null
+  _sum: MedicationSumAggregateOutputType | null
   _min: MedicationMinAggregateOutputType | null
   _max: MedicationMaxAggregateOutputType | null
+}
+
+export type MedicationAvgAggregateOutputType = {
+  reorderLevel: number | null
+}
+
+export type MedicationSumAggregateOutputType = {
+  reorderLevel: number | null
 }
 
 export type MedicationMinAggregateOutputType = {
@@ -31,6 +41,7 @@ export type MedicationMinAggregateOutputType = {
   genericName: string | null
   form: string | null
   strength: string | null
+  reorderLevel: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -43,6 +54,7 @@ export type MedicationMaxAggregateOutputType = {
   genericName: string | null
   form: string | null
   strength: string | null
+  reorderLevel: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,12 +67,21 @@ export type MedicationCountAggregateOutputType = {
   genericName: number
   form: number
   strength: number
+  reorderLevel: number
   isActive: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type MedicationAvgAggregateInputType = {
+  reorderLevel?: true
+}
+
+export type MedicationSumAggregateInputType = {
+  reorderLevel?: true
+}
 
 export type MedicationMinAggregateInputType = {
   id?: true
@@ -69,6 +90,7 @@ export type MedicationMinAggregateInputType = {
   genericName?: true
   form?: true
   strength?: true
+  reorderLevel?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +103,7 @@ export type MedicationMaxAggregateInputType = {
   genericName?: true
   form?: true
   strength?: true
+  reorderLevel?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -93,6 +116,7 @@ export type MedicationCountAggregateInputType = {
   genericName?: true
   form?: true
   strength?: true
+  reorderLevel?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -137,6 +161,18 @@ export type MedicationAggregateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: MedicationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: MedicationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: MedicationMinAggregateInputType
@@ -167,6 +203,8 @@ export type MedicationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   _count?: MedicationCountAggregateInputType | true
+  _avg?: MedicationAvgAggregateInputType
+  _sum?: MedicationSumAggregateInputType
   _min?: MedicationMinAggregateInputType
   _max?: MedicationMaxAggregateInputType
 }
@@ -178,10 +216,13 @@ export type MedicationGroupByOutputType = {
   genericName: string | null
   form: string
   strength: string
+  reorderLevel: number | null
   isActive: boolean
   createdAt: Date
   updatedAt: Date
   _count: MedicationCountAggregateOutputType | null
+  _avg: MedicationAvgAggregateOutputType | null
+  _sum: MedicationSumAggregateOutputType | null
   _min: MedicationMinAggregateOutputType | null
   _max: MedicationMaxAggregateOutputType | null
 }
@@ -211,12 +252,15 @@ export type MedicationWhereInput = {
   genericName?: Prisma.StringNullableFilter<"Medication"> | string | null
   form?: Prisma.StringFilter<"Medication"> | string
   strength?: Prisma.StringFilter<"Medication"> | string
+  reorderLevel?: Prisma.IntNullableFilter<"Medication"> | number | null
   isActive?: Prisma.BoolFilter<"Medication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Medication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Medication"> | Date | string
   orders?: Prisma.MedicationOrderListRelationFilter
   inventory?: Prisma.MedicationInventoryListRelationFilter
   dispenses?: Prisma.MedicationDispenseListRelationFilter
+  purchaseLines?: Prisma.PurchaseOrderLineListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }
 
 export type MedicationOrderByWithRelationInput = {
@@ -226,12 +270,15 @@ export type MedicationOrderByWithRelationInput = {
   genericName?: Prisma.SortOrderInput | Prisma.SortOrder
   form?: Prisma.SortOrder
   strength?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   orders?: Prisma.MedicationOrderOrderByRelationAggregateInput
   inventory?: Prisma.MedicationInventoryOrderByRelationAggregateInput
   dispenses?: Prisma.MedicationDispenseOrderByRelationAggregateInput
+  purchaseLines?: Prisma.PurchaseOrderLineOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
 }
 
 export type MedicationWhereUniqueInput = Prisma.AtLeast<{
@@ -244,12 +291,15 @@ export type MedicationWhereUniqueInput = Prisma.AtLeast<{
   genericName?: Prisma.StringNullableFilter<"Medication"> | string | null
   form?: Prisma.StringFilter<"Medication"> | string
   strength?: Prisma.StringFilter<"Medication"> | string
+  reorderLevel?: Prisma.IntNullableFilter<"Medication"> | number | null
   isActive?: Prisma.BoolFilter<"Medication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Medication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Medication"> | Date | string
   orders?: Prisma.MedicationOrderListRelationFilter
   inventory?: Prisma.MedicationInventoryListRelationFilter
   dispenses?: Prisma.MedicationDispenseListRelationFilter
+  purchaseLines?: Prisma.PurchaseOrderLineListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }, "id" | "code">
 
 export type MedicationOrderByWithAggregationInput = {
@@ -259,12 +309,15 @@ export type MedicationOrderByWithAggregationInput = {
   genericName?: Prisma.SortOrderInput | Prisma.SortOrder
   form?: Prisma.SortOrder
   strength?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.MedicationCountOrderByAggregateInput
+  _avg?: Prisma.MedicationAvgOrderByAggregateInput
   _max?: Prisma.MedicationMaxOrderByAggregateInput
   _min?: Prisma.MedicationMinOrderByAggregateInput
+  _sum?: Prisma.MedicationSumOrderByAggregateInput
 }
 
 export type MedicationScalarWhereWithAggregatesInput = {
@@ -277,6 +330,7 @@ export type MedicationScalarWhereWithAggregatesInput = {
   genericName?: Prisma.StringNullableWithAggregatesFilter<"Medication"> | string | null
   form?: Prisma.StringWithAggregatesFilter<"Medication"> | string
   strength?: Prisma.StringWithAggregatesFilter<"Medication"> | string
+  reorderLevel?: Prisma.IntNullableWithAggregatesFilter<"Medication"> | number | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Medication"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Medication"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Medication"> | Date | string
@@ -289,12 +343,15 @@ export type MedicationCreateInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderCreateNestedManyWithoutMedicationInput
   inventory?: Prisma.MedicationInventoryCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateInput = {
@@ -304,12 +361,15 @@ export type MedicationUncheckedCreateInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutMedicationInput
   inventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUpdateInput = {
@@ -319,12 +379,15 @@ export type MedicationUpdateInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUpdateManyWithoutMedicationNestedInput
   inventory?: Prisma.MedicationInventoryUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateInput = {
@@ -334,12 +397,15 @@ export type MedicationUncheckedUpdateInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutMedicationNestedInput
   inventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationCreateManyInput = {
@@ -349,6 +415,7 @@ export type MedicationCreateManyInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -361,6 +428,7 @@ export type MedicationUpdateManyMutationInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,6 +441,7 @@ export type MedicationUncheckedUpdateManyInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -385,9 +454,14 @@ export type MedicationCountOrderByAggregateInput = {
   genericName?: Prisma.SortOrder
   form?: Prisma.SortOrder
   strength?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type MedicationAvgOrderByAggregateInput = {
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type MedicationMaxOrderByAggregateInput = {
@@ -397,6 +471,7 @@ export type MedicationMaxOrderByAggregateInput = {
   genericName?: Prisma.SortOrder
   form?: Prisma.SortOrder
   strength?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -409,14 +484,47 @@ export type MedicationMinOrderByAggregateInput = {
   genericName?: Prisma.SortOrder
   form?: Prisma.SortOrder
   strength?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
+export type MedicationSumOrderByAggregateInput = {
+  reorderLevel?: Prisma.SortOrder
+}
+
 export type MedicationScalarRelationFilter = {
   is?: Prisma.MedicationWhereInput
   isNot?: Prisma.MedicationWhereInput
+}
+
+export type MedicationCreateNestedOneWithoutPurchaseLinesInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedCreateWithoutPurchaseLinesInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutPurchaseLinesInput
+  connect?: Prisma.MedicationWhereUniqueInput
+}
+
+export type MedicationUpdateOneRequiredWithoutPurchaseLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedCreateWithoutPurchaseLinesInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutPurchaseLinesInput
+  upsert?: Prisma.MedicationUpsertWithoutPurchaseLinesInput
+  connect?: Prisma.MedicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutPurchaseLinesInput, Prisma.MedicationUpdateWithoutPurchaseLinesInput>, Prisma.MedicationUncheckedUpdateWithoutPurchaseLinesInput>
+}
+
+export type MedicationCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutStockMovementsInput, Prisma.MedicationUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.MedicationWhereUniqueInput
+}
+
+export type MedicationUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutStockMovementsInput, Prisma.MedicationUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.MedicationUpsertWithoutStockMovementsInput
+  connect?: Prisma.MedicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.MedicationUpdateWithoutStockMovementsInput>, Prisma.MedicationUncheckedUpdateWithoutStockMovementsInput>
 }
 
 export type MedicationCreateNestedOneWithoutOrdersInput = {
@@ -461,6 +569,174 @@ export type MedicationUpdateOneRequiredWithoutDispensesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutDispensesInput, Prisma.MedicationUpdateWithoutDispensesInput>, Prisma.MedicationUncheckedUpdateWithoutDispensesInput>
 }
 
+export type MedicationCreateWithoutPurchaseLinesInput = {
+  id?: string
+  code: string
+  name: string
+  genericName?: string | null
+  form: string
+  strength: string
+  reorderLevel?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.MedicationOrderCreateNestedManyWithoutMedicationInput
+  inventory?: Prisma.MedicationInventoryCreateNestedManyWithoutMedicationInput
+  dispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationUncheckedCreateWithoutPurchaseLinesInput = {
+  id?: string
+  code: string
+  name: string
+  genericName?: string | null
+  form: string
+  strength: string
+  reorderLevel?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutMedicationInput
+  inventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutMedicationInput
+  dispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationCreateOrConnectWithoutPurchaseLinesInput = {
+  where: Prisma.MedicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedCreateWithoutPurchaseLinesInput>
+}
+
+export type MedicationUpsertWithoutPurchaseLinesInput = {
+  update: Prisma.XOR<Prisma.MedicationUpdateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedUpdateWithoutPurchaseLinesInput>
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedCreateWithoutPurchaseLinesInput>
+  where?: Prisma.MedicationWhereInput
+}
+
+export type MedicationUpdateToOneWithWhereWithoutPurchaseLinesInput = {
+  where?: Prisma.MedicationWhereInput
+  data: Prisma.XOR<Prisma.MedicationUpdateWithoutPurchaseLinesInput, Prisma.MedicationUncheckedUpdateWithoutPurchaseLinesInput>
+}
+
+export type MedicationUpdateWithoutPurchaseLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.StringFieldUpdateOperationsInput | string
+  strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.MedicationOrderUpdateManyWithoutMedicationNestedInput
+  inventory?: Prisma.MedicationInventoryUpdateManyWithoutMedicationNestedInput
+  dispenses?: Prisma.MedicationDispenseUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutMedicationNestedInput
+}
+
+export type MedicationUncheckedUpdateWithoutPurchaseLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.StringFieldUpdateOperationsInput | string
+  strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutMedicationNestedInput
+  inventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutMedicationNestedInput
+  dispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutMedicationNestedInput
+}
+
+export type MedicationCreateWithoutStockMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  genericName?: string | null
+  form: string
+  strength: string
+  reorderLevel?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.MedicationOrderCreateNestedManyWithoutMedicationInput
+  inventory?: Prisma.MedicationInventoryCreateNestedManyWithoutMedicationInput
+  dispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  genericName?: string | null
+  form: string
+  strength: string
+  reorderLevel?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutMedicationInput
+  inventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutMedicationInput
+  dispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.MedicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutStockMovementsInput, Prisma.MedicationUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type MedicationUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.MedicationUpdateWithoutStockMovementsInput, Prisma.MedicationUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutStockMovementsInput, Prisma.MedicationUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.MedicationWhereInput
+}
+
+export type MedicationUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.MedicationWhereInput
+  data: Prisma.XOR<Prisma.MedicationUpdateWithoutStockMovementsInput, Prisma.MedicationUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type MedicationUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.StringFieldUpdateOperationsInput | string
+  strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.MedicationOrderUpdateManyWithoutMedicationNestedInput
+  inventory?: Prisma.MedicationInventoryUpdateManyWithoutMedicationNestedInput
+  dispenses?: Prisma.MedicationDispenseUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUpdateManyWithoutMedicationNestedInput
+}
+
+export type MedicationUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.StringFieldUpdateOperationsInput | string
+  strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutMedicationNestedInput
+  inventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutMedicationNestedInput
+  dispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutMedicationNestedInput
+}
+
 export type MedicationCreateWithoutOrdersInput = {
   id?: string
   code: string
@@ -468,11 +744,14 @@ export type MedicationCreateWithoutOrdersInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   inventory?: Prisma.MedicationInventoryCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateWithoutOrdersInput = {
@@ -482,11 +761,14 @@ export type MedicationUncheckedCreateWithoutOrdersInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   inventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutOrdersInput = {
@@ -512,11 +794,14 @@ export type MedicationUpdateWithoutOrdersInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventory?: Prisma.MedicationInventoryUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutOrdersInput = {
@@ -526,11 +811,14 @@ export type MedicationUncheckedUpdateWithoutOrdersInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationCreateWithoutInventoryInput = {
@@ -540,11 +828,14 @@ export type MedicationCreateWithoutInventoryInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateWithoutInventoryInput = {
@@ -554,11 +845,14 @@ export type MedicationUncheckedCreateWithoutInventoryInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutMedicationInput
   dispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutInventoryInput = {
@@ -584,11 +878,14 @@ export type MedicationUpdateWithoutInventoryInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutInventoryInput = {
@@ -598,11 +895,14 @@ export type MedicationUncheckedUpdateWithoutInventoryInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutMedicationNestedInput
   dispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationCreateWithoutDispensesInput = {
@@ -612,11 +912,14 @@ export type MedicationCreateWithoutDispensesInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderCreateNestedManyWithoutMedicationInput
   inventory?: Prisma.MedicationInventoryCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateWithoutDispensesInput = {
@@ -626,11 +929,14 @@ export type MedicationUncheckedCreateWithoutDispensesInput = {
   genericName?: string | null
   form: string
   strength: string
+  reorderLevel?: number | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.MedicationOrderUncheckedCreateNestedManyWithoutMedicationInput
   inventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutMedicationInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutMedicationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutDispensesInput = {
@@ -656,11 +962,14 @@ export type MedicationUpdateWithoutDispensesInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUpdateManyWithoutMedicationNestedInput
   inventory?: Prisma.MedicationInventoryUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutDispensesInput = {
@@ -670,11 +979,14 @@ export type MedicationUncheckedUpdateWithoutDispensesInput = {
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   form?: Prisma.StringFieldUpdateOperationsInput | string
   strength?: Prisma.StringFieldUpdateOperationsInput | string
+  reorderLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.MedicationOrderUncheckedUpdateManyWithoutMedicationNestedInput
   inventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutMedicationNestedInput
+  purchaseLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutMedicationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 
@@ -686,12 +998,16 @@ export type MedicationCountOutputType = {
   orders: number
   inventory: number
   dispenses: number
+  purchaseLines: number
+  stockMovements: number
 }
 
 export type MedicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | MedicationCountOutputTypeCountOrdersArgs
   inventory?: boolean | MedicationCountOutputTypeCountInventoryArgs
   dispenses?: boolean | MedicationCountOutputTypeCountDispensesArgs
+  purchaseLines?: boolean | MedicationCountOutputTypeCountPurchaseLinesArgs
+  stockMovements?: boolean | MedicationCountOutputTypeCountStockMovementsArgs
 }
 
 /**
@@ -725,6 +1041,20 @@ export type MedicationCountOutputTypeCountDispensesArgs<ExtArgs extends runtime.
   where?: Prisma.MedicationDispenseWhereInput
 }
 
+/**
+ * MedicationCountOutputType without action
+ */
+export type MedicationCountOutputTypeCountPurchaseLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderLineWhereInput
+}
+
+/**
+ * MedicationCountOutputType without action
+ */
+export type MedicationCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
 
 export type MedicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -733,12 +1063,15 @@ export type MedicationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   genericName?: boolean
   form?: boolean
   strength?: boolean
+  reorderLevel?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   orders?: boolean | Prisma.Medication$ordersArgs<ExtArgs>
   inventory?: boolean | Prisma.Medication$inventoryArgs<ExtArgs>
   dispenses?: boolean | Prisma.Medication$dispensesArgs<ExtArgs>
+  purchaseLines?: boolean | Prisma.Medication$purchaseLinesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Medication$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.MedicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["medication"]>
 
@@ -749,6 +1082,7 @@ export type MedicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   genericName?: boolean
   form?: boolean
   strength?: boolean
+  reorderLevel?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -761,6 +1095,7 @@ export type MedicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   genericName?: boolean
   form?: boolean
   strength?: boolean
+  reorderLevel?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -773,16 +1108,19 @@ export type MedicationSelectScalar = {
   genericName?: boolean
   form?: boolean
   strength?: boolean
+  reorderLevel?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MedicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "genericName" | "form" | "strength" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["medication"]>
+export type MedicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "genericName" | "form" | "strength" | "reorderLevel" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["medication"]>
 export type MedicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Medication$ordersArgs<ExtArgs>
   inventory?: boolean | Prisma.Medication$inventoryArgs<ExtArgs>
   dispenses?: boolean | Prisma.Medication$dispensesArgs<ExtArgs>
+  purchaseLines?: boolean | Prisma.Medication$purchaseLinesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Medication$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.MedicationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MedicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -794,6 +1132,8 @@ export type $MedicationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     orders: Prisma.$MedicationOrderPayload<ExtArgs>[]
     inventory: Prisma.$MedicationInventoryPayload<ExtArgs>[]
     dispenses: Prisma.$MedicationDispensePayload<ExtArgs>[]
+    purchaseLines: Prisma.$PurchaseOrderLinePayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -802,6 +1142,7 @@ export type $MedicationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     genericName: string | null
     form: string
     strength: string
+    reorderLevel: number | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -1202,6 +1543,8 @@ export interface Prisma__MedicationClient<T, Null = never, ExtArgs extends runti
   orders<T extends Prisma.Medication$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventory<T extends Prisma.Medication$inventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$inventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispenses<T extends Prisma.Medication$dispensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$dispensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationDispensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseLines<T extends Prisma.Medication$purchaseLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$purchaseLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Medication$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1237,6 +1580,7 @@ export interface MedicationFieldRefs {
   readonly genericName: Prisma.FieldRef<"Medication", 'String'>
   readonly form: Prisma.FieldRef<"Medication", 'String'>
   readonly strength: Prisma.FieldRef<"Medication", 'String'>
+  readonly reorderLevel: Prisma.FieldRef<"Medication", 'Int'>
   readonly isActive: Prisma.FieldRef<"Medication", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Medication", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Medication", 'DateTime'>
@@ -1702,6 +2046,54 @@ export type Medication$dispensesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.MedicationDispenseScalarFieldEnum | Prisma.MedicationDispenseScalarFieldEnum[]
+}
+
+/**
+ * Medication.purchaseLines
+ */
+export type Medication$purchaseLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderLine
+   */
+  select?: Prisma.PurchaseOrderLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderLine
+   */
+  omit?: Prisma.PurchaseOrderLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderLineInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderLineWhereInput
+  orderBy?: Prisma.PurchaseOrderLineOrderByWithRelationInput | Prisma.PurchaseOrderLineOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderLineScalarFieldEnum | Prisma.PurchaseOrderLineScalarFieldEnum[]
+}
+
+/**
+ * Medication.stockMovements
+ */
+export type Medication$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

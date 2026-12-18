@@ -1,12 +1,15 @@
 import { Router } from "express";
 import { authenticate, requireLocation } from "../../middleware/auth.middleware.js";
 import { requireAnyPermission, requirePermission } from "../../middleware/permission.middleware.js";
-import { validate } from "../../middleware/validation.middleware.js";
+import { idParamSchema, validate } from "../../middleware/validation.middleware.js";
 import { pharmacyController } from "./pharmacy.controller.js";
 import {
   addInventorySchema,
   administerMedicationSchema,
   createMedicationOrderSchema,
+  createMedicationSchema,
+  listMedicationsQuerySchema,
+  updateMedicationSchema,
   dispenseMedicationSchema,
   patientIdParamSchema,
   visitIdParamSchema,
@@ -20,7 +23,15 @@ const readsOrders = requireAnyPermission("clinical.read", "pharmacy.prescription
 router.use("/pharmacy", authenticate);
 
 // The formulary is reference data every clinician needs when prescribing.
-router.get("/pharmacy/medications", pharmacyController.getMedications);
+router.get("/pharmacy/medications", validate({ query: listMedicationsQuerySchema }), pharmacyController.getMedications);
+const managesFormulary = requirePermission("pharmacy.formulary.manage");
+router.post("/pharmacy/medications", managesFormulary, validate({ body: createMedicationSchema }), pharmacyController.createMedication);
+router.patch(
+  "/pharmacy/medications/:id",
+  managesFormulary,
+  validate({ params: idParamSchema, body: updateMedicationSchema }),
+  pharmacyController.updateMedication,
+);
 
 // The pharmacy's queue of prescriptions to fill at this facility.
 router.get(

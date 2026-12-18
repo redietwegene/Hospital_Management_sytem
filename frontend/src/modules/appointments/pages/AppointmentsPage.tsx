@@ -5,7 +5,8 @@ import { LoadError, Loading } from "../../../components/common/QueryState";
 import { useAuth } from "../../auth/auth-context";
 import { useNotify } from "../../../components/common/notifier-context";
 import { errorMessage } from "../../../services/http/errors";
-import { useAppointments, useCreateAppointment, useUpdateAppointmentStatus } from "../appointments.api";
+import { type Appointment, useAppointments, useCreateAppointment, useUpdateAppointmentStatus } from "../appointments.api";
+import { ArrivalDialog } from "../components/ArrivalDialog";
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
 export const AppointmentsPage = () => {
@@ -68,12 +69,13 @@ export const AppointmentsPage = () => {
   );
 };
 
-const AppointmentCard = ({ appt }: { appt: any }) => {
+const AppointmentCard = ({ appt }: { appt: Appointment }) => {
   const notify = useNotify();
   const { can } = useAuth();
   const update = useUpdateAppointmentStatus();
+  const [arriving, setArriving] = useState(false);
 
-  const handleStatus = async (status: any) => {
+  const handleStatus = async (status: "cancelled" | "no_show") => {
     try {
       await update.mutateAsync({ id: appt.id, status });
       notify(`Appointment marked as ${status.replace('_', ' ')}`);
@@ -102,11 +104,20 @@ const AppointmentCard = ({ appt }: { appt: any }) => {
         
         {appt.status === 'scheduled' && can("appointments.manage") && (
           <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
-            <Button size="small" variant="outlined" color="success" onClick={() => handleStatus('checked_in')}>Mark Arrived</Button>
-            <Button size="small" variant="text" color="error" onClick={() => handleStatus('cancelled')}>Cancel</Button>
+            {can("registration.check_in") && (
+              <Button size="small" variant="contained" onClick={() => setArriving(true)}>Arrived — check in</Button>
+            )}
+            <Button size="small" variant="text" color="inherit" onClick={() => handleStatus('no_show')} loading={update.isPending}>No show</Button>
+            <Button size="small" variant="text" color="error" onClick={() => handleStatus('cancelled')} loading={update.isPending}>Cancel</Button>
           </Stack>
         )}
+        {appt.status === "checked_in" && (
+          <Typography variant="body2" color="success" sx={{ mt: 2, fontWeight: 600 }}>
+            Checked in — in the queue
+          </Typography>
+        )}
       </CardContent>
+      {arriving && <ArrivalDialog appointment={appt} onClose={() => setArriving(false)} />}
     </Card>
   );
 };

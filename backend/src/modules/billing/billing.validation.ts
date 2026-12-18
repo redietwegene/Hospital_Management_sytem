@@ -64,6 +64,24 @@ export const paymentSchema = z.object({
 
 export const waiveSchema = z.object({ reason: z.string().trim().min(3).max(300) });
 
+// Gives back the money for some items of one payment.
+export const refundSchema = z.object({
+  chargeIds: z.array(z.uuid()).min(1).max(100),
+  method: z.enum(PaymentMethod),
+  reason: z.string().trim().min(3).max(300),
+});
+export type RefundInput = z.infer<typeof refundSchema>;
+
+export const listInvoicesQuerySchema = z.object({
+  payer: z.enum(PaymentMode).optional(),
+  status: z.enum(["issued", "void"]).optional(),
+  // Only issued invoices with something still unpaid.
+  outstanding: z.stringbool().default(false),
+});
+export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
+
+export const voidInvoiceSchema = z.object({ reason: z.string().trim().min(3).max(300) });
+
 export const paymentModeSchema = z.object({ paymentMode: z.enum(PaymentMode) });
 
 export const recentPaymentsQuerySchema = z.object({ mine: z.enum(["true", "false"]).transform((v) => v === "true").default(false) });

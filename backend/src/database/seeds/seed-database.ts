@@ -46,6 +46,9 @@ export const seedDatabase = async (db: PrismaClient, options: SeedOptions): Prom
   // 3b. Medical record number counter and common patient ID types (hospitals can rename or add more)
   await db.numberSequence.upsert({ where: { key: "mrn" }, update: {}, create: { key: "mrn", prefix: "", padding: 6 } });
   await db.numberSequence.upsert({ where: { key: "receipt" }, update: {}, create: { key: "receipt", prefix: "R", padding: 7 } });
+  await db.numberSequence.upsert({ where: { key: "refund" }, update: {}, create: { key: "refund", prefix: "RF", padding: 6 } });
+  await db.numberSequence.upsert({ where: { key: "invoice" }, update: {}, create: { key: "invoice", prefix: "INV", padding: 6 } });
+  await db.numberSequence.upsert({ where: { key: "purchase_order" }, update: {}, create: { key: "purchase_order", prefix: "PO", padding: 6 } });
   const identifierTypes = [
     { code: "NATIONAL_ID", name: "National ID", sortOrder: 1 },
     { code: "PASSPORT", name: "Passport", sortOrder: 2 },

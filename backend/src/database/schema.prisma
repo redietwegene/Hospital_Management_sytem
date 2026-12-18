@@ -40,6 +40,8 @@ model Facility {
   wards            Ward[]
   appointments     Appointment[]
   medicationInventory MedicationInventory[]
+  purchaseOrders   PurchaseOrder[]
+  stockMovements   StockMovement[]
   medicationDispenses MedicationDispense[]
   operatingTheatres OperatingTheatre[]
   shifts           ShiftRoster[]
@@ -387,6 +389,8 @@ model Patient {
   registeredFacilityId String?   @map("registered_facility_id") @db.Uuid
   // Registered in an emergency before name/phone were known; completed later at reception.
   isUnknown            Boolean   @default(false) @map("is_unknown")
+  // The patient asked not to receive SMS messages.
+  smsOptOut            Boolean   @default(false) @map("sms_opt_out")
   isActive             Boolean   @default(true) @map("is_active")
   createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz
   updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz
@@ -402,6 +406,7 @@ model Patient {
   appointments     Appointment[]
   medicationDispenses MedicationDispense[]
   surgeries        SurgeryRecord[]
+  smsMessages      SmsMessage[]
 
   @@index([phoneDigits])
   @@index([familyName, givenName])
@@ -511,6 +516,8 @@ model Visit {
   triageAssessments TriageAssessment[]
   charges           Charge[]
   payments          Payment[]
+  refunds           Refund[]
+  invoices          Invoice[]
   clinicalNotes     ClinicalNote[]
   diagnoses         Diagnosis[]
   orders            ClinicalOrder[]
@@ -631,6 +638,13 @@ enum ChargeStatus {
   paid
   waived
   cancelled
+  // Paid, then the money was given back.
+  refunded
+}
+
+enum InvoiceStatus {
+  issued
+  void
 }
 
 enum PaymentMethod {
@@ -703,6 +717,10 @@ model Charge {
   // The ordered test this charge is for (lab / imaging orders).
   orderItemId       String?      @unique @map("order_item_id") @db.Uuid
   paymentId         String?      @map("payment_id") @db.Uuid
+  // Money given back for this item (the payment link is kept for the history).
+  refundId          String?      @map("refund_id") @db.Uuid
+  // The invoice this item is billed on (at most one issued invoice at a time).
+  invoiceId         String?      @map("invoice_id") @db.Uuid
   waivedReason      String?      @map("waived_reason")
   createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
   createdBy         String?      @map("created_by") @db.Uuid
@@ -714,8 +732,11 @@ model Charge {
   queueEntry      QueueEntry?      @relation(fields: [queueEntryId], references: [id])
   orderItem       OrderItem?       @relation(fields: [orderItemId], references: [id])
   payment         Payment?         @relation(fields: [paymentId], references: [id])
+  refund          Refund?          @relation(fields: [refundId], references: [id])
+  invoice         Invoice?         @relation(fields: [invoiceId], references: [id])
 
   @@index([visitId, status])
+  @@index([invoiceId])
   @@index([status, createdAt])
   @@map("charges")
 }
@@ -737,9 +758,63 @@ model Payment {
 
   visit   Visit    @relation(fields: [visitId], references: [id])
   charges Charge[]
+  refunds Refund[]
 
   @@index([receivedAt])
   @@map("payments")
+}
+
+// Money given back to a patient for items they had paid (e.g. a test cancelled after payment).
+model Refund {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  refundNumber String        @unique @map("refund_number")
+  paymentId    String        @map("payment_id") @db.Uuid
+  visitId      String        @map("visit_id") @db.Uuid
+  patientId    String        @map("patient_id") @db.Uuid
+  amountMinor  Int           @map("amount_minor")
+  currency     String        @db.Char(3)
+  // How the money went back.
+  method       PaymentMethod
+  reason       String
+  refundedBy   String?       @map("refunded_by") @db.Uuid
+  refundedAt   DateTime      @default(now()) @map("refunded_at") @db.Timestamptz
+  locationId   String?       @map("location_id") @db.Uuid
+
+  payment Payment  @relation(fields: [paymentId], references: [id])
+  visit   Visit    @relation(fields: [visitId], references: [id])
+  charges Charge[]
+
+  @@index([refundedAt])
+  @@index([visitId])
+  @@map("refunds")
+}
+
+// An itemised bill for a visit: what was charged, what is paid and what is still owed. Totals are
+// as they were when it was issued; the items show how they stand now.
+model Invoice {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  invoiceNumber String        @unique @map("invoice_number")
+  visitId       String        @map("visit_id") @db.Uuid
+  patientId     String        @map("patient_id") @db.Uuid
+  facilityId    String        @map("facility_id") @db.Uuid
+  // Who is expected to pay: the payment mode of the visit when issued.
+  payer         PaymentMode
+  status        InvoiceStatus @default(issued)
+  totalMinor    Int           @map("total_minor")
+  paidMinor     Int           @map("paid_minor")
+  currency      String        @db.Char(3)
+  issuedAt      DateTime      @default(now()) @map("issued_at") @db.Timestamptz
+  issuedBy      String?       @map("issued_by") @db.Uuid
+  voidedAt      DateTime?     @map("voided_at") @db.Timestamptz
+  voidedBy      String?       @map("voided_by") @db.Uuid
+  voidReason    String?       @map("void_reason")
+
+  visit   Visit    @relation(fields: [visitId], references: [id])
+  charges Charge[]
+
+  @@index([facilityId, issuedAt])
+  @@index([visitId])
+  @@map("invoices")
 }
 
 // ─── Consultation: notes, diagnoses, orders ─────────────────────────────────
@@ -986,6 +1061,8 @@ model Medication {
   genericName     String?          @map("generic_name")
   form            String           // e.g., Tablet, Syrup, Injection
   strength        String           // e.g., 500mg, 10mg/ml
+  // Below this many unexpired units in a facility, the medicine shows as low stock.
+  reorderLevel    Int?             @map("reorder_level")
   isActive        Boolean          @default(true) @map("is_active")
   createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz
   updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz
@@ -993,8 +1070,124 @@ model Medication {
   orders          MedicationOrder[]
   inventory       MedicationInventory[]
   dispenses       MedicationDispense[]
+  purchaseLines   PurchaseOrderLine[]
+  stockMovements  StockMovement[]
 
   @@map("medications")
+}
+
+// ─── Inventory: suppliers, purchase orders, stock ledger ────────────────────
+
+// Companies the hospital buys medicines from (shared by every facility of the installation).
+model Supplier {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  name          String
+  contactPerson String?  @map("contact_person")
+  phone         String?
+  email         String?
+  address       String?
+  notes         String?
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  purchaseOrders PurchaseOrder[]
+
+  @@map("suppliers")
+}
+
+enum PurchaseOrderStatus {
+  draft
+  ordered
+  partially_received
+  received
+  // Part was received and the rest will not come.
+  closed
+  cancelled
+}
+
+model PurchaseOrder {
+  id           String              @id @default(uuid(7)) @db.Uuid
+  poNumber     String              @unique @map("po_number")
+  facilityId   String              @map("facility_id") @db.Uuid
+  supplierId   String              @map("supplier_id") @db.Uuid
+  status       PurchaseOrderStatus @default(draft)
+  expectedDate DateTime?           @map("expected_date") @db.Date
+  notes        String?
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  createdBy    String?             @map("created_by") @db.Uuid
+  orderedAt    DateTime?           @map("ordered_at") @db.Timestamptz
+  orderedBy    String?             @map("ordered_by") @db.Uuid
+  closedAt     DateTime?           @map("closed_at") @db.Timestamptz
+  closedBy     String?             @map("closed_by") @db.Uuid
+  closeReason  String?             @map("close_reason")
+  updatedAt    DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+
+  facility Facility            @relation(fields: [facilityId], references: [id])
+  supplier Supplier            @relation(fields: [supplierId], references: [id])
+  lines    PurchaseOrderLine[]
+
+  @@index([facilityId, status])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderLine {
+  id               String  @id @default(uuid(7)) @db.Uuid
+  purchaseOrderId  String  @map("purchase_order_id") @db.Uuid
+  medicationId     String  @map("medication_id") @db.Uuid
+  quantityOrdered  Int     @map("quantity_ordered")
+  quantityReceived Int     @default(0) @map("quantity_received")
+  // Purchase price per unit, entered and seen by billing staff only.
+  unitCostMinor    Int?    @map("unit_cost_minor")
+
+  purchaseOrder PurchaseOrder   @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  medication    Medication      @relation(fields: [medicationId], references: [id])
+  movements     StockMovement[]
+
+  @@unique([purchaseOrderId, medicationId])
+  @@map("purchase_order_lines")
+}
+
+enum StockMovementType {
+  received
+  dispensed
+  adjusted
+}
+
+enum StockAdjustReason {
+  count_correction
+  expired
+  damaged
+  lost
+  other
+}
+
+// Every change to the quantity on the shelf, with who made it and why. Quantity is signed:
+// positive in, negative out.
+model StockMovement {
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  facilityId          String             @map("facility_id") @db.Uuid
+  medicationId        String             @map("medication_id") @db.Uuid
+  inventoryId         String             @map("inventory_id") @db.Uuid
+  type                StockMovementType
+  quantity            Int
+  // Shelf quantity of the batch after this change.
+  balanceAfter        Int                @map("balance_after")
+  reason              StockAdjustReason?
+  note                String?
+  purchaseOrderLineId String?            @map("purchase_order_line_id") @db.Uuid
+  dispenseId          String?            @map("dispense_id") @db.Uuid
+  createdBy           String?            @map("created_by") @db.Uuid
+  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz
+
+  facility          Facility            @relation(fields: [facilityId], references: [id])
+  medication        Medication          @relation(fields: [medicationId], references: [id])
+  inventory         MedicationInventory @relation(fields: [inventoryId], references: [id])
+  purchaseOrderLine PurchaseOrderLine?  @relation(fields: [purchaseOrderLineId], references: [id])
+
+  @@index([facilityId, createdAt])
+  @@index([medicationId, createdAt])
+  @@map("stock_movements")
 }
 
 enum MedicationOrderStatus {
@@ -1069,6 +1262,7 @@ model MedicationInventory {
 
   facility      Facility    @relation(fields: [facilityId], references: [id])
   medication    Medication  @relation(fields: [medicationId], references: [id])
+  movements     StockMovement[]
 
   @@unique([facilityId, medicationId, batchNumber])
   @@map("medication_inventory")
@@ -1304,4 +1498,51 @@ model AmbulanceDispatch {
 
   @@index([status])
   @@map("ambulance_dispatches")
+}
+
+// ─── Notifications (SMS outbox) ─────────────────────────────────────────────
+
+enum SmsType {
+  appointment_booked
+  appointment_reminder
+  results_ready
+  test
+}
+
+enum SmsStatus {
+  // Waiting to be sent (now, or at sendAfter for reminders).
+  queued
+  sent
+  // Gave up after several attempts.
+  failed
+  // Not sent on purpose: SMS switched off, patient opted out, appointment cancelled…
+  skipped
+}
+
+// Every SMS the system sends goes through this outbox, so nothing is lost while the internet is down
+// and staff can see what was sent.
+model SmsMessage {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  facilityId  String?   @map("facility_id") @db.Uuid
+  patientId   String?   @map("patient_id") @db.Uuid
+  type        SmsType
+  // What it is about (appointment id, order id…); with type, stops duplicates.
+  relatedId   String?   @map("related_id")
+  to          String
+  message     String
+  status      SmsStatus @default(queued)
+  sendAfter   DateTime  @default(now()) @map("send_after") @db.Timestamptz
+  attempts    Int       @default(0)
+  lastError   String?   @map("last_error")
+  skipReason  String?   @map("skip_reason")
+  sentAt      DateTime? @map("sent_at") @db.Timestamptz
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  createdBy   String?   @map("created_by") @db.Uuid
+
+  patient Patient? @relation(fields: [patientId], references: [id])
+
+  @@unique([type, relatedId])
+  @@index([status, sendAfter])
+  @@index([createdAt])
+  @@map("sms_messages")
 }

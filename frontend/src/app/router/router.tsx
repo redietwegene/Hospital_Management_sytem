@@ -27,6 +27,11 @@ import { AppointmentsPage } from "../../modules/appointments/pages/AppointmentsP
 import { PharmacyStorePage } from "../../modules/pharmacy/pages/PharmacyStorePage";
 import { SurgeryBoardPage } from "../../modules/surgery/pages/SurgeryBoardPage";
 import { HRDashboardPage } from "../../modules/hr/pages/HRDashboardPage";
+import { MedicinesPage } from "../../modules/pharmacy/pages/MedicinesPage";
+import { WardsSetupPage } from "../../modules/inpatient/pages/WardsSetupPage";
+import { ReportsPage } from "../../modules/reports/pages/ReportsPage";
+import { InventoryPage } from "../../modules/inventory/pages/InventoryPage";
+import { SmsSettingsPage } from "../../modules/notifications/pages/SmsSettingsPage";
 import { AmbulanceDispatchPage } from "../../modules/ambulance/pages/AmbulanceDispatchPage";
 import { RequireAuth, RequirePermission } from "./guards";
 
@@ -72,6 +77,10 @@ export const router = createBrowserRouter([
           // Privileges depend on the category; the server checks them.
           { path: "worklist/:category", element: <WorklistPage /> },
           { path: "inpatient", element: guarded(["inpatient.read"], <InpatientPage />) },
+          { path: "inventory", element: guardedAny(["inventory.read", "inventory.purchase_orders.manage", "inventory.receive"], <InventoryPage />) },
+          { path: "reports", element: guardedAny(["reports.operational", "reports.clinical", "reports.financial"], <ReportsPage />) },
+          { path: "admin/medicines", element: guarded(["pharmacy.formulary.manage"], <MedicinesPage />) },
+          { path: "admin/wards", element: guarded(["inpatient.beds.manage"], <WardsSetupPage />) },
           { path: "admin/tests", element: <TestCatalogPage /> },
           { path: "admin/hr", element: guardedAny(["hr.shifts.read", "hr.payroll.read"], <HRDashboardPage />) },
           { path: "admin/staff", element: guarded(["users.read"], <StaffPage />) },
@@ -81,6 +90,7 @@ export const router = createBrowserRouter([
           { path: "admin/roles/new", element: guarded(["roles.manage"], <RoleEditorPage />) },
           { path: "admin/roles/:id", element: guarded(["roles.read"], <RoleEditorPage />) },
           { path: "admin/locations", element: guarded(["settings.read"], <LocationsPage />) },
+          { path: "admin/sms", element: guarded(["settings.manage"], <SmsSettingsPage />) },
           { path: "admin/audit", element: guarded(["audit.read"], <AuditLogPage />) },
           { path: "*", element: <Typography>Page not found.</Typography> },
         ],

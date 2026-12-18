@@ -286,6 +286,8 @@ export type FacilityWhereInput = {
   wards?: Prisma.WardListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   medicationInventory?: Prisma.MedicationInventoryListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
   medicationDispenses?: Prisma.MedicationDispenseListRelationFilter
   operatingTheatres?: Prisma.OperatingTheatreListRelationFilter
   shifts?: Prisma.ShiftRosterListRelationFilter
@@ -318,6 +320,8 @@ export type FacilityOrderByWithRelationInput = {
   wards?: Prisma.WardOrderByRelationAggregateInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   medicationInventory?: Prisma.MedicationInventoryOrderByRelationAggregateInput
+  purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   medicationDispenses?: Prisma.MedicationDispenseOrderByRelationAggregateInput
   operatingTheatres?: Prisma.OperatingTheatreOrderByRelationAggregateInput
   shifts?: Prisma.ShiftRosterOrderByRelationAggregateInput
@@ -353,6 +357,8 @@ export type FacilityWhereUniqueInput = Prisma.AtLeast<{
   wards?: Prisma.WardListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   medicationInventory?: Prisma.MedicationInventoryListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
   medicationDispenses?: Prisma.MedicationDispenseListRelationFilter
   operatingTheatres?: Prisma.OperatingTheatreListRelationFilter
   shifts?: Prisma.ShiftRosterListRelationFilter
@@ -431,6 +437,8 @@ export type FacilityCreateInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -463,6 +471,8 @@ export type FacilityUncheckedCreateInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -495,6 +505,8 @@ export type FacilityUpdateInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -527,6 +539,8 @@ export type FacilityUncheckedUpdateInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -763,6 +777,34 @@ export type FacilityUpdateOneRequiredWithoutWardsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FacilityUpdateToOneWithWhereWithoutWardsInput, Prisma.FacilityUpdateWithoutWardsInput>, Prisma.FacilityUncheckedUpdateWithoutWardsInput>
 }
 
+export type FacilityCreateNestedOneWithoutPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutPurchaseOrdersInput
+  connect?: Prisma.FacilityWhereUniqueInput
+}
+
+export type FacilityUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutPurchaseOrdersInput
+  upsert?: Prisma.FacilityUpsertWithoutPurchaseOrdersInput
+  connect?: Prisma.FacilityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FacilityUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.FacilityUpdateWithoutPurchaseOrdersInput>, Prisma.FacilityUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type FacilityCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutStockMovementsInput, Prisma.FacilityUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.FacilityWhereUniqueInput
+}
+
+export type FacilityUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutStockMovementsInput, Prisma.FacilityUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.FacilityUpsertWithoutStockMovementsInput
+  connect?: Prisma.FacilityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FacilityUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.FacilityUpdateWithoutStockMovementsInput>, Prisma.FacilityUncheckedUpdateWithoutStockMovementsInput>
+}
+
 export type FacilityCreateNestedOneWithoutMedicationInventoryInput = {
   create?: Prisma.XOR<Prisma.FacilityCreateWithoutMedicationInventoryInput, Prisma.FacilityUncheckedCreateWithoutMedicationInventoryInput>
   connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutMedicationInventoryInput
@@ -874,6 +916,8 @@ export type FacilityCreateWithoutLocationsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -905,6 +949,8 @@ export type FacilityUncheckedCreateWithoutLocationsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -952,6 +998,8 @@ export type FacilityUpdateWithoutLocationsInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -983,6 +1031,8 @@ export type FacilityUncheckedUpdateWithoutLocationsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1014,6 +1064,8 @@ export type FacilityCreateWithoutVisitsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1045,6 +1097,8 @@ export type FacilityUncheckedCreateWithoutVisitsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1092,6 +1146,8 @@ export type FacilityUpdateWithoutVisitsInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1123,6 +1179,8 @@ export type FacilityUncheckedUpdateWithoutVisitsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1154,6 +1212,8 @@ export type FacilityCreateWithoutBillableServicesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1185,6 +1245,8 @@ export type FacilityUncheckedCreateWithoutBillableServicesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1232,6 +1294,8 @@ export type FacilityUpdateWithoutBillableServicesInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1263,6 +1327,8 @@ export type FacilityUncheckedUpdateWithoutBillableServicesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1294,6 +1360,8 @@ export type FacilityCreateWithoutChargeRulesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1325,6 +1393,8 @@ export type FacilityUncheckedCreateWithoutChargeRulesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1372,6 +1442,8 @@ export type FacilityUpdateWithoutChargeRulesInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1403,6 +1475,8 @@ export type FacilityUncheckedUpdateWithoutChargeRulesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1434,6 +1508,8 @@ export type FacilityCreateWithoutOrderableTestsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1465,6 +1541,8 @@ export type FacilityUncheckedCreateWithoutOrderableTestsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1512,6 +1590,8 @@ export type FacilityUpdateWithoutOrderableTestsInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1543,6 +1623,8 @@ export type FacilityUncheckedUpdateWithoutOrderableTestsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1574,6 +1656,8 @@ export type FacilityCreateWithoutWardsInput = {
   orderableTests?: Prisma.OrderableTestCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1605,6 +1689,8 @@ export type FacilityUncheckedCreateWithoutWardsInput = {
   orderableTests?: Prisma.OrderableTestUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1652,6 +1738,8 @@ export type FacilityUpdateWithoutWardsInput = {
   orderableTests?: Prisma.OrderableTestUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1683,6 +1771,304 @@ export type FacilityUncheckedUpdateWithoutWardsInput = {
   orderableTests?: Prisma.OrderableTestUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
+  operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
+  shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
+  ambulances?: Prisma.AmbulanceUncheckedUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  code: string
+  name: string
+  timeZone?: string
+  locale?: string
+  currency?: string
+  calendar?: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  locations?: Prisma.LocationCreateNestedManyWithoutFacilityInput
+  visits?: Prisma.VisitCreateNestedManyWithoutFacilityInput
+  billableServices?: Prisma.BillableServiceCreateNestedManyWithoutFacilityInput
+  chargeRules?: Prisma.ChargeRuleCreateNestedManyWithoutFacilityInput
+  orderableTests?: Prisma.OrderableTestCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
+  medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
+  medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
+  operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
+  shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
+  ambulances?: Prisma.AmbulanceCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityUncheckedCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  code: string
+  name: string
+  timeZone?: string
+  locale?: string
+  currency?: string
+  calendar?: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutFacilityInput
+  visits?: Prisma.VisitUncheckedCreateNestedManyWithoutFacilityInput
+  billableServices?: Prisma.BillableServiceUncheckedCreateNestedManyWithoutFacilityInput
+  chargeRules?: Prisma.ChargeRuleUncheckedCreateNestedManyWithoutFacilityInput
+  orderableTests?: Prisma.OrderableTestUncheckedCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
+  medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
+  operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
+  shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
+  ambulances?: Prisma.AmbulanceUncheckedCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityCreateOrConnectWithoutPurchaseOrdersInput = {
+  where: Prisma.FacilityWhereUniqueInput
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedCreateWithoutPurchaseOrdersInput>
+}
+
+export type FacilityUpsertWithoutPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.FacilityUpdateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedUpdateWithoutPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedCreateWithoutPurchaseOrdersInput>
+  where?: Prisma.FacilityWhereInput
+}
+
+export type FacilityUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
+  where?: Prisma.FacilityWhereInput
+  data: Prisma.XOR<Prisma.FacilityUpdateWithoutPurchaseOrdersInput, Prisma.FacilityUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type FacilityUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calendar?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  locations?: Prisma.LocationUpdateManyWithoutFacilityNestedInput
+  visits?: Prisma.VisitUpdateManyWithoutFacilityNestedInput
+  billableServices?: Prisma.BillableServiceUpdateManyWithoutFacilityNestedInput
+  chargeRules?: Prisma.ChargeRuleUpdateManyWithoutFacilityNestedInput
+  orderableTests?: Prisma.OrderableTestUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
+  medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
+  operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
+  shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
+  ambulances?: Prisma.AmbulanceUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityUncheckedUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calendar?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutFacilityNestedInput
+  visits?: Prisma.VisitUncheckedUpdateManyWithoutFacilityNestedInput
+  billableServices?: Prisma.BillableServiceUncheckedUpdateManyWithoutFacilityNestedInput
+  chargeRules?: Prisma.ChargeRuleUncheckedUpdateManyWithoutFacilityNestedInput
+  orderableTests?: Prisma.OrderableTestUncheckedUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
+  medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
+  operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
+  shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
+  ambulances?: Prisma.AmbulanceUncheckedUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityCreateWithoutStockMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  timeZone?: string
+  locale?: string
+  currency?: string
+  calendar?: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  locations?: Prisma.LocationCreateNestedManyWithoutFacilityInput
+  visits?: Prisma.VisitCreateNestedManyWithoutFacilityInput
+  billableServices?: Prisma.BillableServiceCreateNestedManyWithoutFacilityInput
+  chargeRules?: Prisma.ChargeRuleCreateNestedManyWithoutFacilityInput
+  orderableTests?: Prisma.OrderableTestCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
+  medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
+  operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
+  shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
+  ambulances?: Prisma.AmbulanceCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  timeZone?: string
+  locale?: string
+  currency?: string
+  calendar?: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutFacilityInput
+  visits?: Prisma.VisitUncheckedCreateNestedManyWithoutFacilityInput
+  billableServices?: Prisma.BillableServiceUncheckedCreateNestedManyWithoutFacilityInput
+  chargeRules?: Prisma.ChargeRuleUncheckedCreateNestedManyWithoutFacilityInput
+  orderableTests?: Prisma.OrderableTestUncheckedCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
+  medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
+  operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
+  shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
+  ambulances?: Prisma.AmbulanceUncheckedCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.FacilityWhereUniqueInput
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutStockMovementsInput, Prisma.FacilityUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type FacilityUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.FacilityUpdateWithoutStockMovementsInput, Prisma.FacilityUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutStockMovementsInput, Prisma.FacilityUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.FacilityWhereInput
+}
+
+export type FacilityUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.FacilityWhereInput
+  data: Prisma.XOR<Prisma.FacilityUpdateWithoutStockMovementsInput, Prisma.FacilityUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type FacilityUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calendar?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  locations?: Prisma.LocationUpdateManyWithoutFacilityNestedInput
+  visits?: Prisma.VisitUpdateManyWithoutFacilityNestedInput
+  billableServices?: Prisma.BillableServiceUpdateManyWithoutFacilityNestedInput
+  chargeRules?: Prisma.ChargeRuleUpdateManyWithoutFacilityNestedInput
+  orderableTests?: Prisma.OrderableTestUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
+  medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
+  operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
+  shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
+  ambulances?: Prisma.AmbulanceUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calendar?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutFacilityNestedInput
+  visits?: Prisma.VisitUncheckedUpdateManyWithoutFacilityNestedInput
+  billableServices?: Prisma.BillableServiceUncheckedUpdateManyWithoutFacilityNestedInput
+  chargeRules?: Prisma.ChargeRuleUncheckedUpdateManyWithoutFacilityNestedInput
+  orderableTests?: Prisma.OrderableTestUncheckedUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
+  medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1714,6 +2100,8 @@ export type FacilityCreateWithoutMedicationInventoryInput = {
   orderableTests?: Prisma.OrderableTestCreateNestedManyWithoutFacilityInput
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -1745,6 +2133,8 @@ export type FacilityUncheckedCreateWithoutMedicationInventoryInput = {
   orderableTests?: Prisma.OrderableTestUncheckedCreateNestedManyWithoutFacilityInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -1792,6 +2182,8 @@ export type FacilityUpdateWithoutMedicationInventoryInput = {
   orderableTests?: Prisma.OrderableTestUpdateManyWithoutFacilityNestedInput
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -1823,6 +2215,8 @@ export type FacilityUncheckedUpdateWithoutMedicationInventoryInput = {
   orderableTests?: Prisma.OrderableTestUncheckedUpdateManyWithoutFacilityNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1855,6 +2249,8 @@ export type FacilityCreateWithoutMedicationDispensesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceCreateNestedManyWithoutFacilityInput
@@ -1886,6 +2282,8 @@ export type FacilityUncheckedCreateWithoutMedicationDispensesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceUncheckedCreateNestedManyWithoutFacilityInput
@@ -1933,6 +2331,8 @@ export type FacilityUpdateWithoutMedicationDispensesInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUpdateManyWithoutFacilityNestedInput
@@ -1964,6 +2364,8 @@ export type FacilityUncheckedUpdateWithoutMedicationDispensesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUncheckedUpdateManyWithoutFacilityNestedInput
@@ -1994,6 +2396,8 @@ export type FacilityCreateWithoutAppointmentsInput = {
   orderableTests?: Prisma.OrderableTestCreateNestedManyWithoutFacilityInput
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -2025,6 +2429,8 @@ export type FacilityUncheckedCreateWithoutAppointmentsInput = {
   orderableTests?: Prisma.OrderableTestUncheckedCreateNestedManyWithoutFacilityInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -2072,6 +2478,8 @@ export type FacilityUpdateWithoutAppointmentsInput = {
   orderableTests?: Prisma.OrderableTestUpdateManyWithoutFacilityNestedInput
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -2103,6 +2511,8 @@ export type FacilityUncheckedUpdateWithoutAppointmentsInput = {
   orderableTests?: Prisma.OrderableTestUncheckedUpdateManyWithoutFacilityNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -2135,6 +2545,8 @@ export type FacilityCreateWithoutOperatingTheatresInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceCreateNestedManyWithoutFacilityInput
@@ -2166,6 +2578,8 @@ export type FacilityUncheckedCreateWithoutOperatingTheatresInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceUncheckedCreateNestedManyWithoutFacilityInput
@@ -2213,6 +2627,8 @@ export type FacilityUpdateWithoutOperatingTheatresInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUpdateManyWithoutFacilityNestedInput
@@ -2244,6 +2660,8 @@ export type FacilityUncheckedUpdateWithoutOperatingTheatresInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUncheckedUpdateManyWithoutFacilityNestedInput
@@ -2275,6 +2693,8 @@ export type FacilityCreateWithoutShiftsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceCreateNestedManyWithoutFacilityInput
@@ -2306,6 +2726,8 @@ export type FacilityUncheckedCreateWithoutShiftsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   ambulances?: Prisma.AmbulanceUncheckedCreateNestedManyWithoutFacilityInput
@@ -2353,6 +2775,8 @@ export type FacilityUpdateWithoutShiftsInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUpdateManyWithoutFacilityNestedInput
@@ -2384,6 +2808,8 @@ export type FacilityUncheckedUpdateWithoutShiftsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   ambulances?: Prisma.AmbulanceUncheckedUpdateManyWithoutFacilityNestedInput
@@ -2415,6 +2841,8 @@ export type FacilityCreateWithoutAmbulancesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterCreateNestedManyWithoutFacilityInput
@@ -2446,6 +2874,8 @@ export type FacilityUncheckedCreateWithoutAmbulancesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutFacilityInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedCreateNestedManyWithoutFacilityInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutFacilityInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFacilityInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedCreateNestedManyWithoutFacilityInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedCreateNestedManyWithoutFacilityInput
   shifts?: Prisma.ShiftRosterUncheckedCreateNestedManyWithoutFacilityInput
@@ -2493,6 +2923,8 @@ export type FacilityUpdateWithoutAmbulancesInput = {
   wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUpdateManyWithoutFacilityNestedInput
@@ -2524,6 +2956,8 @@ export type FacilityUncheckedUpdateWithoutAmbulancesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutFacilityNestedInput
   medicationInventory?: Prisma.MedicationInventoryUncheckedUpdateManyWithoutFacilityNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutFacilityNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutFacilityNestedInput
   medicationDispenses?: Prisma.MedicationDispenseUncheckedUpdateManyWithoutFacilityNestedInput
   operatingTheatres?: Prisma.OperatingTheatreUncheckedUpdateManyWithoutFacilityNestedInput
   shifts?: Prisma.ShiftRosterUncheckedUpdateManyWithoutFacilityNestedInput
@@ -2543,6 +2977,8 @@ export type FacilityCountOutputType = {
   wards: number
   appointments: number
   medicationInventory: number
+  purchaseOrders: number
+  stockMovements: number
   medicationDispenses: number
   operatingTheatres: number
   shifts: number
@@ -2558,6 +2994,8 @@ export type FacilityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   wards?: boolean | FacilityCountOutputTypeCountWardsArgs
   appointments?: boolean | FacilityCountOutputTypeCountAppointmentsArgs
   medicationInventory?: boolean | FacilityCountOutputTypeCountMedicationInventoryArgs
+  purchaseOrders?: boolean | FacilityCountOutputTypeCountPurchaseOrdersArgs
+  stockMovements?: boolean | FacilityCountOutputTypeCountStockMovementsArgs
   medicationDispenses?: boolean | FacilityCountOutputTypeCountMedicationDispensesArgs
   operatingTheatres?: boolean | FacilityCountOutputTypeCountOperatingTheatresArgs
   shifts?: boolean | FacilityCountOutputTypeCountShiftsArgs
@@ -2633,6 +3071,20 @@ export type FacilityCountOutputTypeCountMedicationInventoryArgs<ExtArgs extends 
 /**
  * FacilityCountOutputType without action
  */
+export type FacilityCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+/**
+ * FacilityCountOutputType without action
+ */
+export type FacilityCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * FacilityCountOutputType without action
+ */
 export type FacilityCountOutputTypeCountMedicationDispensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MedicationDispenseWhereInput
 }
@@ -2685,6 +3137,8 @@ export type FacilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   wards?: boolean | Prisma.Facility$wardsArgs<ExtArgs>
   appointments?: boolean | Prisma.Facility$appointmentsArgs<ExtArgs>
   medicationInventory?: boolean | Prisma.Facility$medicationInventoryArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Facility$purchaseOrdersArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Facility$stockMovementsArgs<ExtArgs>
   medicationDispenses?: boolean | Prisma.Facility$medicationDispensesArgs<ExtArgs>
   operatingTheatres?: boolean | Prisma.Facility$operatingTheatresArgs<ExtArgs>
   shifts?: boolean | Prisma.Facility$shiftsArgs<ExtArgs>
@@ -2762,6 +3216,8 @@ export type FacilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   wards?: boolean | Prisma.Facility$wardsArgs<ExtArgs>
   appointments?: boolean | Prisma.Facility$appointmentsArgs<ExtArgs>
   medicationInventory?: boolean | Prisma.Facility$medicationInventoryArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Facility$purchaseOrdersArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Facility$stockMovementsArgs<ExtArgs>
   medicationDispenses?: boolean | Prisma.Facility$medicationDispensesArgs<ExtArgs>
   operatingTheatres?: boolean | Prisma.Facility$operatingTheatresArgs<ExtArgs>
   shifts?: boolean | Prisma.Facility$shiftsArgs<ExtArgs>
@@ -2782,6 +3238,8 @@ export type $FacilityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     wards: Prisma.$WardPayload<ExtArgs>[]
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     medicationInventory: Prisma.$MedicationInventoryPayload<ExtArgs>[]
+    purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     medicationDispenses: Prisma.$MedicationDispensePayload<ExtArgs>[]
     operatingTheatres: Prisma.$OperatingTheatrePayload<ExtArgs>[]
     shifts: Prisma.$ShiftRosterPayload<ExtArgs>[]
@@ -3207,6 +3665,8 @@ export interface Prisma__FacilityClient<T, Null = never, ExtArgs extends runtime
   wards<T extends Prisma.Facility$wardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$wardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointments<T extends Prisma.Facility$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medicationInventory<T extends Prisma.Facility$medicationInventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$medicationInventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrders<T extends Prisma.Facility$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Facility$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medicationDispenses<T extends Prisma.Facility$medicationDispensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$medicationDispensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationDispensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   operatingTheatres<T extends Prisma.Facility$operatingTheatresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$operatingTheatresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperatingTheatrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shifts<T extends Prisma.Facility$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftRosterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3839,6 +4299,54 @@ export type Facility$medicationInventoryArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MedicationInventoryScalarFieldEnum | Prisma.MedicationInventoryScalarFieldEnum[]
+}
+
+/**
+ * Facility.purchaseOrders
+ */
+export type Facility$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * Facility.stockMovements
+ */
+export type Facility$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

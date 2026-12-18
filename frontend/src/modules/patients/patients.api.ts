@@ -17,6 +17,7 @@ export interface PatientInput {
   country: string | null;
   occupation: string | null;
   notes: string | null;
+  smsOptOut?: boolean;
   identifiers: { typeId: string; value: string }[];
   contacts: { name: string; relationship: string | null; phone: string | null }[];
 }

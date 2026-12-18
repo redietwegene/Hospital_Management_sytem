@@ -15,6 +15,9 @@ import {
   updateRuleSchema,
   updateServiceSchema,
   waiveSchema,
+  refundSchema,
+  listInvoicesQuerySchema,
+  voidInvoiceSchema,
 } from "./billing.validation.js";
 
 const router = Router();
@@ -55,6 +58,29 @@ router.get("/billing/unpaid", cashier, validate({ query: unpaidQuerySchema }), b
 router.post("/billing/payments", requirePermission("billing.payments.collect"), validate({ body: paymentSchema }), billingController.takePayment);
 router.get("/billing/payments", cashier, validate({ query: recentPaymentsQuerySchema }), billingController.recentPayments);
 router.get("/billing/payments/:id", cashier, params, billingController.receipt);
+// Refunds and invoices
+router.post(
+  "/billing/payments/:id/refund",
+  requirePermission("billing.refunds.approve"),
+  validate({ params: idParamSchema, body: refundSchema }),
+  billingController.refund,
+);
+router.get("/billing/refunds/:id", cashier, params, billingController.getRefund);
+router.get("/billing/invoices", cashier, validate({ query: listInvoicesQuerySchema }), billingController.listInvoices);
+router.get("/billing/invoices/:id", cashier, params, billingController.getInvoice);
+router.post(
+  "/billing/invoices/:id/void",
+  requirePermission("billing.invoices.void"),
+  validate({ params: idParamSchema, body: voidInvoiceSchema }),
+  billingController.voidInvoice,
+);
+router.post(
+  "/visits/:id/invoices",
+  authenticate,
+  requireAnyPermission("billing.payments.collect", "billing.claims.manage"),
+  params,
+  billingController.issueInvoice,
+);
 router.post(
   "/billing/charges/:id/waive",
   requirePermission("billing.discounts.approve"),

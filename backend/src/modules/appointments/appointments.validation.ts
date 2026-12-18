@@ -1,4 +1,6 @@
 import { z } from "zod";
+export { checkInSchema as appointmentCheckInSchema } from "../registration/registration.validation.js";
+export type { CheckInInput as AppointmentCheckInInput } from "../registration/registration.validation.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -29,8 +31,8 @@ export const createAppointmentSchema = z
   .refine((a) => a.endTime > a.startTime, { path: ["endTime"], message: "The appointment must end after it starts" });
 export type CreateAppointmentInput = z.infer<typeof createAppointmentSchema>;
 
+// Checking in goes through POST /appointments/:id/check-in, which opens the visit.
 export const updateAppointmentStatusSchema = z.object({
-  status: z.enum(["scheduled", "checked_in", "cancelled", "no_show"]),
-  visitId: z.uuid().optional(),
+  status: z.enum(["scheduled", "cancelled", "no_show"]),
 });
 export type UpdateAppointmentStatusInput = z.infer<typeof updateAppointmentStatusSchema>;

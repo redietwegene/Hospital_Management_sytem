@@ -66,6 +66,8 @@ const profileFields = {
     .optional()
     .or(z.literal("").transform(() => null)),
   occupation: optionalText(100),
+  // The patient asked not to receive SMS messages.
+  smsOptOut: z.boolean().optional(),
   notes: optionalText(1000),
 };
 

@@ -42,6 +42,57 @@ export const useWards = (enabled = true) =>
     enabled,
   });
 
+// ── Setup: wards and beds ──
+export interface SetupBed {
+  id: string;
+  wardId: string;
+  code: string;
+  status: BedStatus;
+  isActive: boolean;
+  occupied: boolean;
+}
+export interface SetupWard {
+  id: string;
+  name: string;
+  description: string | null;
+  isActive: boolean;
+  beds: SetupBed[];
+}
+
+export const useWardSetup = () =>
+  useQuery({ queryKey: ["inpatient", "setup"], queryFn: () => api.get<SetupWard[]>("/inpatient/setup/wards") });
+
+const useInvalidateInpatient = () => {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries({ queryKey: ["inpatient"] });
+};
+
+export const useSaveWard = () => {
+  const onSuccess = useInvalidateInpatient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: { name?: string; description?: string | null; isActive?: boolean } }) =>
+      id ? api.patch<SetupWard>(`/inpatient/wards/${id}`, input) : api.post<SetupWard>("/inpatient/wards", input),
+    onSuccess,
+  });
+};
+
+export const useAddBeds = () => {
+  const onSuccess = useInvalidateInpatient();
+  return useMutation({
+    mutationFn: ({ wardId, codes }: { wardId: string; codes: string[] }) =>
+      api.post<{ added: number }>(`/inpatient/wards/${wardId}/beds`, { codes }),
+    onSuccess,
+  });
+};
+
+export const useUpdateBed = () => {
+  const onSuccess = useInvalidateInpatient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: { code?: string; isActive?: boolean } }) => api.patch<SetupBed>(`/inpatient/beds/${id}`, input),
+    onSuccess,
+  });
+};
+
 export const useAdmitPatient = () => {
   const queryClient = useQueryClient();
   return useMutation({

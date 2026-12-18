@@ -3,7 +3,16 @@ import { badRequest, conflict, notFound } from "../../utils/errors.js";
 import { auditService } from "../audit/audit.service.js";
 import { AuthUser, SessionLocation } from "../auth/auth.types.js";
 import { inpatientRepository } from "./inpatient.repository.js";
-import { AdmitPatientInput, DischargePatientInput, TransferPatientInput, UpdateBedStatusInput } from "./inpatient.validation.js";
+import {
+  AddBedsInput,
+  AdmitPatientInput,
+  CreateWardInput,
+  DischargePatientInput,
+  TransferPatientInput,
+  UpdateBedInput,
+  UpdateBedStatusInput,
+  UpdateWardInput,
+} from "./inpatient.validation.js";
 
 // Locks the bed and checks a patient can be put in it: in this facility, in use, and free.
 const takeBed = async (bedId: string, facilityId: string, db: DbClient) => {
@@ -22,7 +31,82 @@ const findOpenAdmission = async (admissionId: string, location: SessionLocation,
   return admission;
 };
 
+// A ward of the user's facility, or not found.
+const findOwnWard = async (wardId: string, location: SessionLocation, db: DbClient) => {
+  const ward = await inpatientRepository.findWard(wardId, db);
+  if (!ward || ward.facilityId !== location.facility.id) throw notFound("Ward");
+  return ward;
+};
+
+const checkWardName = async (location: SessionLocation, name: string, exceptId: string | null, db: DbClient) => {
+  const same = await inpatientRepository.findWardByName(location.facility.id, name, db);
+  if (same && same.id !== exceptId) throw conflict("WARD_NAME_TAKEN", `There is already a ward called ${same.name}`, [{ field: "name", code: "TAKEN" }]);
+};
+
+const checkBedCodesFree = async (wardId: string, codes: string[], db: DbClient) => {
+  const taken = await inpatientRepository.findBedsByCode(wardId, codes, db);
+  if (taken.length > 0) {
+    throw conflict("BED_CODE_TAKEN", `Already in this ward: ${taken.map((b) => b.code).join(", ")}`, [{ field: "codes", code: "TAKEN" }]);
+  }
+};
+
 export const inpatientService = {
+  // ── Setup (wards and beds) ──
+  getWardsForSetup: async (location: SessionLocation) =>
+    (await inpatientRepository.findWardsForSetup(location.facility.id)).map((ward) => ({
+      ...ward,
+      beds: ward.beds.map(({ admissions, ...bed }) => ({ ...bed, occupied: admissions.length > 0 })),
+    })),
+
+  createWard: (location: SessionLocation, input: CreateWardInput) =>
+    prisma.$transaction(async (tx) => {
+      await checkWardName(location, input.name, null, tx);
+      const ward = await inpatientRepository.createWard({ facilityId: location.facility.id, name: input.name, description: input.description ?? null }, tx);
+      await auditService.record({ action: "inpatient.ward.created", entityType: "ward", entityId: ward.id, after: ward }, tx);
+      return ward;
+    }),
+
+  updateWard: (location: SessionLocation, wardId: string, input: UpdateWardInput) =>
+    prisma.$transaction(async (tx) => {
+      const before = await findOwnWard(wardId, location, tx);
+      if (input.name !== undefined) await checkWardName(location, input.name, wardId, tx);
+      if (input.isActive === false && (await inpatientRepository.countOccupiedBeds(wardId, tx)) > 0) {
+        throw conflict("WARD_IN_USE", "Patients are still admitted in this ward: transfer or discharge them first");
+      }
+      const ward = await inpatientRepository.updateWard(wardId, input, tx);
+      await auditService.record({ action: "inpatient.ward.updated", entityType: "ward", entityId: wardId, before, after: ward }, tx);
+      return ward;
+    }),
+
+  addBeds: (location: SessionLocation, wardId: string, input: AddBedsInput) =>
+    prisma.$transaction(async (tx) => {
+      await findOwnWard(wardId, location, tx);
+      await checkBedCodesFree(wardId, input.codes, tx);
+      const { count } = await inpatientRepository.createBeds(wardId, input.codes, tx);
+      await auditService.record({ action: "inpatient.beds.added", entityType: "ward", entityId: wardId, metadata: { codes: input.codes } }, tx);
+      return { added: count };
+    }),
+
+  updateBed: (location: SessionLocation, bedId: string, input: UpdateBedInput) =>
+    prisma.$transaction(async (tx) => {
+      const bed = await inpatientRepository.lockBed(bedId, tx);
+      if (!bed || bed.facility_id !== location.facility.id) throw notFound("Bed");
+      const current = (await inpatientRepository.findBed(bedId, tx))!;
+      if (input.code !== undefined && input.code.toUpperCase() !== current.code.toUpperCase()) {
+        await checkBedCodesFree(current.wardId, [input.code], tx);
+      }
+      if (input.isActive === false && (await inpatientRepository.hasCurrentAdmission(bedId, tx))) {
+        throw conflict("BED_OCCUPIED", "A patient is in this bed: transfer or discharge them first");
+      }
+      const updated = await inpatientRepository.updateBed(bedId, input, tx);
+      await auditService.record(
+        { action: "inpatient.bed.updated", entityType: "bed", entityId: bedId, before: { code: current.code, isActive: current.isActive }, after: { code: updated.code, isActive: updated.isActive } },
+        tx,
+      );
+      return updated;
+    }),
+
+  // ── Care ──
   getWards: (location: SessionLocation) => inpatientRepository.findWards(location.facility.id),
 
   admitPatient: (actor: AuthUser, location: SessionLocation, input: AdmitPatientInput) =>
