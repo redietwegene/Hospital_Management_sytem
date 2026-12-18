@@ -1,0 +1,51 @@
+# Render Blueprint: one web service (API + built frontend on the same address, which the sign-in
+# cookie needs) and one PostgreSQL database. New → Blueprint in the Render Dashboard, pick this repo.
+#
+# Free plan: for TRYING the system only — the free database is deleted after 30 days, holds 1 GB
+# and has no backups; the service sleeps after 15 minutes idle (about a minute to wake). Never put
+# real patient data on it. For real use switch both plans to paid ones (and enable backups).
+services:
+  - type: web
+    runtime: node
+    name: hms
+    plan: free
+    region: frankfurt
+    buildCommand: >-
+      cd frontend && npm ci --include=dev && npm run build &&
+      cd ../backend && npm ci --include=dev && npm run build
+    # Free services have no pre-deploy step, so migrations and the (idempotent) seed run at start.
+    startCommand: cd backend && npx prisma migrate deploy && npm run db:seed && node dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hms-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      # Render's proxy sits in front of the service.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: LOG_LEVEL
+        value: info
+      # First administrator. Asked for in the Dashboard; must be changed at first sign-in.
+      - key: SEED_ADMIN_USERNAME
+        value: admin
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_FACILITY_CODE
+        value: MAIN
+      - key: SEED_FACILITY_NAME
+        sync: false
+
+databases:
+  - name: hms-db
+    plan: free
+    region: frankfurt
+    databaseName: hms
+    user: hms
+    postgresMajorVersion: "17"

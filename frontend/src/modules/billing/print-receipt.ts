@@ -1,4 +1,5 @@
 import { formatMoney } from "../../utils/money";
+import { printDocument } from "../../utils/print";
 import { fullName } from "../patients/patients.api";
 import { METHOD_LABELS, type Invoice, type Receipt, type Refund } from "./billing.api";
 
@@ -45,26 +46,12 @@ export const printReceipt = (receipt: Receipt) => {
   <hr>
   <div class="c muted">Cashier: ${escape(receipt.cashier)}</div>
   <div class="c">Thank you</div>
-  <script>window.onload = () => { window.print(); };</script>
 </body></html>`;
 
-  const win = window.open("", "_blank", "width=420,height=640");
-  if (!win) return false;
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
-  return true;
+  return printDocument(html, 420);
 };
 
-// Writes a document into a new window and prints it. False when the browser blocked the pop-up.
-const openPrint = (html: string, width: number) => {
-  const win = window.open("", "_blank", `width=${width},height=720`);
-  if (!win) return false;
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
-  return true;
-};
+const openPrint = printDocument;
 
 // 80 mm refund slip, signed by the patient when they take the money back.
 export const printRefund = (refund: Refund) => {
@@ -98,7 +85,6 @@ export const printRefund = (refund: Refund) => {
   <hr>
   <div>By: ${escape(refund.refundedByName)}</div>
   <div class="sign">Received by patient (signature)</div>
-  <script>window.onload = () => { window.print(); };</script>
 </body></html>`,
     420,
   );
@@ -159,7 +145,6 @@ export const printInvoice = (invoice: Invoice) => {
   </table>
   ${invoice.status === "void" ? `<p><b>Voided</b> ${escape(new Date(invoice.voidedAt!).toLocaleString())} by ${escape(invoice.voidedByName)}: ${escape(invoice.voidReason)}</p>` : ""}
   <p class="muted">Issued by ${escape(invoice.issuedByName)}. Items marked waived, refunded or cancelled are not owed.</p>
-  <script>window.onload = () => { window.print(); };</script>
 </body></html>`,
     900,
   );

@@ -20,6 +20,13 @@ const envSchema = z.object({
   MAX_FAILED_LOGINS: z.coerce.number().int().positive().default(5),
   LOCKOUT_MINUTES: z.coerce.number().int().positive().default(15),
 
+  // Behind a hosting proxy (Render, Nginx on another machine): how many proxies to trust for the
+  // client's IP address. "loopback" = only a proxy on the same machine.
+  TRUST_PROXY: z.string().default("loopback"),
+  // Folder with the built frontend (npm run build in frontend/). Served when it exists, so one
+  // service delivers both the app and its API on the same address.
+  FRONTEND_DIST: z.string().optional(),
+
   CORS_ORIGINS: z
     .string()
     .default("http://localhost:5173")

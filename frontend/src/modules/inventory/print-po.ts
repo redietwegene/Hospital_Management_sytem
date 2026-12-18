@@ -1,4 +1,5 @@
 import { formatMoney } from "../../utils/money";
+import { printDocument } from "../../utils/print";
 import type { PurchaseOrder } from "./inventory.api";
 
 const escape = (text: string | null | undefined) =>
@@ -31,12 +32,6 @@ export const printPurchaseOrder = (po: PurchaseOrder, facilityName: string, with
   ${withPrices && po.totalCostMinor != null ? `<p style="text-align:right"><b>Total: ${money(po.totalCostMinor)}</b></p>` : ""}
   ${po.notes ? `<p>${escape(po.notes)}</p>` : ""}
   <div class="sign"><div>Ordered by (name, signature)</div><div>Approved by (name, signature)</div></div>
-  <script>window.onload = () => { window.print(); };</script>
 </body></html>`;
-  const win = window.open("", "_blank", "width=900,height=720");
-  if (!win) return false;
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
-  return true;
+  return printDocument(html, 900);
 };
